@@ -60,7 +60,7 @@ PUBLIC = (
     *(f"space/{name}" for name in SPACE_FILES),
     "CNAME", "index.html", "404.html", "robots.txt", "sitemap.xml",
     "google97bf67731c686ec9.html",  # Search Console ownership verification.
-    "about/index.html", "resume/index.html", "projects/index.html", "posts/index.html", "hobbies/index.html",
+    "about/index.html", "resume/index.html", "projects/index.html", "posts/index.html", "posts/discord-role-bot/index.html", "hobbies/index.html",
     "google-forms-profile/index.html", "google-forms-profile/style.css",
     "google-forms-profile/article.js", "google-forms-profile/sample.gs", "google-forms-profile/setup.gs",
     "google-forms-profile/screenshots/01-resume-template.jpg",

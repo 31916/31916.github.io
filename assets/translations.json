@@ -3,6 +3,16 @@
     "2026年 8月": "2026年\u20078月"
   },
   "en": {
+    "Discordのロール付与をキューで処理する": "Queuing role assignments in Discord",
+    "Discordボットで、申請の受付とロールの付与を分けました。処理を待つ間に申請が取り消されたらどうするか、実装を例に紹介します。": "I separated request handling from role assignment in a Discord bot. What happens if a request is withdrawn while it waits?",
+    "申請からロール付与まで": "From request to role assignment",
+    "Discordのロールは、メンバーがどのチャンネルに入れるかを決める仕組みの一つです。このボットでは、申請を受けたCloudflare Workersが、対象のメンバーと付与するロールをまとめてキューに送ります。キューを読み取る側がDiscord APIを呼び出して、初めてロールが付きます。": "Roles help determine which Discord channels a member can access. A Cloudflare Worker receives a request and queues the member and roles. The roles take effect when the consumer calls the Discord API.",
+    "待っている間に申請が取り消されたら": "When a request is withdrawn",
+    "例えば、申請の直後に担当者がその申請を取り消したとします。キューには取り消し前の依頼が残っています。そこで、ボットは付与する直前にD1データベースで申請がまだ有効かを確かめ、無効ならその付与を飛ばします。": "Suppose an operator withdraws a request just after submission. The queue still holds the original job. Immediately before assigning the role, the bot checks the request in D1 and skips it if it is no longer valid.",
+    "この確認の直後にも取り消しは起こり得ます。Discord側で付与に成功しても、D1に有効な付与として記録できなければ、ボットは付けたロールを外します。外部APIの呼び出しを挟むため、付与の前後で状態を確かめる設計にしました。": "A withdrawal can also occur just after that check. If Discord adds the role but D1 cannot record it as an active grant, the bot removes it. The checks bracket the external API call.",
+    "失敗した処理をいつ再試行するか": "When to retry a failed job",
+    "一度に付与するロールが多いときは、依頼を小さな単位に分けます。処理中にDiscord APIとの通信が失敗した場合は、キューに再試行を依頼します。失敗が続くほど次の試行までの間隔を延ばし、待ち時間には上限を設けました。再試行でも付与直前の確認を通るので、待っている間の取り消しを反映できます。": "Large requests are split into smaller jobs. If a Discord API call fails, the consumer requests another attempt. Repeated failures increase the delay up to a cap. Each attempt checks the request again, so a withdrawal during the wait can take effect.",
+    "申請、キュー、ロール付与の順に並ぶ処理図": "Request, queue and role assignment in sequence",
     "2027年3月": "March 2027",
     "2027年4月": "April 2027",
     "福井大学 工学部 電気電子情報工学科 卒業見込み": "Expected to graduate from the Department of Electrical, Electronic and Computer Engineering, Faculty of Engineering, University of Fukui",
@@ -148,6 +158,16 @@
     "履歴書作成の自動化。Googleフォーム・スプレッドシートからDrive・ドキュメントを経由し、Gmailで送信する流れ": "Automated resume creation: Google Forms and Sheets, then Drive and Docs, then email through Gmail"
   },
   "de": {
+    "Discordのロール付与をキューで処理する": "Rollenzuweisungen in Discord mit einer Warteschlange verarbeiten",
+    "Discordボットで、申請の受付とロールの付与を分けました。処理を待つ間に申請が取り消されたらどうするか、実装を例に紹介します。": "In einem Discord-Bot habe ich die Annahme von Anfragen von der Rollenzuweisung getrennt. Was passiert, wenn eine Anfrage während der Wartezeit zurückgezogen wird?",
+    "申請からロール付与まで": "Von der Anfrage zur Rollenzuweisung",
+    "Discordのロールは、メンバーがどのチャンネルに入れるかを決める仕組みの一つです。このボットでは、申請を受けたCloudflare Workersが、対象のメンバーと付与するロールをまとめてキューに送ります。キューを読み取る側がDiscord APIを呼び出して、初めてロールが付きます。": "Rollen bestimmen mit, auf welche Discord-Kanäle ein Mitglied zugreifen kann. Ein Cloudflare Worker nimmt die Anfrage an und stellt Mitglied und Rollen in eine Warteschlange. Erst der API-Aufruf durch den Verbraucher weist die Rollen zu.",
+    "待っている間に申請が取り消されたら": "Wenn eine Anfrage zurückgezogen wird",
+    "例えば、申請の直後に担当者がその申請を取り消したとします。キューには取り消し前の依頼が残っています。そこで、ボットは付与する直前にD1データベースで申請がまだ有効かを確かめ、無効ならその付与を飛ばします。": "Wird eine Anfrage kurz nach dem Eingang zurückgezogen, bleibt der ursprüngliche Auftrag in der Warteschlange. Unmittelbar vor der Zuweisung prüft der Bot in D1, ob die Anfrage noch gültig ist. Andernfalls überspringt er die Zuweisung.",
+    "この確認の直後にも取り消しは起こり得ます。Discord側で付与に成功しても、D1に有効な付与として記録できなければ、ボットは付けたロールを外します。外部APIの呼び出しを挟むため、付与の前後で状態を確かめる設計にしました。": "Auch unmittelbar nach der Prüfung kann die Anfrage zurückgezogen werden. Weist Discord die Rolle zu, lässt sich die Zuweisung in D1 aber nicht mehr als aktiv eintragen, entfernt der Bot die Rolle wieder. So wird der Zustand vor und nach dem externen API-Aufruf geprüft.",
+    "失敗した処理をいつ再試行するか": "Wann ein Auftrag erneut versucht wird",
+    "一度に付与するロールが多いときは、依頼を小さな単位に分けます。処理中にDiscord APIとの通信が失敗した場合は、キューに再試行を依頼します。失敗が続くほど次の試行までの間隔を延ばし、待ち時間には上限を設けました。再試行でも付与直前の確認を通るので、待っている間の取り消しを反映できます。": "Große Anfragen werden in kleinere Aufträge aufgeteilt. Schlägt ein Discord-API-Aufruf fehl, fordert der Verbraucher einen neuen Versuch an. Die Wartezeit wächst bis zu einer Obergrenze. Bei jedem Versuch wird die Anfrage erneut geprüft, sodass eine zwischenzeitliche Rücknahme berücksichtigt wird.",
+    "申請、キュー、ロール付与の順に並ぶ処理図": "Ablauf von der Anfrage über die Warteschlange bis zur Rollenzuweisung",
     "2027年3月": "März 2027",
     "2027年4月": "April 2027",
     "福井大学 工学部 電気電子情報工学科 卒業見込み": "Voraussichtlicher Studienabschluss an der Universität Fukui, Fakultät für Ingenieurwissenschaften, Fachbereich Elektrotechnik, Elektronik und Informatik",
