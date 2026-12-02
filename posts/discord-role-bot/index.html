@@ -24,7 +24,12 @@
     <script src="/js/i18n.js?v=20261121-clean-urls" defer></script>
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
-    <style>.guide-section pre { overflow-x: auto; padding: 1rem; background: #eee9df; line-height: 1.6; }</style>
+    <style>
+      .guide-section pre { overflow-x: auto; padding: 1rem; background: white; color: #202020; border: 1px solid #aaa; line-height: 1.6; }
+      .guide-section code { background: transparent; }
+      .guide-section pre code { padding: 0; color: inherit; word-break: normal; }
+      #copy-python { padding: .45rem .8rem; cursor: pointer; }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">本文へ移動</a>
@@ -90,7 +95,9 @@
             <h2>参加ボタンの動きをPythonで書く</h2>
             <p>パソコンに <a href="https://www.python.org/downloads/">Python 3</a> を用意し、練習用のフォルダーを作ります。そのフォルダーでターミナルを開き、Windowsなら <code>py -m pip install discord.py</code>、macOSなら <code>python3 -m pip install discord.py</code> を実行してください。これでPythonからDiscordを操作する部品が入ります。</p>
             <p>テキストエディターに次のコードを貼り付けて、練習用フォルダーに <code>bot.py</code> という名前で保存します。</p>
-            <pre data-no-translate><code>from getpass import getpass
+            <button type="button" id="copy-python" hidden>Pythonコードをコピー</button>
+            <span role="status" id="copy-status"></span>
+            <pre data-no-translate><code id="python-source">from getpass import getpass
 import discord
 
 role_id = int(input("練習参加のロールID: "))
@@ -137,5 +144,24 @@ client.run(getpass("ボットのトークン: "))</code></pre>
         </div>
       </article>
     </main>
+    <script>
+      const copyButton = document.getElementById("copy-python");
+      const source = document.getElementById("python-source");
+      const statusText = document.getElementById("copy-status");
+      copyButton.hidden = false;
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(source.textContent);
+          statusText.textContent = "コピーしました。";
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(source);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          statusText.textContent = "コードを選択しました。端末のコピー操作を使ってください。";
+        }
+      });
+    </script>
   </body>
 </html>
