@@ -2,13 +2,12 @@
 
 (() => {
   const contents = document.querySelector(".guide-contents");
-  const narrow = window.matchMedia("(max-width: 1100px)");
-  const updateContents = () => { if (contents) contents.open = !narrow.matches; };
-  updateContents();
-  narrow.addEventListener("change", updateContents);
-  contents?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => { if (narrow.matches) contents.open = false; });
-  });
+  const contentsLabel = contents?.querySelector("[data-contents-label]");
+  const updateContentsLabel = () => {
+    if (contentsLabel) contentsLabel.textContent = contents.open ? "閉じる" : "開く";
+  };
+  contents?.addEventListener("toggle", updateContentsLabel);
+  updateContentsLabel();
 
   const viewer = document.querySelector(".image-viewer");
   if (!viewer || typeof viewer.showModal !== "function") return;
@@ -32,7 +31,7 @@
       event.preventDefault();
       const preview = link.querySelector("img");
       opener = link;
-      image.src = preview.currentSrc || preview.src;
+      image.src = link.href;
       image.alt = preview.alt;
       title.textContent = preview.alt;
       original.href = link.href;

@@ -1,27 +1,25 @@
-"""Crop actual Google Workspace screenshots without redrawing or rescaling them."""
+"""Encode native-size article screenshots as lossless WebP previews."""
 from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SCREENSHOTS = ROOT / 'google-forms-profile/screenshots'
-CROPS = {
-    '01-resume-template': (625, 178, 1183, 690),
-    '02-spreadsheet-settings': (40, 248, 688, 337),
-    '03-open-apps-script': (305, 28, 738, 260),
-    '04-run-setup': (300, 55, 1300, 710),
-    '04b-created-trigger': (600, 170, 1640, 255),
-    '05-created-form': (520, 65, 1375, 795),
-    '06-form-submitted': (590, 0, 1270, 285),
-    '07-response-status': None,
-    '08-generated-resume': (625, 178, 1183, 750),
-    '09-output-folder': (270, 70, 1040, 465),
-    '10-gmail-received': (0, 0, 710, 375),
-}
+NAMES = (
+    '01-resume-template', '02-spreadsheet-settings', '03-open-apps-script',
+    '04-run-setup', '04b-created-trigger', '05-created-form',
+    '06-form-submitted', '07-response-status', '08-generated-resume',
+    '09-output-folder', '10-gmail-received',
+)
 
 if __name__ == '__main__':
     destination = SCREENSHOTS / 'previews'
     destination.mkdir(exist_ok=True)
-    for name, bounds in CROPS.items():
-        with Image.open(SCREENSHOTS / (name + '.jpg')) as original:
-            cropped = original.crop(bounds) if bounds else original.copy()
-            cropped.save(destination / (name + '.webp'), lossless=True, method=6)
+    for name in NAMES:
+        source = SCREENSHOTS / (name + '.png')
+        if not source.exists():
+            source = SCREENSHOTS / (name + '.jpg')
+        with Image.open(source) as original:
+            image = original.copy()
+            if name == '10-gmail-received' and source.suffix == '.jpg':
+                image = image.crop((0, 0, 710, 375))
+            image.save(destination / (name + '.webp'), lossless=True, method=6)
