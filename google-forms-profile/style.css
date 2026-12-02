@@ -36,10 +36,7 @@
 .guide-table th:first-child { min-width: 10rem; }
 .guide-figure { margin: 1.75rem 0; }
 .guide-figure figcaption { margin-top: .75rem; color: var(--muted); font-size: .875rem; line-height: 1.8; }
-.guide-image-scroll { max-width: 100%; overflow-x: auto; background: #fff; border: 1px solid var(--line); overscroll-behavior-inline: contain; }
-.guide-image-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.guide-screenshot img { display: block; max-width: none; height: auto; margin: 0; }
-.guide-image-hint { margin-top: .5rem; color: var(--muted); font-size: .875rem; }
+.guide-screenshot img { display: block; max-width: 100%; height: auto; margin: 0; border: 1px solid var(--line); background: #fff; }
 .guide-code-panel { min-width: 0; margin-top: 1rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); }
 .guide-code-tools { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; padding: .25rem .5rem .25rem 1rem; color: var(--muted); font-size: .875rem; }
 .guide-code-copy { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: .625rem; border: 1px solid var(--line); border-radius: .375rem; background: transparent; color: var(--ink); cursor: pointer; }
@@ -89,12 +86,11 @@
   .guide-table th { font-weight: 600; }
 }
 @media print {
-  .guide-toc, .guide-code-tools, .guide-image-hint { display: none; }
+  .guide-toc, .guide-code-tools { display: none; }
   .guide-page { padding: 0; }
   .guide-layout { display: block; }
   .guide-article, .guide-hero { max-width: 100%; }
   .guide-screenshot { break-inside: avoid; }
-  .guide-image-scroll { overflow: visible; }
   .guide-screenshot img { max-width: 100%; }
   .guide-code-panel pre { max-height: none; overflow: visible; white-space: pre-wrap; }
 }

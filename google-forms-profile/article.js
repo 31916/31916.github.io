@@ -9,17 +9,6 @@
   contents?.addEventListener("toggle", updateContentsLabel);
   updateContentsLabel();
 
-  document.querySelectorAll(".guide-image-scroll").forEach((frame) => {
-    const image = frame.querySelector("img");
-    const hint = frame.parentElement.querySelector("[data-image-hint]");
-    const updateHint = () => {
-      if (hint) hint.hidden = frame.scrollWidth <= frame.clientWidth + 1;
-    };
-    new ResizeObserver(updateHint).observe(frame);
-    image?.addEventListener("load", updateHint);
-    updateHint();
-  });
-
   document.querySelectorAll("[data-copy-code]").forEach((button) => {
     const source = document.getElementById(button.dataset.copyCode);
     const status = document.querySelector("[data-code-copy-status]");

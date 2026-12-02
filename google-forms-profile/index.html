@@ -19,9 +19,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400..600&family=Noto+Sans+JP:wght@400..600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/css/styles.css?v=20261121-responsive" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
-    <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261203-native-code" />
+    <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261203-fit-images" />
     <script src="/js/scripts.js?v=20261121-clean-urls" defer></script>
-    <script src="/google-forms-profile/article.js?v=20261203-native-code" defer></script>
+    <script src="/google-forms-profile/article.js?v=20261203-fit-images" defer></script>
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
   </head>
   <body>
@@ -65,7 +65,7 @@
               <p>Googleフォームは、採用やオーディションの応募受付にも使えます。<br class="guide-desktop-break" />回答をスプレッドシートに集められる一方で、長文が横に並ぶと、<br class="guide-desktop-break" />一人ひとりの情報を読むためにスクロールや転記が必要になります。</p>
               <p>そこで、応募が届くたびに、回答を履歴書風のGoogleドキュメントへ<br class="guide-desktop-break" /><strong>自動で整理する仕組み</strong>を開発しました。<br class="guide-desktop-break" />担当者が確認したい順番に情報をまとめ、資料を作る作業を減らすことが目的です。</p>
               <p>この記事では、自分のGoogleアカウントで試せるテンプレートを無料で配布します。<br class="guide-desktop-break" />フォームの回答から履歴書とPDFを作り、<br class="guide-desktop-break" /><strong>回答者へGmailでコピーを送るところまで</strong>設定できます。<br class="guide-desktop-break" />コードの書き方を学ばなくても、コピーと初期設定で試せる構成です。</p>
-              <aside class="guide-note">掲載している画面は、この記事のために新しく作成したフォーム・スプレッドシート・Googleドキュメントを実際に操作して撮影しました。応募情報は架空です。業務で使用した応募者情報や社内テンプレートは含めていません。画像は操作箇所を切り出し、元の大きさで表示しています。幅を超える場合は、画像内を横にスクロールできます。操作位置を示すNumber Cursors 4は、撮影後に注釈として重ねています。</aside>
+              <aside class="guide-note">掲載している画面は、この記事のために新しく作成したフォーム・スプレッドシート・Googleドキュメントを実際に操作して撮影しました。応募情報は架空です。業務で使用した応募者情報や社内テンプレートは含めていません。画像は操作箇所を切り出して掲載しています。操作位置を示すNumber Cursors 4は、撮影後に注釈として重ねています。</aside>
             </section>
             <section id="how-it-works" class="guide-section" aria-labelledby="mechanism-title">
               <h2 id="mechanism-title">回答を受け取り、履歴書のコピーをメールで返す。</h2>
@@ -81,7 +81,7 @@
               <p>回答者は届いたPDFをそのまま確認できます。Googleドキュメントのリンクからは、閲覧と自分のDriveへのコピーができます。元のテンプレートを回答者全員で編集する形にはしません。</p>
               <p>今回配布する履歴書は、「基本情報」「学歴・職歴とスキル」「自己PR・志望動機」の3つの表で構成しています。スプレッドシートは標準の表示を使い、履歴書には項目を区切る枠線を付けています。</p>
               <figure class="guide-figure guide-screenshot">
-                <div class="guide-image-scroll" tabindex="0" role="region" aria-label="Googleドキュメントで作成した、枠付きの履歴書テンプレートの画面"><img src="/google-forms-profile/screenshots/01-resume-template.png?v=20261203-native-code" alt="Googleドキュメントで作成した、枠付きの履歴書テンプレート" width="803" height="723" loading="lazy" decoding="async" /></div><p class="guide-image-hint" data-image-hint hidden>横にスクロールして全体を確認できます。</p>
+                <img src="/google-forms-profile/screenshots/01-resume-template.png?v=20261203-fit-images" alt="Googleドキュメントで作成した、枠付きの履歴書テンプレート" width="803" height="723" loading="lazy" decoding="async" />
                 <figcaption>実際のGoogleドキュメント。右側の差し込み欄へ、フォームの回答が入ります。</figcaption>
               </figure>
             </section>
@@ -106,13 +106,13 @@
                 </tbody></table>
               </div>
               <figure class="guide-figure guide-screenshot">
-                <div class="guide-image-scroll" tabindex="0" role="region" aria-label="白背景とグリッド線の標準表示で開いた設定シートの画面"><img src="/google-forms-profile/screenshots/02-spreadsheet-settings.png?v=20261203-native-code" alt="白背景とグリッド線の標準表示で開いた設定シート" width="950" height="375" loading="lazy" decoding="async" /></div><p class="guide-image-hint" data-image-hint hidden>横にスクロールして全体を確認できます。</p>
+                <img src="/google-forms-profile/screenshots/02-spreadsheet-settings.png?v=20261203-fit-images" alt="白背景とグリッド線の標準表示で開いた設定シート" width="950" height="375" loading="lazy" decoding="async" />
                 <figcaption>確認するのはB6〜B8です。最初のテストではB8を「無効」にします。B10以降は実行後に自動更新されます。</figcaption>
               </figure>
               <h3>2. 「拡張機能」からApps Scriptを開く</h3>
               <p>スプレッドシートの上部にある「拡張機能 → Apps Script」を選びます。英語表示の場合は「Extensions → Apps Script」です。開いたApps Scriptの「Code.gs」に、次のサンプルコードを貼り付けます。</p>
               <figure class="guide-figure guide-screenshot">
-                <div class="guide-image-scroll" tabindex="0" role="region" aria-label="スプレッドシートのExtensionsメニューからApps Scriptを開く画面"><img src="/google-forms-profile/screenshots/03-open-apps-script.png?v=20261203-native-code" alt="スプレッドシートのExtensionsメニューからApps Scriptを開く画面" width="440" height="245" loading="lazy" decoding="async" /></div><p class="guide-image-hint" data-image-hint hidden>横にスクロールして全体を確認できます。</p>
+                <img src="/google-forms-profile/screenshots/03-open-apps-script.png?v=20261203-fit-images" alt="スプレッドシートのExtensionsメニューからApps Scriptを開く画面" width="440" height="245" loading="lazy" decoding="async" />
                 <figcaption>「拡張機能（Extensions）」から「Apps Script」を選びます。</figcaption>
               </figure>
               <h3 id="sample-code">3. サンプルコードを貼り付けて保存する</h3>
@@ -289,19 +289,19 @@ function escapePattern_(value) {
               <p class="guide-note">手動で実行するのは <strong>setupAutomation</strong> です。<code>onFormSubmit</code> は、フォームへの回答を送信したときに自動で動きます。</p>
               <p>実行ログに完了が表示されたら、スプレッドシートへ戻ります。B10の「初期設定の結果」が「初期設定済み」になり、フォームや保存先のURLが入力されます。</p>
               <figure class="guide-figure guide-screenshot">
-                <div class="guide-image-scroll" tabindex="0" role="region" aria-label="setupAutomationを選択し、実行完了のログが表示されたApps Scriptの画面"><img src="/google-forms-profile/screenshots/04-run-setup.png?v=20261203-native-code" alt="setupAutomationを選択し、実行完了のログが表示されたApps Script" width="835" height="645" loading="lazy" decoding="async" /></div><p class="guide-image-hint" data-image-hint hidden>横にスクロールして全体を確認できます。</p>
+                <img src="/google-forms-profile/screenshots/04-run-setup.png?v=20261203-fit-images" alt="setupAutomationを選択し、実行完了のログが表示されたApps Script" width="835" height="645" loading="lazy" decoding="async" />
                 <figcaption>初期設定はsetupAutomationを選んで実行します。画面は設定済みの環境で再実行し、完了を確認したものです。</figcaption>
               </figure>
               <p>この操作で、応募フォーム、回答先シート、自分用の履歴書テンプレート、「生成された履歴書」フォルダ、フォーム送信時の自動実行設定が作成されます。自分用のテンプレートは、B14の「使用中のテンプレートURL」から開けます。</p>
               <p>自動実行設定を確認する場合は、Apps Script左側の「トリガー（Triggers）」を開きます。「onFormSubmit」「スプレッドシートから・フォーム送信時」が1件表示されれば設定済みです。手動で追加する必要はありません。</p>
               <figure class="guide-figure guide-screenshot">
-                <div class="guide-image-scroll" tabindex="0" role="region" aria-label="フォーム送信時のonFormSubmitトリガーが1件作成された画面"><img src="/google-forms-profile/screenshots/04b-created-trigger.png?v=20261203-native-code" alt="フォーム送信時のonFormSubmitトリガーが1件作成された画面" width="835" height="122" loading="lazy" decoding="async" /></div><p class="guide-image-hint" data-image-hint hidden>横にスクロールして全体を確認できます。</p>
+                <img src="/google-forms-profile/screenshots/04b-created-trigger.png?v=20261203-fit-images" alt="フォーム送信時のonFormSubmitトリガーが1件作成された画面" width="835" height="122" loading="lazy" decoding="async" />
                 <figcaption>初期設定によって作成された、フォーム送信時のトリガー。</figcaption>
               </figure>
               <h3>5. 作成された応募フォームを確認する</h3>
               <p>設定シートB11の「応募フォーム編集URL」を開きます。氏名、ふりがな、メールアドレス、生年月日、居住地、希望職種、学歴・職歴、資格・スキル、活動リンク、自己PR、志望動機の11項目が用意されています。</p>
               <figure class="guide-figure guide-screenshot">
-                <div class="guide-image-scroll" tabindex="0" role="region" aria-label="氏名やメールアドレスの質問が用意されたGoogleフォームの編集画面"><img src="/google-forms-profile/screenshots/05-created-form.png?v=20261203-native-code" alt="氏名やメールアドレスの質問が用意されたGoogleフォームの編集画面" width="843" height="668" loading="lazy" decoding="async" /></div><p class="guide-image-hint" data-image-hint hidden>横にスクロールして全体を確認できます。</p>
+                <img src="/google-forms-profile/screenshots/05-created-form.png?v=20261203-fit-images" alt="氏名やメールアドレスの質問が用意されたGoogleフォームの編集画面" width="843" height="668" loading="lazy" decoding="async" />
                 <figcaption>実際に作成されたGoogleフォームの編集画面。テーマや配色は標準のままです。</figcaption>
               </figure>
               <p>フォームのタイトルや説明文は、受付する内容に合わせて変更できます。まずは質問名を変えずにテストしてください。質問名と履歴書の差し込み欄が対応しているため、質問の追加や名称変更には連携側の調整も必要です。</p>
@@ -322,21 +322,21 @@ function escapePattern_(value) {
               </div>
               <p>Apps Scriptで「onFormSubmit」を直接実行する操作ではテストできません。フォームの回答画面にある送信ボタンから送信します。</p>
               <figure class="guide-figure guide-screenshot">
-                <div class="guide-image-scroll" tabindex="0" role="region" aria-label="履歴書作成フォームの送信を受け付けた確認画面"><img src="/google-forms-profile/screenshots/06-form-submitted.png?v=20261203-native-code" alt="履歴書作成フォームの送信を受け付けた確認画面" width="665" height="305" loading="lazy" decoding="async" /></div><p class="guide-image-hint" data-image-hint hidden>横にスクロールして全体を確認できます。</p>
+                <img src="/google-forms-profile/screenshots/06-form-submitted.png?v=20261203-fit-images" alt="履歴書作成フォームの送信を受け付けた確認画面" width="665" height="305" loading="lazy" decoding="async" />
                 <figcaption>回答画面から実際に送信したあとの確認画面。</figcaption>
               </figure>
               <p>スプレッドシートの「フォームの回答 1」タブを開き、回答が追加されていることを確認します。右側の管理列に履歴書とPDFのURLが入り、「処理状態」が「作成済み（メール停止）」になれば、履歴書とPDFの自動作成は完成です。メール送信を有効にした場合は「送信済み」になります。</p>
               <figure class="guide-figure guide-screenshot">
-                <div class="guide-image-scroll" tabindex="0" role="region" aria-label="回答シートの履歴書URL・PDF URL・作成済みの管理列の画面"><img src="/google-forms-profile/screenshots/07-response-status.png?v=20261203-native-code" alt="回答シートの履歴書URL・PDF URL・作成済みの管理列" width="420" height="92" loading="lazy" decoding="async" /></div><p class="guide-image-hint" data-image-hint hidden>横にスクロールして全体を確認できます。</p>
+                <img src="/google-forms-profile/screenshots/07-response-status.png?v=20261203-fit-images" alt="回答シートの履歴書URL・PDF URL・作成済みの管理列" width="420" height="92" loading="lazy" decoding="async" />
                 <figcaption>回答シートの管理列で、作成された資料のURLと処理状態を確認します。</figcaption>
               </figure>
               <p>設定シートB13の「生成済みフォルダURL」を開くと、GoogleドキュメントとPDFが保存されています。回答の文章が対応する欄に入り、長い文章や改行も読める状態かを確認してください。</p>
               <figure class="guide-figure guide-screenshot">
-                <div class="guide-image-scroll" tabindex="0" role="region" aria-label="架空の応募内容が表の中に転記されたGoogleドキュメントの画面"><img src="/google-forms-profile/screenshots/08-generated-resume.png?v=20261203-native-code" alt="架空の応募内容が表の中に転記されたGoogleドキュメント" width="713" height="662" loading="lazy" decoding="async" /></div><p class="guide-image-hint" data-image-hint hidden>横にスクロールして全体を確認できます。</p>
+                <img src="/google-forms-profile/screenshots/08-generated-resume.png?v=20261203-fit-images" alt="架空の応募内容が表の中に転記されたGoogleドキュメント" width="713" height="662" loading="lazy" decoding="async" />
                 <figcaption>フォームの回答から作成した履歴書の複製。メール欄のみ撮影用に匿名化しています。</figcaption>
               </figure>
               <figure class="guide-figure guide-screenshot">
-                <div class="guide-image-scroll" tabindex="0" role="region" aria-label="Google Driveの生成された履歴書フォルダに保存されたドキュメントとPDFの画面"><img src="/google-forms-profile/screenshots/09-output-folder.png?v=20261203-native-code" alt="Google Driveの生成された履歴書フォルダに保存されたドキュメントとPDF" width="780" height="620" loading="lazy" decoding="async" /></div><p class="guide-image-hint" data-image-hint hidden>横にスクロールして全体を確認できます。</p>
+                <img src="/google-forms-profile/screenshots/09-output-folder.png?v=20261203-fit-images" alt="Google Driveの生成された履歴書フォルダに保存されたドキュメントとPDF" width="780" height="620" loading="lazy" decoding="async" />
                 <figcaption>実際の保存先フォルダ。複数のテスト回答から、それぞれドキュメントとPDFが作成されています。</figcaption>
               </figure>
               <p>スクリーンショットの履歴書は、実際に生成したドキュメントを撮影用に複製したものです。動作確認に使ったメールアドレスの欄だけを、<code>applicant@example.com</code>へ変更しています。</p>
@@ -347,7 +347,7 @@ function escapePattern_(value) {
               <p>メール送信を「有効」にすると、フォームの「メールアドレス」欄に入力した宛先へ、履歴書のコピーが自動送信されます。送信元は、初期設定と認証を行ったGoogleアカウントです。</p>
               <p>メールには<strong>履歴書のPDFを添付</strong>し、本文には<strong>Googleドキュメントのリンク</strong>を記載します。PDFは受信したメールから保存でき、ドキュメントはGoogleアカウントで開いて自分のDriveへコピーできます。</p>
               <figure class="guide-figure guide-screenshot">
-                <div class="guide-image-scroll" tabindex="0" role="region" aria-label="Gmailで受信した履歴書のコピーと、Googleドキュメントのリンク・PDF添付の画面"><img src="/google-forms-profile/screenshots/10-gmail-received.png?v=20261203-native-code" alt="Gmailで受信した履歴書のコピーと、Googleドキュメントのリンク・PDF添付" width="710" height="375" loading="lazy" decoding="async" /></div><p class="guide-image-hint" data-image-hint hidden>横にスクロールして全体を確認できます。</p>
+                <img src="/google-forms-profile/screenshots/10-gmail-received.png?v=20261203-fit-images" alt="Gmailで受信した履歴書のコピーと、Googleドキュメントのリンク・PDF添付" width="710" height="375" loading="lazy" decoding="async" />
                 <figcaption>実際に受信したメールの本文とPDF添付（2026年11月の動作確認時）。</figcaption>
               </figure>
               <p>上の画面は、テスト回答を送信したあと、実際にGmailで受信したメールです。送受信者情報を含むヘッダーとサイドバーを省き、本文と添付部分を切り出して掲載しています。</p>
