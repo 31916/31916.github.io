@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5efe1" />
     <meta name="robots" content="noindex" />
-    <title>はじめてのDiscordボット：話しかけると参加方法を教えてくれる案内係を作ろう</title>
-    <meta name="description" content="Pythonで質問に応じた返事を作り、Discordで参加方法を案内するボットを動かす入門ガイドです。" />
+    <title>はじめてのDiscordボット：ボタンを押すと「練習参加」ロールが付くまで</title>
+    <meta name="description" content="Pythonで参加ボタンを作り、押した人に練習用のDiscordロールを付けます。ロールの準備から動作確認までを解説します。" />
     <meta name="author" content="31916" />
-    <meta property="og:title" content="はじめてのDiscordボット：話しかけると参加方法を教えてくれる案内係を作ろう" />
-    <meta property="og:description" content="Pythonで質問に応じた返事を作り、Discordで参加方法を案内するボットを動かす入門ガイドです。" />
+    <meta property="og:title" content="はじめてのDiscordボット：ボタンを押すと「練習参加」ロールが付くまで" />
+    <meta property="og:description" content="Pythonで参加ボタンを作り、押した人に練習用のDiscordロールを付けます。ロールの準備から動作確認までを解説します。" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://31916.ch/posts/discord-role-bot/" />
     <link rel="canonical" href="https://31916.ch/posts/discord-role-bot/" />
@@ -63,56 +63,72 @@
         <header class="guide-hero">
           <a class="guide-back-link" href="/posts/">投稿一覧へ</a>
           <p class="guide-eyebrow">Discord / Python</p>
-          <h1>はじめてのDiscordボット：話しかけると参加方法を教えてくれる案内係を作ろう</h1>
-          <p class="guide-summary">「参加するにはどうしたらいいですか？」と聞かれるたびに、同じ案内を書いていませんか。まずは自分のパソコンで返事を一つ作り、その返事をDiscordのテキストチャンネルに届けてみましょう。</p>
+          <h1>はじめてのDiscordボット：ボタンを押すと「練習参加」ロールが付くまで</h1>
+          <p class="guide-summary">Discordで名前を押すと、プロフィールに「参加者」などの札が付いていることがあります。これがロールです。今回は、チャンネルに「参加する」ボタンを置き、押した人に「練習参加」という札を付けてみます。</p>
         </header>
         <div class="guide-article" style="max-width: 48rem; margin-inline: auto">
           <section class="guide-section">
-            <h2>まずは、パソコンに返事をさせてみよう</h2>
-            <p>Python 3を用意し、作業用のフォルダーを一つ作ります。テキストエディターで次の3行を書き、そのフォルダーに <code>bot.py</code> という名前で保存してください。</p>
-            <pre data-no-translate><code>guide = "参加したい方は、自己紹介をひと言どうぞ。"
-question = input("何を知りたいですか？ ")
-print(guide if "参加" in question else "「参加」と入力すると、参加方法を案内します。")</code></pre>
-            <p>作業フォルダーでターミナルを開き、Windowsなら <code>py bot.py</code>、macOSなら <code>python3 bot.py</code> と入力します。「何を知りたいですか？」に「参加したい」と答えたら、もう一度実行して、今度は「こんにちは」と答えてみてください。</p>
-            <p><code>question</code> は入力した言葉に付けた名前です。最後の行では、その中に「参加」が含まれていれば <code>guide</code> の案内文を、それ以外なら入力のヒントを表示します。これで、質問に応じて返事を選ぶ部分ができました。</p>
+            <h2>ボタンを押したら、何が起きる？</h2>
+            <p>もとになったボットでは、参加者がボタンから手続きを始め、条件を満たしたことを確認してからロールを付けます。ここではボタンとロールの関係を試せるよう、誰でも受け取れる練習用ロールを一つだけ用意します。</p>
+            <p>プログラムに頼みたいことを日本語で書くと、「押した人を調べる。その人がすでに札を持っていれば『参加済みです』と返す。初めてなら札を付ける」です。Pythonでは、この「もし、すでに持っていたら」という分かれ道を <code>if</code> と書きます。</p>
           </section>
           <section class="guide-section">
             <h2>練習用サーバーにボットを招待する</h2>
             <ol>
               <li>自分で管理できる練習用サーバーを用意します。<a href="https://discord.com/developers/applications">Discord Developer Portal</a> を開き、「New Application」で「案内係」など好きな名前を付けます。</li>
-              <li>「Installation」で「Guild Install」を有効にします。「Default Install Settings」の「Guild Install」で <code>bot</code> スコープを選び、権限に「View Channels」と「Send Messages」を追加して保存します。</li>
+              <li>「Installation」で「Guild Install」を有効にします。「Default Install Settings」の「Guild Install」で <code>bot</code> スコープを選び、権限に「View Channels」「Send Messages」「Manage Roles」を追加して保存します。</li>
               <li>「Install Link」の「Discord Provided Link」をコピーして開き、練習用サーバーに追加します。この時点では案内係はオフラインです。</li>
               <li>「Bot」ページの「Reset Token」でトークンを発行します。これはプログラムが案内係としてログインするための秘密の鍵です。起動時に自分のターミナルにだけ貼り付けます。</li>
             </ol>
           </section>
           <section class="guide-section">
-            <h2>返事の届け先をDiscordに変える</h2>
-            <p>同じターミナルで <code>py -m pip install discord.py</code> を実行します。macOSでは先頭の <code>py</code> を <code>python3</code> に置き換えてください。これでPythonからDiscordに接続するための部品が入ります。先ほどの <code>bot.py</code> を次の内容に書き換えます。</p>
+            <h2>「練習参加」という札を用意する</h2>
+            <p>Discordの「サーバー設定」から「ロール」を開き、「練習参加」というロールを作ります。色はお好みで。練習用なので権限は追加しません。ロールの一覧で案内係のロールを「練習参加」より上へ移動して保存します。ボットが付けられるのは、自分より下にあるロールです。</p>
+            <p>Discordの「ユーザー設定」→「詳細設定」で「開発者モード」をオンにします。先ほどのロール一覧で「練習参加」のメニューから「ロールIDをコピー」を選びます。この数字で、プログラムにどの札を付けるかを伝えます。</p>
+          </section>
+          <section class="guide-section">
+            <h2>参加ボタンの動きをPythonで書く</h2>
+            <p>パソコンに <a href="https://www.python.org/downloads/">Python 3</a> を用意し、練習用のフォルダーを作ります。そのフォルダーでターミナルを開き、Windowsなら <code>py -m pip install discord.py</code>、macOSなら <code>python3 -m pip install discord.py</code> を実行してください。これでPythonからDiscordを操作する部品が入ります。</p>
+            <p>テキストエディターに次のコードを貼り付けて、練習用フォルダーに <code>bot.py</code> という名前で保存します。</p>
             <pre data-no-translate><code>from getpass import getpass
 import discord
 
-guide = "参加したい方は、自己紹介をひと言どうぞ。"
+role_id = int(input("練習参加のロールID: "))
 client = discord.Client(intents=discord.Intents.default())
+
+class JoinPanel(discord.ui.View):
+    @discord.ui.button(label="参加する", style=discord.ButtonStyle.primary)
+    async def join(self, interaction, button):
+        member = interaction.user
+        role = interaction.guild.get_role(role_id)
+        if role is None:
+            reply = "練習用ロールが見つかりません。IDを確認してください。"
+        elif role in member.roles:
+            reply = "すでに参加済みです。"
+        else:
+            try:
+                await member.add_roles(role)
+                reply = "「練習参加」ロールを付けました。"
+            except discord.Forbidden:
+                reply = "案内係のロールの順番と権限を確認してください。"
+        await interaction.response.send_message(reply, ephemeral=True)
 
 @client.event
 async def on_message(message):
-    if message.author.bot or client.user not in message.mentions:
-        return
+    if message.guild and not message.author.bot and client.user in message.mentions:
+        await message.channel.send("練習に参加しますか？", view=JoinPanel())
 
-    if "参加" in message.content:
-        await message.channel.send(guide)
-    else:
-        await message.channel.send("私にメンションして「参加」と聞いてください。")
-
-client.run(getpass("ボットのトークンを貼り付けてEnter: "))</code></pre>
-            <p>Discordにメッセージが届くたびに <code>on_message</code> が呼ばれます。最初の <code>if</code> で、ボットからの投稿と、案内係宛てのメンションがない投稿を読み飛ばします。その下は先ほどと同じ「参加」という言葉の判定です。返事は <code>message.channel.send</code> で、話しかけられたチャンネルに送ります。</p>
+client.run(getpass("ボットのトークン: "))</code></pre>
+            <p>読むときは <code>role in member.roles</code> と <code>member.add_roles(role)</code> の2か所に注目してください。前者は「押した人の札の中に、この札はある？」という質問です。答えが「はい」なら参加済みと伝え、「いいえ」なら後者で札を一つ付けます。結果はボタンを押した本人にだけ表示します。</p>
           </section>
           <section class="guide-section">
-            <h2>「@案内係 参加」と聞いてみよう</h2>
-            <p>もう一度 <code>bot.py</code> を実行し、トークンを貼り付けてEnterを押します。貼り付けた文字は画面に表示されません。案内係がオンラインになったら、練習用サーバーのテキストチャンネルで「@」を入力し、候補から自分のボットを選んで、その後に「参加」と書いて送信します。</p>
-            <blockquote><p>あなた：@案内係 参加<br>案内係：参加したい方は、自己紹介をひと言どうぞ。</p></blockquote>
-            <p>次は、メンションに続けて「こんにちは」と送ってみましょう。入力のヒントが返れば、どちらの返事も動いています。返信が来ないときは、案内係がオンラインか、名前を候補から選んだか、そのチャンネルで案内係に送信権限があるかを確認してください。</p>
-            <p>最後に、ターミナルでCtrl+Cを押してボットを止め、<code>guide</code> の引用符の中を自分のサーバーの案内に変えてみてください。保存して再起動すると、同じ「参加」という質問に、今度は自分で書いた言葉が返ります。</p>
+            <h2>一度押して、もう一度押してみよう</h2>
+            <ol>
+              <li>ターミナルでWindowsなら <code>py bot.py</code>、macOSなら <code>python3 bot.py</code> を実行します。「練習参加のロールID」にコピーした数字を入力し、次にボットのトークンを貼り付けます。トークンは画面に表示されません。</li>
+              <li>案内係がオンラインになったら、練習用サーバーのテキストチャンネルで「@」を入力し、候補から案内係を選んで送信します。「練習に参加しますか？」というメッセージに「参加する」ボタンが付きます。</li>
+              <li>ボタンを押し、サーバー内で自分のプロフィールを開いてみてください。「練習参加」の札が見えたら成功です。もう一度押すと、今度は「すでに参加済みです」と返ります。</li>
+            </ol>
+            <p>ボタンをしばらく放置して反応しなくなったら、もう一度案内係にメンションして新しいボタンを出してください。最後に <code>label="参加する"</code> の文字を「練習に申し込む」に変えて保存し、Ctrl+Cで停止してから再起動してみましょう。新しく出したボタンに、自分で書いた言葉が表示されます。</p>
           </section>
           <section class="guide-section">
             <h2>自分のサーバーでも使いたい方へ</h2>
