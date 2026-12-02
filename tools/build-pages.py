@@ -430,6 +430,8 @@ def render_public_html(content, settings=None, projects=None):
         footer = (ROOT / "assets/footer.html").read_text(encoding="utf-8").strip()
         if '<html lang="en">' in source:
             footer = footer.replace("コンタクト", "Contact").replace("メールアドレスをコピー", "Copy email address")
+        if '<body data-standalone-release>' in source:
+            footer = footer.replace('<a href="/">31916</a>', '<span>31916</span>')
         resources = re.search(r'<div class="footer-resources">(.*?)</div>', source, flags=re.S)
         footer_start = source.find('<footer class="site-footer shell" id="contact">')
         if resources and footer_start >= 0 and resources.start() > footer_start:
