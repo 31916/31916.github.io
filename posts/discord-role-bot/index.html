@@ -25,10 +25,14 @@
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
     <style>
-      .guide-section pre { overflow-x: auto; padding: 1rem; background: white; color: #202020; border: 1px solid #aaa; line-height: 1.6; }
+      .code-panel { min-width: 0; background: white; color: #202020; border: 1px solid #bbb; border-radius: .5rem; }
+      .code-tools { display: flex; justify-content: flex-end; padding: .5rem .6rem 0; }
+      .code-panel pre { overflow-x: auto; margin: 0; padding: .5rem 1rem 1rem; line-height: 1.6; }
       .guide-section code { background: transparent; }
       .guide-section pre code { padding: 0; color: inherit; word-break: normal; }
-      #copy-python { padding: .45rem .8rem; cursor: pointer; }
+      #copy-python { display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .6rem; border: 1px solid #ccc; border-radius: .35rem; background: white; color: #333; font: inherit; font-size: .85rem; cursor: pointer; }
+      #copy-python[hidden] { display: none; }
+      #copy-python:hover, #copy-python:focus-visible { background: #f3f3f3; border-color: #777; }
     </style>
   </head>
   <body>
@@ -95,9 +99,14 @@
             <h2>参加ボタンの動きをPythonで書く</h2>
             <p>パソコンに <a href="https://www.python.org/downloads/">Python 3</a> を用意し、練習用のフォルダーを作ります。そのフォルダーでターミナルを開き、Windowsなら <code>py -m pip install discord.py</code>、macOSなら <code>python3 -m pip install discord.py</code> を実行してください。これでPythonからDiscordを操作する部品が入ります。</p>
             <p>テキストエディターに次のコードを貼り付けて、練習用フォルダーに <code>bot.py</code> という名前で保存します。</p>
-            <button type="button" id="copy-python" hidden>Pythonコードをコピー</button>
-            <span role="status" id="copy-status"></span>
-            <pre data-no-translate><code id="python-source">from getpass import getpass
+            <div class="code-panel">
+              <div class="code-tools">
+                <button type="button" id="copy-python" aria-label="Pythonコードをコピー" hidden>
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+                  コピー
+                </button>
+              </div>
+              <pre data-no-translate><code id="python-source">from getpass import getpass
 import discord
 
 role_id = int(input("練習参加のロールID: "))
@@ -126,6 +135,8 @@ async def on_message(message):
         await message.channel.send("練習に参加しますか？", view=JoinPanel())
 
 client.run(getpass("ボットのトークン: "))</code></pre>
+            </div>
+            <span role="status" id="copy-status"></span>
             <p>読むときは <code>role in member.roles</code> と <code>member.add_roles(role)</code> の2か所に注目してください。前者は「押した人の札の中に、この札はある？」という質問です。答えが「はい」なら参加済みと伝え、「いいえ」なら後者で札を一つ付けます。結果はボタンを押した本人にだけ表示します。</p>
           </section>
           <section class="guide-section">
