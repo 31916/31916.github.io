@@ -9,51 +9,47 @@
   contents?.addEventListener("toggle", updateContentsLabel);
   updateContentsLabel();
 
-  const viewer = document.querySelector(".image-viewer");
-  if (!viewer || typeof viewer.showModal !== "function") return;
-  const image = viewer.querySelector("img");
-  const title = viewer.querySelector("#image-viewer-title");
-  const zoom = viewer.querySelector("[data-image-zoom]");
-  const close = viewer.querySelector("[data-image-close]");
-  const original = viewer.querySelector("[data-image-original]");
-  const viewport = viewer.querySelector(".image-viewer-content");
-  let opener;
+  document.querySelectorAll(".guide-image-scroll").forEach((frame) => {
+    const image = frame.querySelector("img");
+    const hint = frame.parentElement.querySelector("[data-image-hint]");
+    const updateHint = () => {
+      if (hint) hint.hidden = frame.scrollWidth <= frame.clientWidth + 1;
+    };
+    new ResizeObserver(updateHint).observe(frame);
+    image?.addEventListener("load", updateHint);
+    updateHint();
+  });
 
-  function resetZoom() {
-    viewer.classList.remove("is-zoomed");
-    zoom.setAttribute("aria-pressed", "false");
-    zoom.textContent = "等倍で見る";
-    viewport.scrollTo(0, 0);
-  }
-  document.querySelectorAll(".guide-screenshot a").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const preview = link.querySelector("img");
-      opener = link;
-      image.src = link.href;
-      image.alt = preview.alt;
-      title.textContent = preview.alt;
-      original.href = link.href;
-      resetZoom();
-      viewer.showModal();
-      document.documentElement.classList.add("image-viewer-open");
-      close.focus();
+  document.querySelectorAll("[data-copy-code]").forEach((button) => {
+    const source = document.getElementById(button.dataset.copyCode);
+    const status = document.querySelector("[data-code-copy-status]");
+    const copyIcon = button.querySelector("[data-code-copy-icon]");
+    const copiedIcon = button.querySelector("[data-code-copied-icon]");
+    let resetTimer;
+    button.addEventListener("click", async () => {
+      if (!source) return;
+      clearTimeout(resetTimer);
+      button.disabled = true;
+      try {
+        await navigator.clipboard.writeText(source.textContent.trim() + "\n");
+        copyIcon.toggleAttribute("hidden", true);
+        copiedIcon.toggleAttribute("hidden", false);
+        status.textContent = "サンプルコードをコピーしました。Apps Scriptに貼り付けて保存してください。";
+        resetTimer = setTimeout(() => {
+          copyIcon.toggleAttribute("hidden", false);
+          copiedIcon.toggleAttribute("hidden", true);
+          status.textContent = "";
+        }, 6000);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(source);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = "コードを選択しました。Ctrl＋C（Macは⌘＋C）でコピーしてください。";
+      } finally {
+        button.disabled = false;
+      }
     });
-  });
-  zoom.addEventListener("click", () => {
-    const expanded = viewer.classList.toggle("is-zoomed");
-    zoom.setAttribute("aria-pressed", String(expanded));
-    zoom.textContent = expanded ? "全体を見る" : "等倍で見る";
-    viewport.scrollTo(0, 0);
-  });
-  close.addEventListener("click", () => viewer.close());
-  viewer.addEventListener("click", (event) => {
-    const rect = viewer.getBoundingClientRect();
-    if (event.target === viewer && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) viewer.close();
-  });
-  viewer.addEventListener("close", () => {
-    document.documentElement.classList.remove("image-viewer-open");
-    opener?.focus({ preventScroll: true });
   });
 })();

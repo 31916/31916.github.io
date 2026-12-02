@@ -84,6 +84,7 @@ PUBLIC = (
     "google-forms-profile/screenshots/07-response-status.png",
     "google-forms-profile/screenshots/08-generated-resume.png",
     "google-forms-profile/screenshots/09-output-folder.png",
+    "google-forms-profile/screenshots/10-gmail-received.png",
     "assets/art/google-forms-profile-icons-LICENSE.txt",
     "google-forms-profile/screenshots/previews/01-resume-template.webp",
     "google-forms-profile/screenshots/previews/02-spreadsheet-settings.webp",
@@ -409,6 +410,9 @@ def render_public_html(content, settings=None, projects=None):
         settings = json.loads((ROOT / "assets/identity.json").read_text(encoding="utf-8"))
     identity_assets(settings)
     source = content.decode("utf-8")
+    if "<!-- resume-sample-code:start -->" in source:
+        sample = (ROOT / "google-forms-profile/sample.gs").read_text(encoding="utf-8").rstrip()
+        source = replace_project_slot(source, "resume-sample-code", escape(sample))
     if "<!-- home-introduction -->" in source:
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         intro = re.search(r"<!-- home-introduction:start -->(.*?)<!-- home-introduction:end -->", home, re.S)

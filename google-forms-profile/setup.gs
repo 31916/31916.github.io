@@ -35,8 +35,8 @@ function setupAutomation() {
   book.setSpreadsheetTimeZone('Asia/Tokyo');
   book.setSpreadsheetLocale('ja_JP');
   const form = FormApp.create('履歴書作成フォーム', false);
-  form.setDescription('回答内容から履歴書を作成し、入力したメールアドレスへPDFとGoogleドキュメントのリンクを送ります。');
-  form.setConfirmationMessage('送信を受け付けました。履歴書のコピーをメールでお送りします。');
+  form.setDescription('回答内容から履歴書とPDFを自動作成します。メール送信が有効な場合は、入力したアドレスへコピーを送ります。');
+  form.setConfirmationMessage('送信を受け付けました。回答内容から履歴書とPDFを作成します。');
   RESUME_FIELDS.forEach(function (field) {
     const item = field[1] ? form.addParagraphTextItem() : form.addTextItem();
     item.setTitle(field[0]).setRequired(field[2]);

@@ -1,93 +1,154 @@
-function onFormSubmit(e) {
-  const TEMPLATE_DOC_ID = 'YOUR_TEMPLATE_DOC_ID';
-  const SAVE_FOLDER_ID = 'YOUR_SAVE_FOLDER_ID';
+/** Googleフォームから履歴書を作成し、回答者へPDFのコピーを送ります。 */
+const RESUME_FIELDS = [
+  ['氏名', false, true],
+  ['ふりがな', false, true],
+  ['メールアドレス', false, true],
+  ['生年月日', false, false],
+  ['居住地', false, false],
+  ['希望職種', false, false],
+  ['学歴・職歴', true, true],
+  ['資格・スキル', true, false],
+  ['活動リンク', false, false],
+  ['自己PR', true, true],
+  ['志望動機', true, true]
+];
 
-  if (!e || !e.range || !e.values) {
-    throw new Error(
-      '回答先スプレッドシートのフォーム送信トリガーから実行してください。'
-    );
+function setupAutomation() {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  const config = book.getSheetByName('設定');
+  if (!config) throw new Error('設定シートがありません。配布用スプレッドシートをコピーしてください。');
+  const properties = PropertiesService.getScriptProperties();
+  if (properties.getProperty('BOOK_ID') === book.getId() && properties.getProperty('FORM_ID')) {
+    config.getRange('B10').setValue('初期設定済み');
+    console.log('初期設定済みです。設定シートの回答フォームURLからテストしてください。');
+    return;
   }
-
-  const sheet = e.range.getSheet();
-  const header = sheet
-    .getRange(1, 1, 1, sheet.getLastColumn())
-    .getDisplayValues()[0];
-  const rowData = e.values;
-
-  function getPartial(keyword) {
-    const matches = [];
-
-    for (let i = 0; i < header.length; i++) {
-      if (header[i].toLowerCase().includes(keyword.toLowerCase())) {
-        matches.push(i);
-      }
+  const folderValue = config.getRange('B6').getDisplayValue().trim();
+  const root = folderValue
+    ? DriveApp.getFolderById(extractId_(folderValue))
+    : DriveApp.createFolder('フォーム履歴書');
+  const sourceUrl = config.getRange('B7').getDisplayValue().trim();
+  if (!sourceUrl) throw new Error('設定シートB7へ履歴書テンプレートのURLを入力してください。');
+  const template = DriveApp.getFileById(extractId_(sourceUrl)).makeCopy('履歴書テンプレート（使用中）', root);
+  const output = root.createFolder('生成された履歴書');
+  DriveApp.getFileById(book.getId()).moveTo(root);
+  book.setSpreadsheetTimeZone('Asia/Tokyo');
+  book.setSpreadsheetLocale('ja_JP');
+  const form = FormApp.create('履歴書作成フォーム', false);
+  form.setDescription('回答内容から履歴書とPDFを自動作成します。メール送信が有効な場合は、入力したアドレスへコピーを送ります。');
+  form.setConfirmationMessage('送信を受け付けました。回答内容から履歴書とPDFを作成します。');
+  RESUME_FIELDS.forEach(function (field) {
+    const item = field[1] ? form.addParagraphTextItem() : form.addTextItem();
+    item.setTitle(field[0]).setRequired(field[2]);
+    if (field[0] === 'メールアドレス') {
+      item.setHelpText('履歴書のコピーを受け取るメールアドレス');
+      item.setValidation(FormApp.createTextValidation().requireTextIsEmail().build());
     }
-
-    if (matches.length !== 1) {
-      throw new Error('質問を一意に特定できません: ' + keyword);
-    }
-
-    return String(rowData[matches[0]] || '');
-  }
-
-  // 配列の順番と、テンプレートの行の順番をそろえる
-  const fields = [
-    { keyword: 'Your Name', link: false },
-    { keyword: 'Nick Name', link: false },
-    { keyword: 'Country of residence', link: false },
-    { keyword: 'YouTube channel', link: true },
-    { keyword: 'Self-Introduction', link: true },
-    { keyword: 'Motivation', link: false }
-  ];
-
-  const answers = fields.map(function (field) {
-    return getPartial(field.keyword);
+    if (field[0] === '生年月日') item.setHelpText('例：2000年1月1日');
+    if (field[0] === '活動リンク') item.setHelpText('ポートフォリオや活動先のURLを1つ入力してください。');
   });
+  form.setDestination(FormApp.DestinationType.SPREADSHEET, book.getId());
+  DriveApp.getFileById(form.getId()).moveTo(root);
+  SpreadsheetApp.flush();
+  const response = book.getSheets().find(function (sheet) {
+    return sheet.getFormUrl() !== null;
+  });
+  if (!response) throw new Error('回答先シートを確認できませんでした。設定を確認してください。');
+  const metadata = ['履歴書URL', 'PDF URL', '処理状態', '送信日時', 'エラー内容'];
+  response.getRange(1, response.getLastColumn() + 1, 1, metadata.length).setValues([metadata]);
+  properties.setProperties({
+    BOOK_ID: book.getId(), FORM_ID: form.getId(), TEMPLATE_ID: template.getId(),
+    OUTPUT_ID: output.getId(), RESPONSE_SHEET_ID: String(response.getSheetId())
+  });
+  ScriptApp.getProjectTriggers().forEach(function (trigger) {
+    if (trigger.getHandlerFunction() === 'onFormSubmit') ScriptApp.deleteTrigger(trigger);
+  });
+  ScriptApp.newTrigger('onFormSubmit').forSpreadsheet(book).onFormSubmit().create();
+  form.setPublished(true);
+  config.getRange('B6').setValue(root.getUrl());
+  config.getRange('B10:B16').setValues([
+    ['初期設定済み'], [form.getEditUrl()], [form.getPublishedUrl()], [output.getUrl()],
+    [template.getUrl()], [response.getName()], ['テスト回答を送信してください']
+  ]);
+  console.log('初期設定が完了しました。回答フォーム：' + form.getPublishedUrl());
+}
 
-  const numberStr = String(e.range.getRow() - 1).padStart(3, '0');
-
-  const copiedFile = DriveApp.getFileById(TEMPLATE_DOC_ID).makeCopy(
-    'data' + numberStr,
-    DriveApp.getFolderById(SAVE_FOLDER_ID)
-  );
-
-  const doc = DocumentApp.openById(copiedFile.getId());
-
-  try {
-    const table = doc.getBody().getTables()[0];
-
-    if (!table || table.getNumRows() !== fields.length) {
-      throw new Error(
-        'テンプレートの先頭に2列6行の表を用意してください。'
-      );
-    }
-
-    for (let row = 0; row < fields.length; row++) {
-      if (table.getRow(row).getNumCells() !== 2) {
-        throw new Error(
-          '表の各行はセルを結合せず2列にしてください。'
-        );
-      }
-    }
-
-    fields.forEach(function (field, row) {
-      const value = answers[row];
-      const cell = table.getCell(row, 1);
-
-      cell.setText(value);
-
-      if (value) {
-        const text = cell.editAsText();
-        text.setBold(true);
-
-        if (field.link && /^https?:\/\//i.test(value)) {
-          text.setLinkUrl(value);
-        }
-      }
-    });
-  } finally {
-    doc.saveAndClose();
+function onFormSubmit(e) {
+  if (!e || !e.range || !e.namedValues) {
+    throw new Error('フォームの回答画面から送信してテストしてください。');
   }
+  const properties = PropertiesService.getScriptProperties();
+  const sheet = e.range.getSheet();
+  const book = sheet.getParent();
+  if (book.getId() !== properties.getProperty('BOOK_ID') ||
+      String(sheet.getSheetId()) !== properties.getProperty('RESPONSE_SHEET_ID')) return;
+  const lock = LockService.getDocumentLock();
+  lock.waitLock(30000);
+  try {
+    const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getDisplayValues()[0];
+    const row = e.range.getRow();
+    const cell = function (title) {
+      const index = headers.indexOf(title);
+      if (index < 0) throw new Error('管理列がありません：' + title);
+      return sheet.getRange(row, index + 1);
+    };
+    const state = cell('処理状態').getDisplayValue();
+    if (state === '送信済み' || state === '送信中') return;
+    cell('処理状態').setValue('作成中');
+    const answers = {};
+    RESUME_FIELDS.forEach(function (field) {
+      answers[field[0]] = String((e.namedValues[field[0]] || [''])[0]);
+    });
+    const email = answers['メールアドレス'].trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('メールアドレスを確認してください。');
+    const now = new Date();
+    answers['作成日'] = Utilities.formatDate(now, 'Asia/Tokyo', 'yyyy年M月d日');
+    const title = '履歴書_' + answers['氏名'].replace(/[\r\n]/g, '') + '_' + Utilities.formatDate(now, 'Asia/Tokyo', 'yyyyMMdd_HHmmss');
+    const output = DriveApp.getFolderById(properties.getProperty('OUTPUT_ID'));
+    const copied = DriveApp.getFileById(properties.getProperty('TEMPLATE_ID')).makeCopy(title, output);
+    const doc = DocumentApp.openById(copied.getId());
+    const body = doc.getBody();
+    Object.keys(answers).forEach(function (key) {
+      body.replaceText(escapePattern_('{{' + key + '}}'), answers[key]);
+    });
+    doc.saveAndClose();
+    const ownerEmail = Session.getEffectiveUser().getEmail();
+    if (email.toLowerCase() !== ownerEmail.toLowerCase()) copied.addViewer(email);
+    const pdf = copied.getAs(MimeType.PDF).setName(title + '.pdf');
+    const pdfFile = output.createFile(pdf);
+    cell('履歴書URL').setValue(copied.getUrl());
+    cell('PDF URL').setValue(pdfFile.getUrl());
+    const config = book.getSheetByName('設定');
+    if (config.getRange('B8').getDisplayValue() === '有効') {
+      cell('処理状態').setValue('送信中');
+      SpreadsheetApp.flush();
+      GmailApp.sendEmail(email, '【履歴書作成】履歴書のコピーをお送りします',
+        answers['氏名'] + ' 様\n\nフォームへのご入力ありがとうございます。\n履歴書のコピーをPDFで添付しました。\n\nGoogleドキュメントでも確認できます。\n' + copied.getUrl() +
+        '\n\n内容を確認し、必要に応じてご自身のDriveにコピーしてご利用ください。',
+        { name: '履歴書作成フォーム', attachments: [pdf] });
+      cell('送信日時').setValue(new Date()).setNumberFormat('yyyy/mm/dd hh:mm:ss');
+      cell('処理状態').setValue('送信済み');
+      config.getRange('B16').setValue('履歴書・PDFを作成し、回答者へメール送信しました');
+    } else {
+      cell('処理状態').setValue('作成済み（メール停止）');
+      config.getRange('B16').setValue('履歴書・PDFを作成しました（メール停止）');
+    }
+  } catch (error) {
+    const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getDisplayValues()[0];
+    const index = headers.indexOf('エラー内容');
+    if (index >= 0) sheet.getRange(e.range.getRow(), index + 1).setValue(String(error.message || error));
+    throw error;
+  } finally {
+    lock.releaseLock();
+  }
+}
 
-  Logger.log('作成したドキュメントURL: ' + copiedFile.getUrl());
+function extractId_(value) {
+  const match = String(value).match(/[-\w]{25,}/);
+  if (!match) throw new Error('Google DriveのURLまたはIDを確認してください。');
+  return match[0];
+}
+
+function escapePattern_(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
