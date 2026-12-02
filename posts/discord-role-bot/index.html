@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5efe1" />
     <meta name="robots" content="noindex" />
-    <title>Discordのロール付与をキューで処理する</title>
-    <meta name="description" content="Discordボットで、申請の受付とロールの付与を分けました。処理を待つ間に申請が取り消されたらどうするか、実装を例に紹介します。" />
+    <title>はじめてのDiscordボット：話しかけると参加方法を教えてくれる案内係を作ろう</title>
+    <meta name="description" content="Pythonで質問に応じた返事を作り、Discordで参加方法を案内するボットを動かす入門ガイドです。" />
     <meta name="author" content="31916" />
-    <meta property="og:title" content="Discordのロール付与をキューで処理する" />
-    <meta property="og:description" content="Discordボットで、申請の受付とロールの付与を分けました。処理を待つ間に申請が取り消されたらどうするか、実装を例に紹介します。" />
+    <meta property="og:title" content="はじめてのDiscordボット：話しかけると参加方法を教えてくれる案内係を作ろう" />
+    <meta property="og:description" content="Pythonで質問に応じた返事を作り、Discordで参加方法を案内するボットを動かす入門ガイドです。" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://31916.ch/posts/discord-role-bot/" />
     <link rel="canonical" href="https://31916.ch/posts/discord-role-bot/" />
@@ -24,6 +24,7 @@
     <script src="/js/i18n.js?v=20261121-clean-urls" defer></script>
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
+    <style>.guide-section pre { overflow-x: auto; padding: 1rem; background: #eee9df; line-height: 1.6; }</style>
   </head>
   <body>
     <a class="skip-link" href="#main">本文へ移動</a>
@@ -61,23 +62,61 @@
       <article>
         <header class="guide-hero">
           <a class="guide-back-link" href="/posts/">投稿一覧へ</a>
-          <p class="guide-eyebrow">TypeScript / Cloudflare Workers</p>
-          <h1>Discordのロール付与をキューで処理する</h1>
-          <p class="guide-summary">Discordボットで、申請の受付とロールの付与を分けました。処理を待つ間に申請が取り消されたらどうするか、実装を例に紹介します。</p>
+          <p class="guide-eyebrow">Discord / Python</p>
+          <h1>はじめてのDiscordボット：話しかけると参加方法を教えてくれる案内係を作ろう</h1>
+          <p class="guide-summary">「参加するにはどうしたらいいですか？」と聞かれるたびに、同じ案内を書いていませんか。まずは自分のパソコンで返事を一つ作り、その返事をDiscordのテキストチャンネルに届けてみましょう。</p>
         </header>
         <div class="guide-article" style="max-width: 48rem; margin-inline: auto">
           <section class="guide-section">
-            <h2>申請からロール付与まで</h2>
-            <p>Discordのロールは、メンバーがどのチャンネルに入れるかを決める仕組みの一つです。このボットでは、申請を受けたCloudflare Workersが、対象のメンバーと付与するロールをまとめてキューに送ります。キューを読み取る側がDiscord APIを呼び出して、初めてロールが付きます。</p>
+            <h2>まずは、パソコンに返事をさせてみよう</h2>
+            <p>Python 3を用意し、作業用のフォルダーを一つ作ります。テキストエディターで次の3行を書き、そのフォルダーに <code>bot.py</code> という名前で保存してください。</p>
+            <pre data-no-translate><code>guide = "参加したい方は、自己紹介をひと言どうぞ。"
+question = input("何を知りたいですか？ ")
+print(guide if "参加" in question else "「参加」と入力すると、参加方法を案内します。")</code></pre>
+            <p>作業フォルダーでターミナルを開き、Windowsなら <code>py bot.py</code>、macOSなら <code>python3 bot.py</code> と入力します。「何を知りたいですか？」に「参加したい」と答えたら、もう一度実行して、今度は「こんにちは」と答えてみてください。</p>
+            <p><code>question</code> は入力した言葉に付けた名前です。最後の行では、その中に「参加」が含まれていれば <code>guide</code> の案内文を、それ以外なら入力のヒントを表示します。これで、質問に応じて返事を選ぶ部分ができました。</p>
           </section>
           <section class="guide-section">
-            <h2>待っている間に申請が取り消されたら</h2>
-            <p>例えば、申請の直後に担当者がその申請を取り消したとします。キューには取り消し前の依頼が残っています。そこで、ボットは付与する直前にD1データベースで申請がまだ有効かを確かめ、無効ならその付与を飛ばします。</p>
-            <p>この確認の直後にも取り消しは起こり得ます。Discord側で付与に成功しても、D1に有効な付与として記録できなければ、ボットは付けたロールを外します。外部APIの呼び出しを挟むため、付与の前後で状態を確かめる設計にしました。</p>
+            <h2>練習用サーバーにボットを招待する</h2>
+            <ol>
+              <li>自分で管理できる練習用サーバーを用意します。<a href="https://discord.com/developers/applications">Discord Developer Portal</a> を開き、「New Application」で「案内係」など好きな名前を付けます。</li>
+              <li>「Installation」で「Guild Install」を有効にします。「Default Install Settings」の「Guild Install」で <code>bot</code> スコープを選び、権限に「View Channels」と「Send Messages」を追加して保存します。</li>
+              <li>「Install Link」の「Discord Provided Link」をコピーして開き、練習用サーバーに追加します。この時点では案内係はオフラインです。</li>
+              <li>「Bot」ページの「Reset Token」でトークンを発行します。これはプログラムが案内係としてログインするための秘密の鍵です。起動時に自分のターミナルにだけ貼り付けます。</li>
+            </ol>
           </section>
           <section class="guide-section">
-            <h2>失敗した処理をいつ再試行するか</h2>
-            <p>一度に付与するロールが多いときは、依頼を小さな単位に分けます。処理中にDiscord APIとの通信が失敗した場合は、キューに再試行を依頼します。失敗が続くほど次の試行までの間隔を延ばし、待ち時間には上限を設けました。再試行でも付与直前の確認を通るので、待っている間の取り消しを反映できます。</p>
+            <h2>返事の届け先をDiscordに変える</h2>
+            <p>同じターミナルで <code>py -m pip install discord.py</code> を実行します。macOSでは先頭の <code>py</code> を <code>python3</code> に置き換えてください。これでPythonからDiscordに接続するための部品が入ります。先ほどの <code>bot.py</code> を次の内容に書き換えます。</p>
+            <pre data-no-translate><code>from getpass import getpass
+import discord
+
+guide = "参加したい方は、自己紹介をひと言どうぞ。"
+client = discord.Client(intents=discord.Intents.default())
+
+@client.event
+async def on_message(message):
+    if message.author.bot or client.user not in message.mentions:
+        return
+
+    if "参加" in message.content:
+        await message.channel.send(guide)
+    else:
+        await message.channel.send("私にメンションして「参加」と聞いてください。")
+
+client.run(getpass("ボットのトークンを貼り付けてEnter: "))</code></pre>
+            <p>Discordにメッセージが届くたびに <code>on_message</code> が呼ばれます。最初の <code>if</code> で、ボットからの投稿と、案内係宛てのメンションがない投稿を読み飛ばします。その下は先ほどと同じ「参加」という言葉の判定です。返事は <code>message.channel.send</code> で、話しかけられたチャンネルに送ります。</p>
+          </section>
+          <section class="guide-section">
+            <h2>「@案内係 参加」と聞いてみよう</h2>
+            <p>もう一度 <code>bot.py</code> を実行し、トークンを貼り付けてEnterを押します。貼り付けた文字は画面に表示されません。案内係がオンラインになったら、練習用サーバーのテキストチャンネルで「@」を入力し、候補から自分のボットを選んで、その後に「参加」と書いて送信します。</p>
+            <blockquote><p>あなた：@案内係 参加<br>案内係：参加したい方は、自己紹介をひと言どうぞ。</p></blockquote>
+            <p>次は、メンションに続けて「こんにちは」と送ってみましょう。入力のヒントが返れば、どちらの返事も動いています。返信が来ないときは、案内係がオンラインか、名前を候補から選んだか、そのチャンネルで案内係に送信権限があるかを確認してください。</p>
+            <p>最後に、ターミナルでCtrl+Cを押してボットを止め、<code>guide</code> の引用符の中を自分のサーバーの案内に変えてみてください。保存して再起動すると、同じ「参加」という質問に、今度は自分で書いた言葉が返ります。</p>
+          </section>
+          <section class="guide-section">
+            <h2>自分のサーバーでも使いたい方へ</h2>
+            <p>参加受付やロール付与など、Discordで手作業を繰り返している方は、ボットに任せたい作業を一つ添えて<a href="/#contact">開発をご相談ください</a>。</p>
           </section>
         </div>
       </article>
