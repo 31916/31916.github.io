@@ -25,14 +25,14 @@
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
     <style>
-      .code-panel { min-width: 0; background: white; color: #202020; border: 1px solid #bbb; border-radius: .5rem; }
+      .code-panel { min-width: 0; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: .5rem; }
       .code-tools { display: flex; justify-content: flex-end; padding: .5rem .6rem 0; }
       .code-panel pre { overflow-x: auto; margin: 0; padding: .5rem 1rem 1rem; line-height: 1.6; }
       .guide-section code { background: transparent; }
       .guide-section pre code { padding: 0; color: inherit; word-break: normal; }
-      #copy-python { display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .6rem; border: 1px solid #ccc; border-radius: .35rem; background: white; color: #333; font: inherit; font-size: .85rem; cursor: pointer; }
+      #copy-python { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: .35rem; background: transparent; color: var(--muted); cursor: pointer; }
       #copy-python[hidden] { display: none; }
-      #copy-python:hover, #copy-python:focus-visible { background: #f3f3f3; border-color: #777; }
+      #copy-python:hover, #copy-python:focus-visible { background: var(--sand); color: var(--ink); }
     </style>
   </head>
   <body>
@@ -103,7 +103,6 @@
               <div class="code-tools">
                 <button type="button" id="copy-python" aria-label="Pythonコードをコピー" hidden>
                   <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
-                  コピー
                 </button>
               </div>
               <pre data-no-translate><code id="python-source">from getpass import getpass
@@ -136,7 +135,7 @@ async def on_message(message):
 
 client.run(getpass("ボットのトークン: "))</code></pre>
             </div>
-            <span role="status" id="copy-status"></span>
+            <span role="status" id="copy-status" class="sr-only"></span>
             <p>読むときは <code>role in member.roles</code> と <code>member.add_roles(role)</code> の2か所に注目してください。前者は「押した人の札の中に、この札はある？」という質問です。答えが「はい」なら参加済みと伝え、「いいえ」なら後者で札を一つ付けます。結果はボタンを押した本人にだけ表示します。</p>
           </section>
           <section class="guide-section">
@@ -159,10 +158,16 @@ client.run(getpass("ボットのトークン: "))</code></pre>
       const copyButton = document.getElementById("copy-python");
       const source = document.getElementById("python-source");
       const statusText = document.getElementById("copy-status");
+      const copyIcon = copyButton.querySelector("svg").innerHTML;
+      let resetCopyIcon;
       copyButton.hidden = false;
       copyButton.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(source.textContent);
+          statusText.classList.add("sr-only");
+          copyButton.querySelector("svg").innerHTML = '<path d="m5 12 4 4 10-10"/>';
+          clearTimeout(resetCopyIcon);
+          resetCopyIcon = setTimeout(() => { copyButton.querySelector("svg").innerHTML = copyIcon; }, 1800);
           statusText.textContent = "コピーしました。";
         } catch {
           const range = document.createRange();
@@ -170,6 +175,7 @@ client.run(getpass("ボットのトークン: "))</code></pre>
           const selection = window.getSelection();
           selection.removeAllRanges();
           selection.addRange(range);
+          statusText.classList.remove("sr-only");
           statusText.textContent = "コードを選択しました。端末のコピー操作を使ってください。";
         }
       });
