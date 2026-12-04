@@ -70,6 +70,13 @@
   schedule();
 })();
 
+function openLinkedSetup() {
+  const section = document.getElementById(location.hash.slice(1));
+  if (section?.matches(".instructions details")) section.open = true;
+}
+window.addEventListener("hashchange", openLinkedSetup);
+openLinkedSetup();
+
 const copyWindowsCommand = document.querySelector("#copy-windows-command");
 if (copyWindowsCommand && navigator.clipboard?.writeText) {
   const command = document.querySelector("#windows-command");
@@ -89,7 +96,7 @@ if (copyWindowsCommand && navigator.clipboard?.writeText) {
 const canonical = document.querySelector('link[rel="canonical"]').href;
 for (const button of document.querySelectorAll(".release-share")) {
   const release = button.closest(".release");
-  const title = release.querySelector("h2").textContent.trim();
+  const title = release.querySelector("h1, h2").textContent.trim();
   const status = release.querySelector(".share-status");
   const url = new URL(canonical);
   url.hash = release.id;
