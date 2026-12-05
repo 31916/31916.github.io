@@ -17,16 +17,17 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .title { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 6px 0; }
 .title img { flex: none; }
 h1 { margin: 0; font-size: clamp(22px, 4.5vw, 30px); color: var(--accent); }
+main > section { width: min(900px, 100%); margin-inline: auto; }
 section { border-top: 1px solid var(--line); padding-top: 4px; margin-bottom: 8px; }
 h2 { margin: 0 0 6px; padding: 1px 8px; text-align: center; background: var(--accent); color: var(--paper); font-size: 17px; }
 p { margin: 6px 0; }
 .intro, .centered { text-align: center; }
 .intro { padding: 0 8px; }
 .small { font-size: 13px; color: var(--muted); }
-.news { width: fit-content; max-width: 100%; margin: 0 auto; padding: 0 14px; border: 3px double var(--accent); background: var(--panel); }
+.news { padding: 0 8px; border: 3px double var(--accent); background: var(--panel); }
 .news p { margin: 4px 0; }
 .news time { margin-right: 5px; }
-.downloads { width: min(780px, 100%); margin: 0 auto; border: 1px solid var(--accent); border-spacing: 2px; background: var(--paper); font-size: 15px; text-align: center; }
+.downloads { width: 100%; margin: 0 auto; border: 1px solid var(--accent); border-spacing: 2px; background: var(--paper); font-size: 15px; text-align: center; }
 caption { margin-bottom: 4px; font-size: 14px; }
 th, td { border: 1px solid var(--line); padding: 3px 8px; }
 th { background: var(--bar); font-weight: normal; }
@@ -34,11 +35,11 @@ td { background: var(--panel); }
 td:first-child { overflow-wrap: anywhere; }
 td:not(:first-child) { white-space: nowrap; }
 #history { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; margin-bottom: 4px; }
-.history-scroll { min-height: 0; width: min(900px, 100%); margin: 0 auto; overflow: auto; scrollbar-gutter: stable; }
+.history-scroll { min-height: 0; overflow: auto; }
 .history-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.history { display: grid; grid-template-columns: max-content auto; column-gap: 14px; row-gap: 4px; width: fit-content; max-width: 100%; margin: 0 auto; padding: 0 8px; font-size: 15px; }
+.history { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 14px; row-gap: 4px; margin: 0; padding: 0 8px; font-size: 15px; }
 .history dd { margin: 0; }
-.usage-guide { width: min(900px, 100%); margin: 0 auto; padding: 0 8px; overflow-wrap: break-word; }
+.usage-guide { overflow-wrap: break-word; }
 .usage-guide { font-size: 15px; }
 .usage-guide details { border-bottom: 1px solid var(--line); }
 .usage-guide details:last-child { border-bottom: 0; }
