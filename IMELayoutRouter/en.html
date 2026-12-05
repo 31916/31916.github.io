@@ -95,6 +95,12 @@
     <h2 id="guide-title">Setup and common questions</h2>
     <div class="usage-guide">
       <details>
+        <summary><h3>What is IMELayoutRouter and what does it do?</h3></summary>
+        <p>IMELayoutRouter is a Windows tray utility that automatically selects a keyboard layout for IME direct input. You can select a Japanese, Chinese or Korean source IME and a target input layout already enabled in Windows.</p>
+        <p>For example, you can type Japanese with a Japanese IME and use a Swiss German layout for Latin letters, numbers and punctuation. When the selected IME enters direct input, the utility asks the application receiving input to switch to your chosen layout. It selects an existing Windows layout rather than creating or editing key mappings.</p>
+        <p>The V1 full edition available here includes Japanese and English settings, per-application routing rules, pause and resume controls, optional keyboard shortcuts, and a screen for trying your settings. It can reduce manual layout changes when you use an international keyboard layout alongside a Japanese or other supported IME.</p>
+      </details>
+      <details>
         <summary><h3>Can I use another keyboard layout for IME direct input?</h3></summary>
         <p>When the IME enters direct input, V1 asks the receiving application to use a target layout already enabled in Windows. For example, you can choose a Swiss German layout for direct input from a Japanese IME.</p>
         <p>The app does not edit individual key mappings or layout definitions. Applications can reject layout requests; see the <a href="https://github.com/31916/ImeLayoutRouter#動作の範囲--what-the-app-changes">documented behavior</a> for details.</p>
