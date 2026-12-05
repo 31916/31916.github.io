@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400..600&family=Noto+Sans+JP:wght@400..600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/css/styles.css?v=20261121-auto-cards" />
-    <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261205-back-link" />
+    <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261205-sticky-sidebar" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
     <script src="/js/scripts.js?v=20261121-clean-urls" defer></script>
     <script src="/js/i18n.js?v=20261121-clean-urls" defer></script>
@@ -65,13 +65,30 @@
           <h1>はじめてのDiscordボット：ボタンを押すと「練習参加」ロールが付くまで</h1>
           <p class="guide-summary">Discordで名前を押すと、プロフィールに「参加者」などの札が付いていることがあります。これがロールです。今回は、チャンネルに「参加する」ボタンを置き、押した人に「練習参加」という札を付けてみます。</p>
         </header>
+        <div class="guide-layout">
+          <aside class="guide-sidebar guide-sidebar-desktop" aria-label="記事のナビゲーション">
+            <a class="guide-back-link guide-sidebar-back" href="/posts/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>投稿一覧へ</span></a>
+            <nav class="guide-toc" aria-label="この記事の目次">
+              <details class="guide-contents" open>
+                <summary><span>目次</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <ol>
+                  <li><a href="#how-it-works">ボタンの仕組み</a></li>
+                  <li><a href="#invite-bot">ボットを招待</a></li>
+                  <li><a href="#prepare-role">ロールを準備</a></li>
+                  <li><a href="#python-code">Pythonコード</a></li>
+                  <li><a href="#verification">動作確認</a></li>
+                  <li><a href="#consultation">開発の相談</a></li>
+                </ol>
+              </details>
+            </nav>
+          </aside>
         <div class="guide-article" style="max-width: 48rem; margin-inline: auto">
-          <section class="guide-section">
+          <section id="how-it-works" class="guide-section">
             <h2>ボタンを押したら、何が起きる？</h2>
             <p>もとになったボットでは、参加者がボタンから手続きを始め、条件を満たしたことを確認してからロールを付けます。ここではボタンとロールの関係を試せるよう、誰でも受け取れる練習用ロールを一つだけ用意します。</p>
             <p>プログラムに頼みたいことを日本語で書くと、「押した人を調べる。その人がすでに札を持っていれば『参加済みです』と返す。初めてなら札を付ける」です。Pythonでは、この「もし、すでに持っていたら」という分かれ道を <code>if</code> と書きます。</p>
           </section>
-          <section class="guide-section">
+          <section id="invite-bot" class="guide-section">
             <h2>練習用サーバーにボットを招待する</h2>
             <ol>
               <li>自分で管理できる練習用サーバーを用意します。<a href="https://discord.com/developers/applications">Discord Developer Portal</a> を開き、「New Application」で「案内係」など好きな名前を付けます。</li>
@@ -80,12 +97,12 @@
               <li>「Bot」ページの「Reset Token」でトークンを発行します。これはプログラムが案内係としてログインするための秘密の鍵です。起動時に自分のターミナルにだけ貼り付けます。</li>
             </ol>
           </section>
-          <section class="guide-section">
+          <section id="prepare-role" class="guide-section">
             <h2>「練習参加」という札を用意する</h2>
             <p>Discordの「サーバー設定」から「ロール」を開き、「練習参加」というロールを作ります。色はお好みで。練習用なので権限は追加しません。ロールの一覧で案内係のロールを「練習参加」より上へ移動して保存します。ボットが付けられるのは、自分より下にあるロールです。</p>
             <p>Discordの「ユーザー設定」→「詳細設定」で「開発者モード」をオンにします。先ほどのロール一覧で「練習参加」のメニューから「ロールIDをコピー」を選びます。この数字で、プログラムにどの札を付けるかを伝えます。</p>
           </section>
-          <section class="guide-section">
+          <section id="python-code" class="guide-section">
             <h2>参加ボタンの動きをPythonで書く</h2>
             <p>パソコンに <a href="https://www.python.org/downloads/">Python 3</a> を用意し、練習用のフォルダーを作ります。そのフォルダーでターミナルを開き、Windowsなら <code>py -m pip install discord.py</code>、macOSなら <code>python3 -m pip install discord.py</code> を実行してください。これでPythonからDiscordを操作する部品が入ります。</p>
             <p>テキストエディターに次のコードを貼り付けて、練習用フォルダーに <code>bot.py</code> という名前で保存します。</p>
@@ -129,7 +146,7 @@ client.run(getpass("ボットのトークン: "))</code></pre>
             <span role="status" id="copy-status" class="sr-only"></span>
             <p>読むときは <code>role in member.roles</code> と <code>member.add_roles(role)</code> の2か所に注目してください。前者は「押した人の札の中に、この札はある？」という質問です。答えが「はい」なら参加済みと伝え、「いいえ」なら後者で札を一つ付けます。結果はボタンを押した本人にだけ表示します。</p>
           </section>
-          <section class="guide-section">
+          <section id="verification" class="guide-section">
             <h2>一度押して、もう一度押してみよう</h2>
             <ol>
               <li>ターミナルでWindowsなら <code>py bot.py</code>、macOSなら <code>python3 bot.py</code> を実行します。「練習参加のロールID」にコピーした数字を入力し、次にボットのトークンを貼り付けます。トークンは画面に表示されません。</li>
@@ -138,10 +155,11 @@ client.run(getpass("ボットのトークン: "))</code></pre>
             </ol>
             <p>ボタンをしばらく放置して反応しなくなったら、もう一度案内係にメンションして新しいボタンを出してください。最後に <code>label="参加する"</code> の文字を「練習に申し込む」に変えて保存し、Ctrl+Cで停止してから再起動してみましょう。新しく出したボタンに、自分で書いた言葉が表示されます。</p>
           </section>
-          <section class="guide-section">
+          <section id="consultation" class="guide-section">
             <h2>自分のサーバーでも使いたい方へ</h2>
             <p>参加受付やロール付与など、Discordで手作業を繰り返している方は、ボットに任せたい作業を一つ添えて<a href="/#contact">開発をご相談ください</a>。</p>
           </section>
+        </div>
         </div>
       </article>
     </main>

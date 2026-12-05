@@ -8,6 +8,8 @@
 .guide-back-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .guide-hero h1 { margin-block: 1rem 1.25rem; font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 600; line-height: 1.55; letter-spacing: -.025em; text-wrap: pretty; }
 .guide-summary { max-width: 44rem; font-size: 1rem; }
+.guide-sidebar { min-width: 0; }
+.guide-sidebar-back, .guide-sidebar-desktop { display: none; }
 .guide-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-items: start; }
 .guide-toc { min-width: 0; border-block: 1px solid var(--line); padding-block: .5rem; }
 .guide-contents summary { display: flex; align-items: center; gap: .75rem; min-height: 3rem; font-size: 1rem; font-weight: 600; cursor: pointer; list-style: none; }
@@ -67,7 +69,10 @@
 .guide-consultation h2 { font-size: 1.5rem; }
 @media (min-width: 1101px) {
   .guide-layout { grid-template-columns: 10rem minmax(0, 1fr); gap: 3rem; }
-  .guide-toc { position: sticky; top: calc(var(--header-height, 7rem) + 1rem); padding-top: 2rem; border: 0; }
+  .guide-hero > .guide-back-link { display: none; }
+  .guide-sidebar { display: flex; flex-direction: column; position: sticky; top: calc(var(--header-height, 7rem) + 1rem); max-height: calc(100dvh - var(--header-height, 7rem) - 2rem); }
+  .guide-sidebar-back { display: inline-flex; flex: none; align-self: flex-start; margin-bottom: .75rem; }
+  .guide-toc { min-height: 0; overflow-y: auto; border: 0; padding-block: 0; scrollbar-width: thin; }
   .guide-toc ol { grid-template-columns: 1fr; }
   .guide-toc a { font-size: .9375rem; }
   .guide-contents-toggle { display: none; }
@@ -91,7 +96,7 @@
   .guide-table th { font-weight: 600; }
 }
 @media print {
-  .guide-toc, .guide-code-tools { display: none; }
+  .guide-sidebar, .guide-toc, .guide-code-tools { display: none; }
   .guide-page { padding: 0; }
   .guide-layout { display: block; }
   .guide-article, .guide-hero { max-width: 100%; }

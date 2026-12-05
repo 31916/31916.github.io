@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400..600&family=Noto+Sans+JP:wght@400..600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/css/styles.css?v=20261121-responsive" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
-    <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261205-back-link" />
+    <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261205-sticky-sidebar" />
     <script src="/js/scripts.js?v=20261121-clean-urls" defer></script>
     <script src="/google-forms-profile/article.js?v=20261203-fit-images" defer></script>
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
@@ -43,6 +43,8 @@
           <p class="guide-summary">設定用スプレッドシートをコピーし、サンプルコードを貼り付けます。<br class="guide-desktop-break" />初期設定を1回実行して、フォームから履歴書とPDFを自動作成します。<br class="guide-desktop-break" />Gmailでコピーを送る設定は、作成を確認してから追加できます。</p>
         </header>
         <div class="guide-layout">
+          <aside class="guide-sidebar" aria-label="記事のナビゲーション">
+            <a class="guide-back-link guide-sidebar-back" href="/posts/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>投稿一覧へ</span></a>
           <nav class="guide-toc" aria-label="この記事の目次">
             <details class="guide-contents" open>
             <summary><span>目次</span><span class="guide-contents-toggle" data-contents-label>閉じる</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -59,6 +61,7 @@
             </ol>
             </details>
           </nav>
+          </aside>
           <div class="guide-article">
             <section id="background" class="guide-section" aria-labelledby="background-title">
               <h2 id="background-title">応募情報を、確認しやすい形に。</h2>
