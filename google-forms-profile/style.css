@@ -37,13 +37,14 @@
 .guide-figure { margin: 1.75rem 0; }
 .guide-figure figcaption { margin-top: .75rem; color: var(--muted); font-size: .875rem; line-height: 1.8; }
 .guide-screenshot img { display: block; max-width: 100%; height: auto; margin: 0; border: 1px solid var(--line); background: #fff; }
-.guide-code-panel { min-width: 0; margin-top: 1rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); }
-.guide-code-tools { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; padding: .25rem .5rem .25rem 1rem; color: var(--muted); font-size: .875rem; }
-.guide-code-copy { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: .625rem; border: 1px solid var(--line); border-radius: .375rem; background: transparent; color: var(--ink); cursor: pointer; }
-.guide-code-copy:hover { background: var(--sand); }
+.guide-code-panel { min-width: 0; margin-top: 1rem; border: 1px solid #333; border-radius: .5rem; background: #000; color: #f5f5f5; color-scheme: dark; }
+.guide-code-tools { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; padding: .25rem .5rem .25rem 1rem; color: #bcbcbc; font-size: .875rem; }
+.guide-code-copy { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: .625rem; border: 1px solid #555; border-radius: .375rem; background: transparent; color: #f5f5f5; cursor: pointer; }
+.guide-code-copy:hover { background: #222; }
+.guide-code-copy:focus-visible { outline: 2px solid #f5f5f5; outline-offset: 3px; }
 .guide-code-copy svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .guide-code-panel pre { max-height: 28rem; overflow: auto; margin: 0; padding: .5rem 1rem 1rem; font-size: .875rem; line-height: 1.7; white-space: pre; }
-.guide-code-panel pre code { padding: 0; background: transparent; font: inherit; font-family: Consolas, "Liberation Mono", monospace; white-space: pre; word-break: normal; overflow-wrap: normal; }
+.guide-code-panel pre code { padding: 0; background: transparent; color: inherit; font: inherit; font-family: Consolas, "Liberation Mono", monospace; white-space: pre; word-break: normal; overflow-wrap: normal; }
 .guide-copy-status { min-height: 1.75rem; margin-top: .5rem; color: var(--accent); font-size: .875rem; }
 .guide-article kbd { padding: .1rem .3rem; border: 1px solid var(--line); border-radius: .2rem; background: rgb(229 211 175 / 25%); font: .875em/1.5 var(--sans); }
 #sample-code { scroll-margin-top: 1rem; }
@@ -92,5 +93,6 @@
   .guide-article, .guide-hero { max-width: 100%; }
   .guide-screenshot { break-inside: avoid; }
   .guide-screenshot img { max-width: 100%; }
+  .guide-code-panel { background: #fff; color: #000; color-scheme: light; }
   .guide-code-panel pre { max-height: none; overflow: visible; white-space: pre-wrap; }
 }
