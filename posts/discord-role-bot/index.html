@@ -24,16 +24,6 @@
     <script src="/js/i18n.js?v=20261121-clean-urls" defer></script>
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
-    <style>
-      .code-panel { min-width: 0; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: .5rem; }
-      .code-tools { display: flex; justify-content: flex-end; padding: .5rem .6rem 0; }
-      .code-panel pre { overflow-x: auto; margin: 0; padding: .5rem 1rem 1rem; line-height: 1.6; }
-      .guide-section code { background: transparent; }
-      .guide-section pre code { padding: 0; color: inherit; word-break: normal; }
-      #copy-python { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: .35rem; background: transparent; color: var(--muted); cursor: pointer; }
-      #copy-python[hidden] { display: none; }
-      #copy-python:hover, #copy-python:focus-visible { background: var(--sand); color: var(--ink); }
-    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">本文へ移動</a>
@@ -99,13 +89,14 @@
             <h2>参加ボタンの動きをPythonで書く</h2>
             <p>パソコンに <a href="https://www.python.org/downloads/">Python 3</a> を用意し、練習用のフォルダーを作ります。そのフォルダーでターミナルを開き、Windowsなら <code>py -m pip install discord.py</code>、macOSなら <code>python3 -m pip install discord.py</code> を実行してください。これでPythonからDiscordを操作する部品が入ります。</p>
             <p>テキストエディターに次のコードを貼り付けて、練習用フォルダーに <code>bot.py</code> という名前で保存します。</p>
-            <div class="code-panel">
-              <div class="code-tools">
-                <button type="button" id="copy-python" aria-label="Pythonコードをコピー" hidden>
-                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+            <div class="guide-code-panel">
+              <div class="guide-code-tools">
+                <span>bot.py</span>
+                <button class="guide-code-copy" type="button" id="copy-python" aria-label="Pythonコードをコピー" title="Pythonコードをコピー" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
                 </button>
               </div>
-              <pre data-no-translate><code id="python-source">from getpass import getpass
+              <pre tabindex="0" aria-label="コピーして使用するPythonコード" data-no-translate><code id="python-source">from getpass import getpass
 import discord
 
 role_id = int(input("練習参加のロールID: "))
