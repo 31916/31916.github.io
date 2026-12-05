@@ -39,10 +39,14 @@ td:not(:first-child) { white-space: nowrap; }
 .history { display: grid; grid-template-columns: max-content auto; column-gap: 14px; row-gap: 4px; width: fit-content; max-width: 100%; margin: 0 auto; padding: 0 8px; font-size: 15px; }
 .history dd { margin: 0; }
 .usage-guide { width: min(900px, 100%); margin: 0 auto; padding: 0 8px; overflow-wrap: break-word; }
-.usage-guide details + details { margin-top: 12px; }
-.usage-guide summary { cursor: pointer; }
+.usage-guide { font-size: 15px; }
+.usage-guide details { border-bottom: 1px solid var(--line); }
+.usage-guide details:last-child { border-bottom: 0; }
+.usage-guide details p { margin: 4px 8px 10px; }
+.usage-guide summary { cursor: pointer; padding: 5px 8px; color: var(--accent); }
+.usage-guide summary:hover, .usage-guide details[open] > summary { background: var(--bar); }
 .usage-guide summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.usage-guide h3 { display: inline; margin: 0; font-size: 1em; }
+.usage-guide h3 { display: inline; margin: 0; font: inherit; }
 footer { position: sticky; bottom: 0; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 24px; background: var(--paper); border-top: 1px solid var(--line); padding-top: 6px; text-align: center; font-size: 14px; }
 footer p { margin: 5px 0; }
 @media (max-width: 800px), (max-height: 680px) {
@@ -57,6 +61,7 @@ footer p { margin: 5px 0; }
   .news { padding: 0 9px; }
   .downloads { font-size: 12px; }
   th, td { padding: 3px 4px; }
+  .usage-guide { font-size: 14px; }
   .history { font-size: 13px; column-gap: 9px; padding: 0; }
 }
 @media print {
