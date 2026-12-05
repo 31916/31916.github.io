@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="IMELayoutRouter公式ダウンロード。V1・V2はIMEの直接入力時に指定したWindows入力レイアウトを選びます。V3は、画面左上に浮く未確定文字の小窓だけを隠します。">
-  <title>IMELayoutRouter 公式ダウンロード（V1・V2・V3）</title>
+  <meta name="description" content="WindowsのIME直接入力で使う既存の入力レイアウトを選ぶV1・V2と、画面左上の未確定文字の小窓を隠すV3を配布。各版の違い、導入・設定方法、Chrome・Edgeの数字欄への対応を紹介します。">
+  <title>IMELayoutRouter — IME配列切替・左上の小窓非表示</title>
   <link rel="canonical" href="https://31916.ch/ime/">
   <link rel="alternate" hreflang="ja" href="https://31916.ch/ime/">
   <link rel="alternate" hreflang="en" href="https://31916.ch/ime/en/">
   <link rel="alternate" hreflang="x-default" href="https://31916.ch/ime/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="IMELayoutRouter 公式ダウンロード（V1・V2・V3）">
-  <meta property="og:description" content="IMELayoutRouter公式ダウンロード。V1・V2はIMEの直接入力時に指定したWindows入力レイアウトを選びます。V3は、画面左上に浮く未確定文字の小窓だけを隠します。">
+  <meta property="og:title" content="IMELayoutRouter — IME配列切替・左上の小窓非表示">
+  <meta property="og:description" content="WindowsのIME直接入力で使う既存の入力レイアウトを選ぶV1・V2と、画面左上の未確定文字の小窓を隠すV3を配布。各版の違い、導入・設定方法、Chrome・Edgeの数字欄への対応を紹介します。">
   <meta property="og:url" content="https://31916.ch/ime/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:locale:alternate" content="en_US">
@@ -22,8 +22,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="IMELayoutRouterのアプリアイコンと「IMEの直接入力を、指定した配列で」の案内">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="IMELayoutRouter 公式ダウンロード（V1・V2・V3）">
-  <meta name="twitter:description" content="IMELayoutRouter公式ダウンロード。V1・V2はIMEの直接入力時に指定したWindows入力レイアウトを選びます。V3は、画面左上に浮く未確定文字の小窓だけを隠します。">
+  <meta name="twitter:title" content="IMELayoutRouter — IME配列切替・左上の小窓非表示">
+  <meta name="twitter:description" content="WindowsのIME直接入力で使う既存の入力レイアウトを選ぶV1・V2と、画面左上の未確定文字の小窓を隠すV3を配布。各版の違い、導入・設定方法、Chrome・Edgeの数字欄への対応を紹介します。">
   <meta name="twitter:image" content="https://31916.ch/IMELayoutRouter/social-ja-v2.png">
   <meta name="twitter:image:alt" content="IMELayoutRouterのアプリアイコンと「IMEの直接入力を、指定した配列で」の案内">
   <script type="application/ld+json">
@@ -32,9 +32,9 @@
     "@type": "WebPage",
     "@id": "https://31916.ch/ime/#webpage",
     "url": "https://31916.ch/ime/",
-    "name": "IMELayoutRouter 公式ダウンロード（V1・V2・V3）",
+    "name": "IMELayoutRouter — IME配列切替・左上の小窓非表示",
     "alternateName": "IME Layout Router のダウンロードページ",
-    "description": "IMELayoutRouter公式ダウンロード。V1・V2はIMEの直接入力時に指定したWindows入力レイアウトを選びます。V3は、画面左上に浮く未確定文字の小窓だけを隠します。",
+    "description": "WindowsのIME直接入力で使う既存の入力レイアウトを選ぶV1・V2と、画面左上の未確定文字の小窓を隠すV3を配布。各版の違い、導入・設定方法、Chrome・Edgeの数字欄への対応を紹介します。",
     "inLanguage": "ja",
     "about": {
       "@type": "Thing",
@@ -46,7 +46,7 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="/IMELayoutRouter/style.css?v=20261121-responsive">
+  <link rel="stylesheet" href="/IMELayoutRouter/style.css?v=20261205-search-help">
   <link rel="stylesheet" href="/css/cursors.css?v=5">
   <link rel="icon" href="/IMELayoutRouter/app.ico" type="image/vnd.microsoft.icon">
   <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop">
@@ -96,6 +96,33 @@
     </dl>
     </div>
     <p class="small centered"><a href="https://github.com/31916/ImeLayoutRouter/blob/V2/docs/releases/history.md">詳しい開発履歴（Gitの記録・日本時間）</a></p>
+  </section>
+  <section id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">使い方・よくある質問</h2>
+    <div class="usage-guide">
+      <details open>
+        <summary><h3>IMEの直接入力（A）で海外のキーボード配列を使えますか？</h3></summary>
+        <p>V1・V2は、IMEが直接入力（A）になったとき、Windowsで有効にしてある切替先レイアウトを入力先のアプリに要求します。例えば、日本語IMEの直接入力でスイス・ドイツ語配列を選ぶ設定にできます。</p>
+        <p>キー単位の割り当てや配列そのものを編集する機能はありません。切替要求を受け入れるかはアプリによって異なります。詳しい動作範囲は<a href="https://github.com/31916/ImeLayoutRouter#動作の範囲--what-the-app-changes">公式の説明</a>をご覧ください。</p>
+      </details>
+      <details open>
+        <summary><h3>V1・V2・V3は、どれを選べばよいですか？</h3></summary>
+        <p><strong>V1（日本語簡易版）</strong>は日本語IME向けの基本設定に絞った版です。<strong>V2（多機能版）</strong>は日本語・中国語・韓国語のIME選択、日本語・英語の設定画面、アプリ別ルールなどに対応します。</p>
+        <p><strong>V3（IME小窓オフ）</strong>は、画面左上に浮く未確定文字の小窓を隠す別用途の版です。その小窓の未確定文字は見えなくなりますが、変換候補は残ります。IMEや配列は切り替えません。<a href="https://github.com/31916/ImeLayoutRouter/blob/77cf90e50e35a905b45343116f2b0a8ea631615a/Editions/Guard/README.md#日本語">V3の対象範囲と使い方</a>も確認し、<a href="#downloads">ダウンロード表</a>から目的に合う版を選んでください。</p>
+      </details>
+      <details open>
+        <summary><h3>インストール後は、どのように設定しますか？</h3></summary>
+        <p>Windows x64用インストーラーを使用します。.NETの別途インストールは不要です。更新前には、起動中の旧版を通知領域のメニューから終了してください。</p>
+        <p>V1・V2は、切替先の入力レイアウトを事前にWindowsで有効にし、アプリの設定で切替元のIMEと切替先レイアウトを選んで保存します。V1とV2は、どちらか一方を起動して使います。<a href="https://github.com/31916/ImeLayoutRouter#download-and-upgrade">導入・更新の説明</a>も参照できます。</p>
+        <p>V3は設定画面で「左上の未確定文字の小窓を隠す」を選び、保存します。表示を戻すには設定をオフにするか、通知領域から「終了して表示を戻す」を選びます。</p>
+      </details>
+      <details open>
+        <summary><h3>Chrome・Edgeの数字欄で配列が切り替わらない場合は？</h3></summary>
+        <p>Ver1.1.3・Ver2.0.3は、Windowsから通常のテキスト欄に見える数字欄向けに、任意の拡張機能を用意しています。インストーラーで拡張のファイルを導入し、ブラウザーに読み込んで対象サイトで有効にします。<a href="https://github.com/31916/ImeLayoutRouter/blob/V2/browser-extension/README.md#日本語">拡張の設定手順</a>をご覧ください。</p>
+        <p>通常の数値欄とメール欄はアプリ単体で判定します。サイト独自のJavaScriptだけで入力を制限する欄は、拡張でも判別できません。</p>
+      </details>
+      <p class="centered"><a href="#downloads">各版のダウンロードへ</a></p>
+    </div>
   </section>
 <div class="footer-resources"><p><a href="https://github.com/31916/ImeLayoutRouter">ソースコード</a> ｜ <a href="https://github.com/31916/ImeLayoutRouter/issues">不具合の報告・要望</a></p></div>
 </main>

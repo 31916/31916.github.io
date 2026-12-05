@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Official IMELayoutRouter downloads for Windows. V1 and V2 select an existing layout for IME direct input. V3 hides the IME text box when it floats at the top left.">
-  <title>IMELayoutRouter official downloads (V1, V2 and V3)</title>
+  <meta name="description" content="Download IMELayoutRouter for Windows: choose a layout for IME direct input with V1/V2, or hide the corner composition popup with V3. Compare editions and setup steps.">
+  <title>IMELayoutRouter — Windows IME Layout and Popup Tools</title>
   <link rel="canonical" href="https://31916.ch/ime/en/">
   <link rel="alternate" hreflang="ja" href="https://31916.ch/ime/">
   <link rel="alternate" hreflang="en" href="https://31916.ch/ime/en/">
   <link rel="alternate" hreflang="x-default" href="https://31916.ch/ime/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="IMELayoutRouter official downloads (V1, V2 and V3)">
-  <meta property="og:description" content="Official IMELayoutRouter downloads for Windows. V1 and V2 select an existing layout for IME direct input. V3 hides the IME text box when it floats at the top left.">
+  <meta property="og:title" content="IMELayoutRouter — Windows IME Layout and Popup Tools">
+  <meta property="og:description" content="Download IMELayoutRouter for Windows: choose a layout for IME direct input with V1/V2, or hide the corner composition popup with V3. Compare editions and setup steps.">
   <meta property="og:url" content="https://31916.ch/ime/en/">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ja_JP">
@@ -22,8 +22,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The original IMELayoutRouter app icon with the caption: Your chosen layout for IME direct input">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="IMELayoutRouter official downloads (V1, V2 and V3)">
-  <meta name="twitter:description" content="Official IMELayoutRouter downloads for Windows. V1 and V2 select an existing layout for IME direct input. V3 hides the IME text box when it floats at the top left.">
+  <meta name="twitter:title" content="IMELayoutRouter — Windows IME Layout and Popup Tools">
+  <meta name="twitter:description" content="Download IMELayoutRouter for Windows: choose a layout for IME direct input with V1/V2, or hide the corner composition popup with V3. Compare editions and setup steps.">
   <meta name="twitter:image" content="https://31916.ch/IMELayoutRouter/social-en-v2.png">
   <meta name="twitter:image:alt" content="The original IMELayoutRouter app icon with the caption: Your chosen layout for IME direct input">
   <script type="application/ld+json">
@@ -32,9 +32,9 @@
     "@type": "WebPage",
     "@id": "https://31916.ch/ime/en/#webpage",
     "url": "https://31916.ch/ime/en/",
-    "name": "IMELayoutRouter official downloads (V1, V2 and V3)",
+    "name": "IMELayoutRouter — Windows IME Layout and Popup Tools",
     "alternateName": "IME Layout Router downloads",
-    "description": "Official IMELayoutRouter downloads for Windows. V1 and V2 select an existing layout for IME direct input. V3 hides the IME text box when it floats at the top left.",
+    "description": "Download IMELayoutRouter for Windows: choose a layout for IME direct input with V1/V2, or hide the corner composition popup with V3. Compare editions and setup steps.",
     "inLanguage": "en",
     "about": {
       "@type": "Thing",
@@ -46,7 +46,7 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="/IMELayoutRouter/style.css?v=20261121-responsive">
+  <link rel="stylesheet" href="/IMELayoutRouter/style.css?v=20261205-search-help">
   <link rel="stylesheet" href="/css/cursors.css?v=5">
   <link rel="icon" href="/IMELayoutRouter/app.ico" type="image/vnd.microsoft.icon">
   <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop">
@@ -96,6 +96,33 @@
     </dl>
     </div>
     <p class="small centered"><a href="https://github.com/31916/ImeLayoutRouter/blob/V2/docs/releases/history.md">Detailed history (Git records, Japan time)</a></p>
+  </section>
+  <section id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Setup and common questions</h2>
+    <div class="usage-guide">
+      <details open>
+        <summary><h3>Can I use another keyboard layout for IME direct input?</h3></summary>
+        <p>When the IME enters direct input, V1 and V2 ask the receiving application to use a target layout already enabled in Windows. For example, you can choose a Swiss German layout for direct input from a Japanese IME.</p>
+        <p>The app does not edit individual key mappings or layout definitions. Applications can reject layout requests; see the <a href="https://github.com/31916/ImeLayoutRouter#動作の範囲--what-the-app-changes">documented behavior</a> for details.</p>
+      </details>
+      <details open>
+        <summary><h3>Should I choose V1, V2 or V3?</h3></summary>
+        <p><strong>V1 (Japanese essentials)</strong> focuses on basic settings for Japanese IMEs. <strong>V2 (full edition)</strong> supports Japanese, Chinese and Korean IME selection and adds Japanese and English settings, application rules and other controls.</p>
+        <p><strong>V3 (Composition Guard)</strong> serves a different purpose: hiding a composition popup misplaced at the top left. Text in that popup becomes invisible, while conversion candidates remain available. It does not switch IMEs or layouts. Check <a href="https://github.com/31916/ImeLayoutRouter/blob/77cf90e50e35a905b45343116f2b0a8ea631615a/Editions/Guard/README.md#english">V3's scope and instructions</a>, then choose an edition in the <a href="#downloads">download table</a>.</p>
+      </details>
+      <details open>
+        <summary><h3>How do I install and configure IMELayoutRouter?</h3></summary>
+        <p>Use the Windows x64 installer; a separate .NET installation is not required. Before upgrading, exit the running older copy from its notification-area menu.</p>
+        <p>For V1 or V2, enable your target layout in Windows first. In the app's settings, select the source IME and target layout, then save. Run only one of V1 and V2 at a time. See the <a href="https://github.com/31916/ImeLayoutRouter#download-and-upgrade">installation and upgrade guide</a>.</p>
+        <p>For V3, select “Hide the corner composition popup” in settings and save. To restore the display, turn the option off or choose “Exit and restore display” from the notification-area menu.</p>
+      </details>
+      <details open>
+        <summary><h3>Why does the layout stay unchanged in Chrome or Edge numeric fields?</h3></summary>
+        <p>Ver1.1.3 and Ver2.0.3 offer an optional extension for numeric fields that Windows reports as ordinary text fields. Install the companion files, load the extension in your browser, and enable it on the sites you need. Follow the <a href="https://github.com/31916/ImeLayoutRouter/blob/V2/browser-extension/README.md#english">extension setup guide</a>.</p>
+        <p>Standard number and email fields use the app's own detection. Fields restricted only by a site's custom JavaScript cannot be identified by the extension.</p>
+      </details>
+      <p class="centered"><a href="#downloads">Choose an edition and download</a></p>
+    </div>
   </section>
 <div class="footer-resources"><p><a href="https://github.com/31916/ImeLayoutRouter">Source code</a> ｜ <a href="https://github.com/31916/ImeLayoutRouter/issues">Issues & requests</a></p></div>
 </main>
