@@ -6,7 +6,8 @@
 .guide-back-link span { text-decoration: underline; text-underline-offset: .2em; }
 .guide-back-link:hover { color: var(--ink); }
 .guide-back-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.guide-hero h1 { margin-block: 1rem 1.25rem; font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 600; line-height: 1.55; letter-spacing: -.025em; text-wrap: pretty; }
+.guide-hero h1 { margin-block: 1rem .75rem; font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 600; line-height: 1.55; letter-spacing: -.025em; text-wrap: pretty; }
+.guide-hero > .guide-eyebrow { margin-bottom: 1.25rem; }
 .guide-summary { max-width: 44rem; font-size: 1rem; }
 .guide-sidebar { min-width: 0; }
 .guide-sidebar-back { display: none; }
