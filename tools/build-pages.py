@@ -28,6 +28,7 @@ PAGE_ALIASES = {
     "ime/index.html": f"{CURRENT}/index.html",
     "ime/en/index.html": f"{CURRENT}/en.html",
     "design/index.html": f"{IDEA_DESIGNS}/index.html",
+    "design/ja/index.html": f"{IDEA_DESIGNS}/ja.html",
     "automation/index.html": "google-forms-profile/index.html",
 }
 PROJECT_CATEGORIES = {
@@ -126,7 +127,7 @@ PUBLIC = (
     f"{CURRENT}/downloads/SHA256SUMS.txt",
     "Design/index.html", "Design/en.html",
     "Design/google97bf67731c686ec9.html",  # Keep Search Console ownership verified.
-    f"{IDEA_DESIGNS}/index.html", f"{IDEA_DESIGNS}/style.css", f"{IDEA_DESIGNS}/favicon.svg",
+    f"{IDEA_DESIGNS}/index.html", f"{IDEA_DESIGNS}/ja.html", f"{IDEA_DESIGNS}/style.css", f"{IDEA_DESIGNS}/favicon.svg",
     f"{IDEA_DESIGNS}/social-d.png",
     f"{IDEA_DESIGNS}/sitemap.xml", f"{IDEA_DESIGNS}/number-cursors.svg",
     f"{IDEA_DESIGNS}/number-cursors-filled.svg", f"{IDEA_DESIGNS}/cursor-comparison-filled.png",

@@ -12,7 +12,7 @@ Personal portfolio at **https://31916.ch/**. Plain HTML, CSS, JavaScript and ori
 - `about/index.html`: compatibility redirect to Resume.
 - `hobbies/index.html`: sports with experience, clubs and results, games, anime and manga. Styles are in `css/hobbies.css`.
 - `IMELayoutRouter/`: product website sources, published at `/ime/` and `/ime/en/`, and installer distribution.
-- `IdeaDesigns/` publishes Idea Designs in English at `/design/`. Add each release as its own article with a unique, stable ID. Its Share button uses that ID as the link fragment. `Design/` and `Design/en.html` redirect to `/design/`.
+- `IdeaDesigns/` publishes Idea Designs in English at `/design/` (`index.html`) and Japanese at `/design/ja/` (`ja.html`). Keep both versions in sync. Add each release as its own article with a unique, stable ID. Its Share button uses that ID as the link fragment. `Design/` and `Design/en.html` redirect to `/design/`.
 - `NumberCursors/`: cursor release assets and redirects from the original download pages.
 - `404.html`: missing-page recovery.
 

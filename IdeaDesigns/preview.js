@@ -1,5 +1,7 @@
 "use strict";
 
+const isJapanese = document.documentElement.lang === "ja";
+
 (() => {
   const stage = document.querySelector("#preview .artwork-stage");
   const rotor = stage.querySelector(".artwork-rotor");
@@ -71,6 +73,7 @@
 })();
 
 function openLinkedSetup() {
+  for (const link of document.querySelectorAll(".language a")) link.hash = location.hash;
   const section = document.getElementById(location.hash.slice(1));
   if (section?.matches(".instructions details")) section.open = true;
 }
@@ -86,9 +89,9 @@ if (copyWindowsCommand && navigator.clipboard?.writeText) {
     status.textContent = "";
     try {
       await navigator.clipboard.writeText(command.textContent);
-      status.textContent = "Copied.";
+      status.textContent = isJapanese ? "コピーしました。" : "Copied.";
     } catch {
-      status.textContent = "Select the command to copy it manually.";
+      status.textContent = isJapanese ? "コマンドを選択して手動でコピーしてください。" : "Select the command to copy it manually.";
     }
   });
 }
@@ -101,7 +104,7 @@ for (const button of document.querySelectorAll(".release-share")) {
   const url = new URL(canonical);
   url.hash = release.id;
 
-  button.setAttribute("aria-label", `Share ${title}`);
+  button.setAttribute("aria-label", isJapanese ? `${title}を共有` : `Share ${title}`);
   button.hidden = false;
   button.addEventListener("click", async () => {
     status.textContent = "";
@@ -115,7 +118,7 @@ for (const button of document.querySelectorAll(".release-share")) {
     }
     try {
       await navigator.clipboard.writeText(url.href);
-      status.textContent = "Link copied.";
+      status.textContent = isJapanese ? "リンクをコピーしました。" : "Link copied.";
     } catch {
       status.textContent = url.href;
     }
