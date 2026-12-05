@@ -162,8 +162,10 @@ main { padding-block: clamp(26px, 7vw, 94px); }
 .cursor-guide h2 { font-size: clamp(1.25rem, 2.5vw, 1.75rem); line-height: 1.3; text-wrap: balance; }
 .guide-author { margin-top: 12px; color: var(--muted); font-size: .875rem; }
 .cursor-guide-content { min-width: 0; max-width: 46rem; line-height: 1.75; overflow-wrap: break-word; }
-.cursor-guide-content section + section { margin-top: 28px; }
-.cursor-guide h3 { margin-bottom: 8px; font-size: 1rem; line-height: 1.5; text-wrap: balance; }
+.cursor-guide-content details + details { margin-top: 28px; }
+.cursor-guide summary { cursor: pointer; }
+.cursor-guide details[open] > summary { margin-bottom: 8px; }
+.cursor-guide h3 { display: inline; font-size: 1rem; line-height: 1.5; text-wrap: balance; }
 .cursor-guide p + p { margin-top: 10px; }
 .guide-download { margin-top: 28px; font-weight: 650; }
 
