@@ -18,9 +18,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400..600&family=Noto+Sans+JP:wght@400..600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/css/styles.css?v=20261121-auto-cards" />
-    <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261205-sticky-sidebar-wide" />
+    <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261205-reading-navigation-v2" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
     <script src="/js/scripts.js?v=20261121-clean-urls" defer></script>
+    <script src="/js/article-navigation.js?v=20261205-reading-navigation-v2" defer></script>
     <script src="/js/i18n.js?v=20261121-clean-urls" defer></script>
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
@@ -57,6 +58,9 @@
         </label>
       </div>
     </header>
+    <button class="guide-menu-toggle" type="button" data-article-menu aria-controls="article-drawer" aria-expanded="false" aria-label="目次・投稿一覧へのメニューを開く" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>目次</span>
+    </button>
     <main id="main" class="shell guide-page">
       <article>
         <header class="guide-hero">
@@ -66,8 +70,8 @@
           <p class="guide-summary">Discordで名前を押すと、プロフィールに「参加者」などの札が付いていることがあります。これがロールです。今回は、チャンネルに「参加する」ボタンを置き、押した人に「練習参加」という札を付けてみます。</p>
         </header>
         <div class="guide-layout">
-          <aside class="guide-sidebar guide-sidebar-desktop" aria-label="記事のナビゲーション">
-            <a class="guide-back-link guide-sidebar-back" href="/posts/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>投稿一覧へ</span></a>
+          <aside class="guide-sidebar" aria-label="記事のナビゲーション">
+            <a class="guide-back-link guide-sidebar-back" href="/posts/" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>投稿一覧へ</span></a>
             <nav class="guide-toc" aria-label="この記事の目次">
               <details class="guide-contents" open>
                 <summary><span>目次</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>

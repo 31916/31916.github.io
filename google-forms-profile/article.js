@@ -1,14 +1,6 @@
 "use strict";
 
 (() => {
-  const contents = document.querySelector(".guide-contents");
-  const contentsLabel = contents?.querySelector("[data-contents-label]");
-  const updateContentsLabel = () => {
-    if (contentsLabel) contentsLabel.textContent = contents.open ? "閉じる" : "開く";
-  };
-  contents?.addEventListener("toggle", updateContentsLabel);
-  updateContentsLabel();
-
   document.querySelectorAll("[data-copy-code]").forEach((button) => {
     const source = document.getElementById(button.dataset.copyCode);
     const status = document.querySelector("[data-code-copy-status]");

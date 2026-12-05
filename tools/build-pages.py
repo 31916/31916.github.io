@@ -97,7 +97,7 @@ PUBLIC = (
     "google-forms-profile/screenshots/previews/08-generated-resume.webp",
     "google-forms-profile/screenshots/previews/09-output-folder.webp",
     "google-forms-profile/screenshots/previews/10-gmail-received.webp",
-    "css/styles.css", "css/footer.css", "js/scripts.js", "css/resume.css", "css/projects.css",
+    "css/styles.css", "css/footer.css", "js/scripts.js", "js/article-navigation.js", "css/resume.css", "css/projects.css",
     "css/home.css", "css/hobbies.css", "css/mobile-typography.css", "assets/projects.json",
     "css/cursors.css", "assets/cursors/arrow.png", "assets/cursors/hand.png", "assets/cursors/text.png",
     "assets/identity.json",
