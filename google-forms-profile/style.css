@@ -1,7 +1,11 @@
 .guide-page { padding-block: clamp(2rem, 5vw, 3.5rem) 4rem; }
 .guide-hero { max-width: 50rem; padding-bottom: 2rem; }
 .guide-eyebrow { color: var(--accent); font-size: .875rem; }
-.guide-back-link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-bottom: 1rem; color: var(--muted); font-size: .875rem; }
+.guide-back-link { display: inline-flex; align-items: center; gap: .625rem; min-height: 2.75rem; margin-bottom: 1rem; color: var(--accent); font-size: 1.125rem; font-weight: 600; line-height: 1.6; text-decoration: none; }
+.guide-back-link svg { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.guide-back-link span { text-decoration: underline; text-underline-offset: .2em; }
+.guide-back-link:hover { color: var(--ink); }
+.guide-back-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .guide-hero h1 { margin-block: 1rem 1.25rem; font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 600; line-height: 1.55; letter-spacing: -.025em; text-wrap: pretty; }
 .guide-summary { max-width: 44rem; font-size: 1rem; }
 .guide-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-items: start; }
