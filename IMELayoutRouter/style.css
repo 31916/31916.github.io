@@ -17,6 +17,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .title { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 6px 0; }
 .title img { flex: none; }
 h1 { margin: 0; font-size: clamp(22px, 4.5vw, 30px); color: var(--accent); }
+#downloads, #history, #guide { width: min(900px, 100%); margin-inline: auto; }
 section { border-top: 1px solid var(--line); padding-top: 4px; margin-bottom: 8px; }
 h2 { margin: 0 0 6px; padding: 1px 8px; text-align: center; background: var(--accent); color: var(--paper); font-size: 17px; }
 p { margin: 6px 0; }
@@ -36,9 +37,9 @@ td:not(:first-child) { white-space: nowrap; }
 #history { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; margin-bottom: 4px; }
 .history-scroll { min-height: 0; width: min(900px, 100%); margin: 0 auto; overflow: auto; scrollbar-gutter: stable; }
 .history-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.history { display: grid; grid-template-columns: max-content auto; column-gap: 14px; row-gap: 4px; width: fit-content; max-width: 100%; margin: 0 auto; padding: 0 8px; font-size: 15px; }
+.history { display: grid; grid-template-columns: max-content auto; column-gap: 14px; row-gap: 4px; width: 100%; max-width: 100%; margin: 0; padding: 0 8px; font-size: 15px; }
 .history dd { margin: 0; }
-.usage-guide { width: min(900px, 100%); margin: 0 auto; padding: 0 8px; overflow-wrap: break-word; }
+.usage-guide { width: min(900px, 100%); margin: 0 auto; padding: 0; overflow-wrap: break-word; }
 .usage-guide { font-size: 15px; }
 .usage-guide details { border-bottom: 1px solid var(--line); }
 .usage-guide details:last-child { border-bottom: 0; }
@@ -62,7 +63,7 @@ footer p { margin: 5px 0; }
   .downloads { font-size: 12px; }
   th, td { padding: 3px 4px; }
   .usage-guide { font-size: 14px; }
-  .history { font-size: 13px; column-gap: 9px; padding: 0; }
+  .history { font-size: 13px; column-gap: 9px; }
 }
 @media print {
   body, main, #history { display: block; height: auto; }
