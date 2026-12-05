@@ -100,28 +100,27 @@
   <section id="guide" aria-labelledby="guide-title">
     <h2 id="guide-title">Setup and common questions</h2>
     <div class="usage-guide">
-      <details open>
+      <details>
         <summary><h3>Can I use another keyboard layout for IME direct input?</h3></summary>
         <p>When the IME enters direct input, V1 and V2 ask the receiving application to use a target layout already enabled in Windows. For example, you can choose a Swiss German layout for direct input from a Japanese IME.</p>
         <p>The app does not edit individual key mappings or layout definitions. Applications can reject layout requests; see the <a href="https://github.com/31916/ImeLayoutRouter#動作の範囲--what-the-app-changes">documented behavior</a> for details.</p>
       </details>
-      <details open>
+      <details>
         <summary><h3>Should I choose V1, V2 or V3?</h3></summary>
         <p><strong>V1 (Japanese essentials)</strong> focuses on basic settings for Japanese IMEs. <strong>V2 (full edition)</strong> supports Japanese, Chinese and Korean IME selection and adds Japanese and English settings, application rules and other controls.</p>
         <p><strong>V3 (Composition Guard)</strong> serves a different purpose: hiding a composition popup misplaced at the top left. Text in that popup becomes invisible, while conversion candidates remain available. It does not switch IMEs or layouts. Check <a href="https://github.com/31916/ImeLayoutRouter/blob/77cf90e50e35a905b45343116f2b0a8ea631615a/Editions/Guard/README.md#english">V3's scope and instructions</a>, then choose an edition in the <a href="#downloads">download table</a>.</p>
       </details>
-      <details open>
+      <details>
         <summary><h3>How do I install and configure IMELayoutRouter?</h3></summary>
         <p>Use the Windows x64 installer; a separate .NET installation is not required. Before upgrading, exit the running older copy from its notification-area menu.</p>
         <p>For V1 or V2, enable your target layout in Windows first. In the app's settings, select the source IME and target layout, then save. Run only one of V1 and V2 at a time. See the <a href="https://github.com/31916/ImeLayoutRouter#download-and-upgrade">installation and upgrade guide</a>.</p>
         <p>For V3, select “Hide the corner composition popup” in settings and save. To restore the display, turn the option off or choose “Exit and restore display” from the notification-area menu.</p>
       </details>
-      <details open>
+      <details>
         <summary><h3>Why does the layout stay unchanged in Chrome or Edge numeric fields?</h3></summary>
         <p>Ver1.1.3 and Ver2.0.3 offer an optional extension for numeric fields that Windows reports as ordinary text fields. Install the companion files, load the extension in your browser, and enable it on the sites you need. Follow the <a href="https://github.com/31916/ImeLayoutRouter/blob/V2/browser-extension/README.md#english">extension setup guide</a>.</p>
         <p>Standard number and email fields use the app's own detection. Fields restricted only by a site's custom JavaScript cannot be identified by the extension.</p>
       </details>
-      <p class="centered"><a href="#downloads">Choose an edition and download</a></p>
     </div>
   </section>
 <div class="footer-resources"><p><a href="https://github.com/31916/ImeLayoutRouter">Source code</a> ｜ <a href="https://github.com/31916/ImeLayoutRouter/issues">Issues & requests</a></p></div>
