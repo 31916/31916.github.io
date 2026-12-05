@@ -44,10 +44,13 @@ td:not(:first-child) { white-space: nowrap; }
 .history dd { margin: 0; }
 .usage-guide { width: min(900px, 100%); margin: 0 auto; padding: 0 8px; overflow-wrap: break-word; }
 .usage-guide { font-size: 15px; }
-.usage-guide details { border-bottom: 1px solid var(--line); }
+.usage-guide details { border-bottom: 1px solid var(--line); padding-inline-start: calc(var(--text-start) - 8px); }
 .usage-guide details:last-child { border-bottom: 0; }
-.usage-guide details p { margin: 4px 8px 10px; margin-inline-start: calc(var(--text-start) - 8px); }
-.usage-guide summary { cursor: pointer; padding: 5px 8px; padding-inline-start: 0; margin-inline-start: calc(var(--text-start) - 8px); list-style-position: outside; color: var(--accent); }
+.usage-guide details p { margin: 4px 8px 10px 0; }
+.usage-guide summary { position: relative; cursor: pointer; padding: 5px 8px 5px 0; list-style: none; color: var(--accent); }
+.usage-guide summary::-webkit-details-marker { display: none; }
+.usage-guide summary::before { content: ""; position: absolute; inset-inline-start: -1em; top: calc(5px + .45em); width: .65em; height: .65em; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 1 8 5 2 9Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.usage-guide details[open] > summary::before { transform: rotate(90deg); }
 .usage-guide summary:hover, .usage-guide details[open] > summary { background: var(--bar); }
 .usage-guide summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .usage-guide h3 { display: inline; margin: 0; font: inherit; }
