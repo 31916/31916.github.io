@@ -116,14 +116,12 @@ PUBLIC = (
     f"{CURRENT}/google97bf67731c686ec9.html",  # Keep Search Console ownership verified.
     f"{CURRENT}/social-ja-v1.png", f"{CURRENT}/social-en-v1.png",
     f"{CURRENT}/social-ja-v2.png", f"{CURRENT}/social-en-v2.png",
-    f"{CURRENT}/downloads/ImeLayoutRouter-V1-1.1.0-Setup.exe",
+    f"{CURRENT}/social-ja-v1-full.png", f"{CURRENT}/social-en-v1-full.png",
     f"{CURRENT}/downloads/ImeLayoutRouter-V2-2.0.0-Setup.exe",
-    f"{CURRENT}/downloads/ImeLayoutRouter-1.1.1-Setup.exe",
     f"{CURRENT}/downloads/ImeLayoutRouter-2.0.1-Setup.exe",
-    f"{CURRENT}/downloads/ImeLayoutRouter-1.1.2-Setup.exe",
     f"{CURRENT}/downloads/ImeLayoutRouter-2.0.2-Setup.exe",
-    f"{CURRENT}/downloads/ImeLayoutRouter-1.1.3-Setup.exe",
     f"{CURRENT}/downloads/ImeLayoutRouter-2.0.3-Setup.exe",
+    f"{CURRENT}/downloads/ImeLayoutRouter-V1-Full-1.1.0-Setup.exe",
     f"{CURRENT}/downloads/SHA256SUMS.txt",
     "Design/index.html", "Design/en.html",
     "Design/google97bf67731c686ec9.html",  # Keep Search Console ownership verified.
@@ -510,7 +508,28 @@ def space_preload_urls():
     return list(dict.fromkeys([imports["three"], *packs, *urls]))
 
 
+def check_ime_release():
+    directory = ROOT / CURRENT / "downloads"
+    prefix = f"{CURRENT}/downloads/"
+    expected = {Path(name).name for name in PUBLIC if name.startswith(prefix) and name.endswith(".exe")}
+    records = (directory / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines()
+    names = []
+    for record in records:
+        match = re.fullmatch(r"[0-9a-fA-F]{64}  ([^/\\]+\.exe)", record)
+        if match is None:
+            raise ValueError("Invalid IMELayoutRouter SHA-256 record")
+        names.append(match[1])
+    if len(names) != len(expected) or set(names) != expected:
+        raise ValueError("IMELayoutRouter installers and SHA-256 records must match")
+    if {path.name for path in directory.glob("*.exe")} != expected:
+        raise ValueError("The IMELayoutRouter download directory must contain only the listed installers")
+    for page in ("index.html", "en.html"):
+        if "__IME_RELEASE_DATE_" in (ROOT / CURRENT / page).read_text(encoding="utf-8"):
+            raise ValueError("Set the IMELayoutRouter publication date before deploying")
+
+
 def build(destination):
+    check_ime_release()
     settings = json.loads((ROOT / "assets/identity.json").read_text(encoding="utf-8"))
     projects = load_projects()
     project_images = tuple(project["image"]["src"].lstrip("/") for project in projects["projects"])
