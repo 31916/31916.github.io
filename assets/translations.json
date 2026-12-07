@@ -3,9 +3,9 @@
     "2026年 8月": "2026年\u20078月"
   },
   "en": {
-    "LivePocketの申込番号を照合し、Discordで券種別のロールを付ける方法": "Verifying LivePocket registration numbers to assign Discord roles by ticket type",
-    "購入者一覧とアンケート回答を申込番号で照合し、Discordで券種別のロールを付与する仕組みを解説します。": "How the bot matches purchases and survey responses by registration number and assigns Discord roles by ticket type.",
-    "購入データを申込番号で照合し、Discordのロール付与を自動化": "Purchase data, registration number verification and automated Discord role assignment",
+    "ニーズに合わせたDiscord BOTを自作する — 購入者照合とロール付与の開発事例": "Building a custom Discord bot: purchase verification and automated role assignment",
+    "ニーズに合わせて自作したDiscord BOTの開発事例。購入者照合とロール付与を自動化する仕組みを紹介します。": "A Discord bot built for specific operational needs, with automated purchase verification and role assignment.",
+    "ニーズに合わせた自作Discord BOT。購入者照合からロール付与までを自動化": "A custom Discord bot that automates purchase verification and role assignment",
     "Discordのロール付与をキューで処理する": "Queuing role assignments in Discord",
     "Discordボットで、申請の受付とロールの付与を分けました。処理を待つ間に申請が取り消されたらどうするか、実装を例に紹介します。": "I separated request handling from role assignment in a Discord bot. What happens if a request is withdrawn while it waits?",
     "申請からロール付与まで": "From request to role assignment",
@@ -165,9 +165,9 @@
     "履歴書作成の自動化。Google Form・スプレッドシートからDrive・ドキュメントを経由し、Gmailで送信する流れ": "Automated resume creation: Google Form and Sheets, then Drive and Docs, then email through Gmail"
   },
   "de": {
-    "LivePocketの申込番号を照合し、Discordで券種別のロールを付ける方法": "Discord-Rollen nach Ticketart über die LivePocket-Anmeldenummer zuweisen",
-    "購入者一覧とアンケート回答を申込番号で照合し、Discordで券種別のロールを付与する仕組みを解説します。": "Wie der Bot Käufe und Fragebogenantworten über die Anmeldenummer abgleicht und Discord-Rollen je nach Ticketart vergibt.",
-    "購入データを申込番号で照合し、Discordのロール付与を自動化": "Kaufdaten, Abgleich der Anmeldenummer und automatische Discord-Rollenvergabe",
+    "ニーズに合わせたDiscord BOTを自作する — 購入者照合とロール付与の開発事例": "Ein Discord-Bot nach Bedarf: Kaufprüfung und automatische Rollenzuweisung",
+    "ニーズに合わせて自作したDiscord BOTの開発事例。購入者照合とロール付与を自動化する仕組みを紹介します。": "Ein Discord-Bot für konkrete Anforderungen: Kaufprüfung und Rollenzuweisung automatisieren.",
+    "ニーズに合わせた自作Discord BOT。購入者照合からロール付与までを自動化": "Ein individuell entwickelter Discord-Bot für automatische Kaufprüfung und Rollenzuweisung",
     "Discordのロール付与をキューで処理する": "Rollenzuweisungen in Discord mit einer Warteschlange verarbeiten",
     "Discordボットで、申請の受付とロールの付与を分けました。処理を待つ間に申請が取り消されたらどうするか、実装を例に紹介します。": "In einem Discord-Bot habe ich die Annahme von Anfragen von der Rollenzuweisung getrennt. Was passiert, wenn eine Anfrage während der Wartezeit zurückgezogen wird?",
     "申請からロール付与まで": "Von der Anfrage zur Rollenzuweisung",

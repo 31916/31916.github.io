@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5efe1" />
-    <title>LivePocketの申込番号を照合し、Discordで券種別のロールを付ける方法</title>
-    <meta name="description" content="購入者一覧で「何を買ったか」、アンケート回答で「どのDiscordアカウントを使うか」を読み取り、申込番号で結びます。2つのExcelファイルを取り込むところから、購入者がDiscordで番号を入力し、対応するロールを受け取るまでを追います。" />
+    <title>ニーズに合わせたDiscord BOTを自作する — 購入者照合とロール付与の開発事例</title>
+    <meta name="description" content="運営のニーズに合わせて自作したDiscord BOTの開発事例です。LivePocketの購入者一覧とアンケート回答を申込番号で照合し、対応するロールを付与する仕組みを紹介します。" />
     <meta name="author" content="31916" />
-    <meta property="og:title" content="LivePocketの申込番号を照合し、Discordで券種別のロールを付ける方法" />
-    <meta property="og:description" content="購入者一覧で「何を買ったか」、アンケート回答で「どのDiscordアカウントを使うか」を読み取り、申込番号で結びます。2つのExcelファイルを取り込むところから、購入者がDiscordで番号を入力し、対応するロールを受け取るまでを追います。" />
-    <meta property="og:image" content="https://31916.ch/assets/art/discord-role-verification.png" />
-    <meta property="og:image:alt" content="購入データを申込番号で照合し、Discordのロール付与を自動化" />
+    <meta property="og:title" content="ニーズに合わせたDiscord BOTを自作する — 購入者照合とロール付与の開発事例" />
+    <meta property="og:description" content="運営のニーズに合わせて自作したDiscord BOTの開発事例です。LivePocketの購入者一覧とアンケート回答を申込番号で照合し、対応するロールを付与する仕組みを紹介します。" />
+    <meta property="og:image" content="https://31916.ch/assets/art/discord-role-verification.png?v=20261208-custom-bot" />
+    <meta property="og:image:alt" content="ニーズに合わせた自作Discord BOT。購入者照合からロール付与までを自動化" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://31916.ch/posts/discord-role-bot/" />
     <link rel="canonical" href="https://31916.ch/posts/discord-role-bot/" />
@@ -86,9 +86,9 @@
       <article aria-labelledby="article-title">
         <header class="guide-hero">
           <a class="guide-back-link" href="/posts/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>投稿一覧へ</span></a>
-          <h1 id="article-title">LivePocketの申込番号を照合し、Discordで券種別のロールを付ける方法</h1>
+          <h1 id="article-title">ニーズに合わせたDiscord BOTを自作する — 購入者照合とロール付与の開発事例</h1>
           <p class="guide-eyebrow">IT・技術 / TypeScript・Cloudflare Workers</p>
-          <p class="guide-summary">購入者一覧で「何を買ったか」、アンケート回答で「どのDiscordアカウントを使うか」を読み取り、申込番号で結びます。2つのExcelファイルを取り込むところから、購入者がDiscordで番号を入力し、対応するロールを受け取るまでを追います。</p>
+          <p class="guide-summary">運営のニーズに合わせて自作したDiscord BOTの開発事例です。LivePocketの購入者一覧とアンケート回答を申込番号で照合し、対応するロールを付与する仕組みを紹介します。</p>
         </header>
         <div class="guide-layout">
           <aside class="guide-sidebar" aria-label="記事のナビゲーション">
@@ -103,7 +103,7 @@
                   <li><a href="#identity">Discord側の本人照合</a></li>
                   <li><a href="#roles">券種別のロール付与</a></li>
                   <li><a href="#verification">動作確認</a></li>
-                  <li><a href="#consultation">業務に合わせた調整</a></li>
+                  <li><a href="#consultation">BOT開発のご相談</a></li>
                 </ol>
               </details>
             </nav>
@@ -194,10 +194,10 @@ console.table(joined);</code></pre>
               </div>
             </section>
             <section id="consultation" class="guide-section guide-consultation" aria-labelledby="consultation-title">
-              <p class="guide-eyebrow">導入・カスタマイズ</p>
-              <h2 id="consultation-title">業務に合わせた仕組みに。</h2>
-              <p>購入者一覧やアンケートに合わせた導入、照合項目の追加、券種ごとのロール設定などは、メールでお問い合わせください。</p>
-              <p>お問い合わせの際は、購入者一覧とアンケートの項目、券種とロールの対応、おおよその申込件数をお知らせください。</p>
+              <p class="guide-eyebrow">Discord BOTの開発・カスタマイズ</p>
+              <h2 id="consultation-title">ニーズに合わせたDiscord BOTを開発します。</h2>
+              <p>ロール付与、参加受付、通知、外部サービスとの連携など、運営のニーズに合わせたDiscord BOTを設計・開発します。</p>
+              <p>BOTに任せたい作業、現在の運用、おおよその利用人数を添えて、メールでお問い合わせください。</p>
             </section>
           </div>
         </div>
