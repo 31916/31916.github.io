@@ -138,6 +138,7 @@ html:lang(de) .qualification-entry > a {
 .tech-group-row + .tech-group {
   margin-top: 2rem;
 }
+.tech-group { min-width: 0; }
 .tech-group h3 {
   margin: 0 0 1.125rem;
   color: var(--muted);
@@ -146,19 +147,23 @@ html:lang(de) .qualification-entry > a {
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
-.tech-stack,
 .tech-group-row {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
   column-gap: 2rem;
 }
 .tech-stack {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
   align-content: start;
-  row-gap: 1.625rem;
+  column-gap: clamp(1.25rem, 2vw, 2rem);
+  overflow-x: auto;
   list-style: none;
   padding: 0;
   margin: 0;
 }
+.tech-stack:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .tech-group-row > .tech-group {
   display: grid;
   grid-template-rows: subgrid;
@@ -217,13 +222,9 @@ html:lang(de) .qualification-entry > a {
   .qualification-entry {
     column-gap: 0.75rem;
   }
-  .tech-stack,
   .tech-group-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 1.25rem;
-  }
-  .tech-stack {
-    row-gap: 1.5rem;
   }
   .tech-stack li {
     gap: 0.625rem;
