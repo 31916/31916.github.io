@@ -1,4 +1,4 @@
-/** Googleフォームから履歴書を作成し、回答者へPDFのコピーを送ります。 */
+/** Google Formから履歴書を作成し、回答者へPDFのコピーを送ります。 */
 const RESUME_FIELDS = [
   ['氏名', false, true],
   ['ふりがな', false, true],

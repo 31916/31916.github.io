@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5efe1" />
     <meta name="robots" content="noindex, follow" />
-    <title>Googleフォームの応募情報を資料に自動整理する方法 — 31916</title>
-    <meta name="description" content="Googleフォームの応募情報を、GASで履歴書風のGoogleドキュメントへ自動整理する仕組み。開発背景、無料テンプレートの導入手順、Gmailで履歴書のコピーを送る方法を実画面付きで紹介します。" />
+    <title>Google Formの応募情報を資料に自動整理する方法 — 31916</title>
+    <meta name="description" content="Google Formの応募情報を、GASで履歴書風のGoogleドキュメントへ自動整理する仕組み。開発背景、無料テンプレートの導入手順、Gmailで履歴書のコピーを送る方法を実画面付きで紹介します。" />
     <meta name="author" content="31916" />
-    <meta property="og:title" content="Googleフォームの応募情報を、履歴書風の資料に自動整理する方法" />
+    <meta property="og:title" content="Google Formの応募情報を、履歴書風の資料に自動整理する方法" />
     <meta property="og:description" content="GASを使った応募者プロフィール資料の自動作成。無料テンプレートで、履歴書・PDFの自動作成とGmail送信を設定する手順を実画面付きで公開しています。" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://31916.ch/automation/" />
@@ -43,7 +43,7 @@
       <article aria-labelledby="article-title">
         <header class="guide-hero">
           <a class="guide-back-link" href="/posts/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>投稿一覧へ</span></a>
-          <h1 id="article-title">Googleフォームから履歴書を自動作成し、メールで送る方法</h1>
+          <h1 id="article-title">Google Formから履歴書を自動作成し、メールで送る方法</h1>
           <p class="guide-eyebrow">IT・技術 / Google Apps Script</p>
           <p class="guide-summary">設定用スプレッドシートをコピーし、サンプルコードを貼り付けます。初期設定を1回実行して、フォームから履歴書とPDFを自動作成します。Gmailでコピーを送る設定は、作成を確認してから追加できます。</p>
         </header>
@@ -70,15 +70,15 @@
           <div class="guide-article">
             <section id="background" class="guide-section" aria-labelledby="background-title">
               <h2 id="background-title">応募情報を、確認しやすい形に。</h2>
-              <p>Googleフォームは、採用やオーディションの応募受付にも使えます。回答をスプレッドシートに集められる一方で、長文が横に並ぶと、一人ひとりの情報を読むためにスクロールや転記が必要になります。</p>
+              <p>Google Formは、採用やオーディションの応募受付にも使えます。回答をスプレッドシートに集められる一方で、長文が横に並ぶと、一人ひとりの情報を読むためにスクロールや転記が必要になります。</p>
               <p>そこで、応募が届くたびに、回答を履歴書風のGoogleドキュメントへ<strong>自動で整理する仕組み</strong>を開発しました。担当者が確認したい順番に情報をまとめ、資料を作る作業を減らすことが目的です。</p>
               <p>この記事では、自分のGoogleアカウントで試せるテンプレートを無料で配布します。フォームの回答から履歴書とPDFを作り、<strong>回答者へGmailでコピーを送るところまで</strong>設定できます。コードの書き方を学ばなくても、コピーと初期設定で試せる構成です。</p>
             </section>
             <section id="how-it-works" class="guide-section" aria-labelledby="mechanism-title">
               <h2 id="mechanism-title">回答を受け取り、履歴書のコピーをメールで返す。</h2>
-              <p>Googleフォーム、スプレッドシート、Googleドキュメント、GmailをGASでつなぎます。初期設定を済ませると、以降はフォームへの回答をきっかけに処理が動きます。</p>
+              <p>Google Form、スプレッドシート、Googleドキュメント、GmailをGASでつなぎます。初期設定を済ませると、以降はフォームへの回答をきっかけに処理が動きます。</p>
               <ol class="guide-flow" aria-label="処理の流れ">
-                <li>Googleフォームに応募情報を入力</li>
+                <li>Google Formに応募情報を入力</li>
                 <li>スプレッドシートに回答を記録</li>
                 <li>枠付きの履歴書テンプレートへ回答を転記</li>
                 <li>履歴書とPDFを自分のDriveへ保存</li>
@@ -133,7 +133,7 @@
               <div class="guide-code-panel">
                 <div class="guide-code-tools"><span>Code.gs</span><button class="guide-code-copy" type="button" data-copy-code="resume-sample-source" aria-label="サンプルコードをコピー" title="サンプルコードをコピー"><svg viewBox="0 0 24 24" aria-hidden="true" data-code-copy-icon><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" data-code-copied-icon hidden><path d="m5 12 4 4L19 6"/></svg></button></div>
                 <pre tabindex="0" aria-label="コピーして使用するサンプルコード"><code id="resume-sample-source"><!-- resume-sample-code:start -->
-/** Googleフォームから履歴書を作成し、回答者へPDFのコピーを送ります。 */
+/** Google Formから履歴書を作成し、回答者へPDFのコピーを送ります。 */
 const RESUME_FIELDS = [
   [&#x27;氏名&#x27;, false, true],
   [&#x27;ふりがな&#x27;, false, true],
@@ -308,8 +308,8 @@ function escapePattern_(value) {
               <h3>5. 作成された応募フォームを確認する</h3>
               <p>設定シートB11の「応募フォーム編集URL」を開きます。氏名、ふりがな、メールアドレス、生年月日、居住地、希望職種、学歴・職歴、資格・スキル、活動リンク、自己PR、志望動機の11項目が用意されています。</p>
               <figure class="guide-figure guide-screenshot">
-                <img src="/google-forms-profile/screenshots/05-created-form.png?v=20261203-fit-images" alt="氏名やメールアドレスの質問が用意されたGoogleフォームの編集画面" width="843" height="668" loading="lazy" decoding="async" />
-                <figcaption>実際に作成されたGoogleフォームの編集画面。テーマや配色は標準のままです。</figcaption>
+                <img src="/google-forms-profile/screenshots/05-created-form.png?v=20261203-fit-images" alt="氏名やメールアドレスの質問が用意されたGoogle Formの編集画面" width="843" height="668" loading="lazy" decoding="async" />
+                <figcaption>実際に作成されたGoogle Formの編集画面。テーマや配色は標準のままです。</figcaption>
               </figure>
               <p>フォームのタイトルや説明文は、受付する内容に合わせて変更できます。まずは質問名を変えずにテストしてください。質問名と履歴書の差し込み欄が対応しているため、質問の追加や名称変更には連携側の調整も必要です。</p>
             </section>

@@ -68,15 +68,15 @@
       "category": "software",
       "type": "ソフトウェア",
       "tech": "Google Apps Script",
-      "title": "Googleフォームで履歴書を自動作成し、メールで送る方法",
+      "title": "Google Formで履歴書を自動作成し、メールで送る方法",
       "description": "フォームの応募情報から履歴書とPDFを自動作成し、Gmailでコピーを送信。無料テンプレートと実際の画面で、導入手順を紹介します。",
       "href": "/automation/",
       "image": {
         "src": "/assets/art/google-forms-profile.svg",
         "width": 1200,
         "height": 630,
-        "alt": "履歴書作成の自動化。Googleフォーム・スプレッドシートからDrive・ドキュメントを経由し、Gmailで送信する流れ",
-        "version": "20261121-automation"
+        "alt": "履歴書作成の自動化。Google Form・スプレッドシートからDrive・ドキュメントを経由し、Gmailで送信する流れ",
+        "version": "20261208-google-form"
       },
       "topic": "technology"
     }

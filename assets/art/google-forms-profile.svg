@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="thumbnail-title thumbnail-description">
   <title id="thumbnail-title">履歴書作成を自動化</title>
-  <desc id="thumbnail-description">Googleフォームとスプレッドシートで回答を受け取り、Googleドライブとドキュメントで履歴書を作成・保存し、最後にGmailで送信する3段階の流れ。自動化を大きく強調したサムネイル。</desc>
+  <desc id="thumbnail-description">Google Formとスプレッドシートで回答を受け取り、Googleドライブとドキュメントで履歴書を作成・保存し、最後にGmailで送信する3段階の流れ。自動化を大きく強調したサムネイル。</desc>
   <metadata>Icon sources for google-forms-profile.svg
 
 Original thumbnail layout, typography and process arrows by 31916.
@@ -48,7 +48,7 @@ were studied. The tutorial&#x27;s images, sample layouts and lettering are not c
 </metadata>
   <rect width="1200" height="630" fill="#5f1019"/>
   <g font-family="Noto Sans CJK JP, Noto Sans JP, sans-serif">
-    <text x="52" y="77" font-size="40" font-weight="700" fill="#fffdf8">Googleフォームの回答から</text>
+    <text x="52" y="77" font-size="40" font-weight="700" fill="#fffdf8">Google Formの回答から</text>
     <rect x="851" y="29" width="299" height="58" rx="10" fill="#fffdf8"/>
     <text x="1000.5" y="69" text-anchor="middle" font-size="29" font-weight="700" fill="#5f1019">無料テンプレート</text>
     <text x="48" y="246" font-size="85" font-weight="900" letter-spacing="-2" fill="#fffdf8">履歴書作成を</text>
@@ -102,7 +102,7 @@ were studied. The tutorial&#x27;s images, sample layouts and lettering are not c
       <text x="204" y="463">＋</text><text x="604" y="463">＋</text>
     </g>
     <g fill="#30241f" font-size="28" font-weight="700" text-anchor="middle">
-      <text x="204" y="547">Forms ＋ Sheets</text>
+      <text x="204" y="547">Form ＋ Sheets</text>
       <text x="600" y="547">Drive ＋ Docs</text>
       <text x="996" y="547">Gmail</text>
     </g>
