@@ -43,7 +43,7 @@
 .guide-table th, .guide-table td { border-bottom: 1px solid var(--line); padding: .875rem; vertical-align: top; }
 .guide-table th { font-weight: 500; }
 .guide-table thead { background: rgb(229 211 175 / 40%); }
-.guide-table th:first-child { min-width: 10rem; }
+.guide-table th:first-child { width: 1%; min-width: 10rem; white-space: nowrap; }
 .guide-figure { margin: 1.75rem 0; }
 .guide-figure figcaption { margin-top: .75rem; color: var(--muted); font-size: .875rem; line-height: 1.8; }
 .guide-screenshot img { display: block; max-width: 100%; height: auto; margin: 0; border: 1px solid var(--line); background: #fff; }
@@ -89,6 +89,7 @@
   .guide-table :is(tbody, tr, th, td) { display: block; }
   .guide-table tr { border-bottom: 1px solid var(--line); padding-block: .875rem; }
   .guide-table :is(th, td) { min-width: 0; padding: .25rem 0; border: 0; }
+  .guide-table th:first-child { width: auto; min-width: 0; white-space: normal; }
   .guide-table th { font-weight: 600; }
 }
 
