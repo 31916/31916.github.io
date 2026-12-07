@@ -1,9 +1,9 @@
 "use strict";
 
-const CACHE = "handshape-shell-v11";
+const CACHE = "handshape-shell-v12";
 const SHELL = [
   "/handshape/",
-  "/handshape/style.css?v=20261208-hands",
+  "/handshape/style.css?v=20261208-larger-chart",
   "/handshape/app.js?v=20261208-compact",
   "/handshape/kana.mjs?v=20261208-hands",
   "/handshape/kana-references.mjs",
