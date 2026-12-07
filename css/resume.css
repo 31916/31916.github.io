@@ -133,48 +133,49 @@ html:lang(de) .qualification-entry > span,
 html:lang(de) .qualification-entry > a {
   hyphens: auto;
 }
+#tech-stack {
+  --tech-gap: 2rem;
+  --tech-column: max(11.5rem, calc((100% - 4 * var(--tech-gap)) / 5));
+}
 .tech-group + .tech-group,
 .tech-group-row,
 .tech-group-row + .tech-group {
-  margin-top: 2rem;
+  margin-top: var(--tech-gap);
 }
 .tech-group { min-width: 0; }
 .tech-group h3 {
-  margin: 0 0 1.125rem;
+  margin: 0 0 var(--tech-gap);
   color: var(--muted);
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
+.tech-stack,
 .tech-group-row {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
-  column-gap: 2rem;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--tech-column);
+  align-content: start;
+  column-gap: var(--tech-gap);
+  overflow-x: auto;
 }
 .tech-stack {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: max-content;
-  align-content: start;
-  column-gap: clamp(1.25rem, 2vw, 2rem);
-  overflow-x: auto;
   list-style: none;
   padding: 0;
   margin: 0;
 }
-.tech-stack:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.tech-stack:focus-visible, .tech-group-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .tech-group-row > .tech-group {
   display: grid;
   grid-template-rows: subgrid;
   grid-row: span 2;
-  min-width: 0;
   margin-top: 0;
 }
 .tech-group-row .tech-stack {
-  grid-template-columns: minmax(0, 1fr);
+  grid-auto-columns: 100%;
+  overflow: visible;
 }
-.tech-group-row { align-content: start; }
 .tech-stack li {
   display: flex;
   align-items: flex-start;
@@ -182,6 +183,7 @@ html:lang(de) .qualification-entry > a {
   min-width: 0;
   font-size: 1rem;
   line-height: 1.75rem;
+  white-space: nowrap;
 }
 .tech-stack img {
   flex-shrink: 0;
@@ -221,10 +223,6 @@ html:lang(de) .qualification-entry > a {
   }
   .qualification-entry {
     column-gap: 0.75rem;
-  }
-  .tech-group-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1.25rem;
   }
   .tech-stack li {
     gap: 0.625rem;

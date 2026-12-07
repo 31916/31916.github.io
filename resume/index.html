@@ -23,13 +23,13 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/css/styles.css?v=20261207-composition" />
-    <link rel="stylesheet" href="/css/resume.css?v=20261208-tech-row" />
+    <link rel="stylesheet" href="/css/resume.css?v=20261208-tech-uniform" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
     <script src="/js/scripts.js?v=20261208-education-flow" defer></script>
     <script src="/js/i18n.js?v=20261208-education-flow" defer></script>
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
-    <link rel="stylesheet" href="/css/layout.css?v=20261208-tech-row" />
+    <link rel="stylesheet" href="/css/layout.css?v=20261208-tech-uniform" />
   </head>
   <body data-fluid-layout>
     <a class="skip-link" href="#main">本文へ移動</a>
@@ -236,7 +236,7 @@
           </section>
           <section class="tech-group" aria-labelledby="tech-web-heading">
             <h3 id="tech-web-heading">Web</h3>
-            <ul class="tech-stack">
+            <ul class="tech-stack" tabindex="0" aria-labelledby="tech-web-heading">
               <li>
                 <img
                   src="/assets/tech/html.svg"
@@ -257,7 +257,7 @@
               </li>
             </ul>
           </section>
-          <div class="tech-group-row">
+          <div class="tech-group-row" role="group" tabindex="0" aria-labelledby="tech-numerical-heading tech-automation-heading">
             <section class="tech-group" aria-labelledby="tech-numerical-heading">
               <h3 id="tech-numerical-heading">数値計算</h3>
               <ul class="tech-stack">
@@ -289,7 +289,7 @@
           </div>
           <section class="tech-group" aria-labelledby="tech-tools-heading">
             <h3 id="tech-tools-heading">開発ツール・環境</h3>
-            <ul class="tech-stack">
+            <ul class="tech-stack" tabindex="0" aria-labelledby="tech-tools-heading">
               <li>
                 <img
                   src="/assets/tech/git.svg"
