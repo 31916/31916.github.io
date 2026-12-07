@@ -73,11 +73,11 @@
           <h1 id="page-title" class="sr-only page-heading">制作物</h1>
           <div class="filter-bar" role="group" aria-label="制作物を絞り込む">
             <!-- project-filters:start -->
-            <button data-filter="all" type="button" aria-pressed="true">すべて</button>
-            <button data-filter="software" type="button" aria-pressed="false"><span>ソフトウェア</span><span>（3）</span></button>
-            <button data-filter="research" type="button" aria-pressed="false"><span>研究</span><span>（1）</span></button>
-            <button data-filter="idea-design" type="button" aria-pressed="false"><span>アイデアデザイン</span><span>（1）</span></button>
-            <!-- project-filters:end -->
+<button data-filter="all" type="button" aria-pressed="true">すべて</button>
+<button data-filter="software" type="button" aria-pressed="false"><span>ソフトウェア</span><span>（4）</span></button>
+<button data-filter="research" type="button" aria-pressed="false"><span>研究</span><span>（1）</span></button>
+<button data-filter="idea-design" type="button" aria-pressed="false"><span>アイデアデザイン</span><span>（1）</span></button>
+<!-- project-filters:end -->
           </div>
           </div>
           <p
@@ -91,6 +91,19 @@
           </p>
           <div class="project-grid" data-project-catalog>
             <!-- project-catalog:start -->
+<article class="project-card" data-category="software">
+  <a class="project-link" href="/posts/discord-role-bot/">
+    <div class="project-image"><img src="/assets/art/discord-role-verification.svg" width="1200" height="630" loading="lazy" alt="購入データを申込番号で照合し、Discordのロール付与を自動化" /></div>
+    <div class="project-caption">
+      <div>
+        <p class="project-type">ソフトウェア <span>TypeScript / Cloudflare Workers</span></p>
+        <h2>LivePocketの申込番号を照合し、Discordで券種別のロールを付ける方法</h2>
+      </div>
+      <svg class="link-arrow project-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg>
+    </div>
+    <p class="project-description">購入者一覧とアンケート回答を申込番号で照合し、Discordで券種別のロールを付与する仕組みを解説します。</p>
+  </a>
+</article>
 <article class="project-card" data-category="software">
   <a class="project-link" href="/ime/" target="_blank" rel="noopener">
     <div class="project-image"><img src="/IMELayoutRouter/social-ja-v2.png" width="1200" height="630" loading="lazy" alt="IMELayoutRouter — IMEの直接入力を、指定した配列で。Windows用・公式ダウンロード" /></div>
@@ -114,7 +127,7 @@
       </div>
       <svg class="link-arrow project-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg>
     </div>
-    <p class="project-description">卒業研究の20関節角度特徴を使い、カメラ内の手形を登録・分類するローカル完結のブラウザ実験です。</p>
+    <p class="project-description">HaGRIDの公開画像から学習した軽量モデルで両手を同時検出し、7手形を判定するブラウザデモです。</p>
   </a>
 </article>
 <article class="project-card" data-category="software">

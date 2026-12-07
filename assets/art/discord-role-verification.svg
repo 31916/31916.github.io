@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Discordのロール付与を自動化</title>
+  <desc id="desc">購入データを読み込み、申込番号で照合して券種別のロールを付与する流れ。</desc>
+  <rect width="1200" height="630" fill="#5f1019"/>
+  <g font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif" font-weight="700">
+    <text x="54" y="94" font-size="45" fill="#fffdf8">LivePocket × Discord</text>
+    <text x="50" y="238" font-size="88" fill="#fffdf8">ロール付与を</text>
+    <text x="1146" y="244" text-anchor="end" font-size="140" fill="#ffe16b">自動化</text>
+    <g fill="#fffdf8">
+      <rect x="48" y="310" width="310" height="255" rx="18"/>
+      <rect x="445" y="310" width="310" height="255" rx="18"/>
+      <rect x="842" y="310" width="310" height="255" rx="18"/>
+    </g>
+    <g fill="none" stroke="#ffe16b" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M377 437h48m-17-17 17 17-17 17M774 437h48m-17-17 17 17-17 17"/>
+    </g>
+    <g fill="none" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <g stroke="#327252"><rect x="142" y="350" width="120" height="88" rx="8"/><path d="M144 379h115m-115 29h115m-73-28v55"/></g>
+      <g stroke="#9a571f"><circle cx="587" cy="383" r="34"/><path d="m612 409 33 32m-72-57 10 10 20-23"/></g>
+      <g stroke="#52549f"><path d="m996 344 49 18v33q0 28-49 53-49-25-49-53v-33z"/><path d="m974 394 16 15 28-33"/></g>
+    </g>
+    <g fill="#422728" font-size="37" text-anchor="middle"><text x="203" y="516">購入データ</text><text x="600" y="516">申込番号で照合</text><text x="997" y="516">ロール付与</text></g>
+  </g>
+</svg>

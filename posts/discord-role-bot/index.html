@@ -4,12 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5efe1" />
-    <meta name="robots" content="noindex" />
     <title>LivePocketの申込番号を照合し、Discordで券種別のロールを付ける方法</title>
     <meta name="description" content="購入者一覧で「何を買ったか」、アンケート回答で「どのDiscordアカウントを使うか」を読み取り、申込番号で結びます。2つのExcelファイルを取り込むところから、購入者がDiscordで番号を入力し、対応するロールを受け取るまでを追います。" />
     <meta name="author" content="31916" />
     <meta property="og:title" content="LivePocketの申込番号を照合し、Discordで券種別のロールを付ける方法" />
     <meta property="og:description" content="購入者一覧で「何を買ったか」、アンケート回答で「どのDiscordアカウントを使うか」を読み取り、申込番号で結びます。2つのExcelファイルを取り込むところから、購入者がDiscordで番号を入力し、対応するロールを受け取るまでを追います。" />
+    <meta property="og:image" content="https://31916.ch/assets/art/discord-role-verification.png" />
+    <meta property="og:image:alt" content="購入データを申込番号で照合し、Discordのロール付与を自動化" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://31916.ch/posts/discord-role-bot/" />
     <link rel="canonical" href="https://31916.ch/posts/discord-role-bot/" />
@@ -41,6 +42,9 @@
         #verification .guide-table { table-layout: fixed; }
         #verification .guide-table th:first-child { width: 46%; min-width: 0; white-space: normal; }
       }
+      #verification { border-bottom: 0; }
+      #verification .table-scroll { margin-bottom: 0; }
+      #verification + #consultation { border-top: 2px solid var(--accent); padding-top: clamp(1.5rem, 3vw, 2.5rem); }
     </style>
   </head>
   <body data-fluid-layout>
@@ -192,8 +196,8 @@ console.table(joined);</code></pre>
             <section id="consultation" class="guide-section guide-consultation" aria-labelledby="consultation-title">
               <p class="guide-eyebrow">導入・カスタマイズ</p>
               <h2 id="consultation-title">業務に合わせた仕組みに。</h2>
-              <p>既存の購入者一覧やアンケートに合わせた導入、照合項目の追加、付与するロールの調整も承っています。</p>
-              <p>ご相談の際は、購入者一覧とアンケートの項目、券種とロールの対応、おおよその申込件数をお知らせください。</p>
+              <p>購入者一覧やアンケートに合わせた導入、照合項目の追加、券種ごとのロール設定などは、<a href="mailto:harry@31916.ch">メールでお問い合わせください</a>。</p>
+              <p>お問い合わせの際は、購入者一覧とアンケートの項目、券種とロールの対応、おおよその申込件数をお知らせください。</p>
             </section>
           </div>
         </div>

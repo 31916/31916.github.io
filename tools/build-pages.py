@@ -90,7 +90,7 @@ PUBLIC = (
     "google-forms-profile/screenshots/08-generated-resume.png",
     "google-forms-profile/screenshots/09-output-folder.png",
     "google-forms-profile/screenshots/10-gmail-received.png",
-    "assets/art/google-forms-profile-icons-LICENSE.txt",
+    "assets/art/google-forms-profile-icons-LICENSE.txt", "assets/art/discord-role-verification.png",
     "google-forms-profile/screenshots/previews/01-resume-template.webp",
     "google-forms-profile/screenshots/previews/02-spreadsheet-settings.webp",
     "google-forms-profile/screenshots/previews/03-open-apps-script.webp",
