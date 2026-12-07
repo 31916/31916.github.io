@@ -17,18 +17,30 @@
   font-weight: 500;
   letter-spacing: 0.04em;
 }
-.resume-disclosure > summary {
-  justify-content: flex-start;
-  gap: 0.5rem;
+.education-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-.resume-disclosure > summary .resume-section-heading {
-  margin-bottom: 0;
+.education-toggle svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  transition: transform 180ms ease;
 }
-.resume-disclosure[open] > summary {
-  margin-bottom: 1.75rem;
-}
-.education-history { margin-top: 1rem; }
-.education-history > summary { min-height: 2.75rem; color: var(--muted); font-size: .875rem; }
+.education-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+#education .resume-event:has(+ [hidden]) { padding-bottom: 0; }
+#education .resume-event:has(+ [hidden])::after { display: none; }
 .resume-timeline {
   margin: 0;
   padding: 0;
@@ -184,9 +196,6 @@ html:lang(de) .qualification-entry > a {
   }
   .resume-section-heading {
     font-size: 1.125rem;
-    margin-bottom: 1.375rem;
-  }
-  .resume-disclosure[open] > summary {
     margin-bottom: 1.375rem;
   }
   .resume-event {

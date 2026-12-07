@@ -23,10 +23,10 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/css/styles.css?v=20261207-composition" />
-    <link rel="stylesheet" href="/css/resume.css?v=20261208-education-history" />
+    <link rel="stylesheet" href="/css/resume.css?v=20261208-education-flow" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
-    <script src="/js/scripts.js?v=20261207-layout-scope" defer></script>
-    <script src="/js/i18n.js?v=20261208-education-history" defer></script>
+    <script src="/js/scripts.js?v=20261208-education-flow" defer></script>
+    <script src="/js/i18n.js?v=20261208-education-flow" defer></script>
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
     <link rel="stylesheet" href="/css/layout.css?v=20261208-resume-dividers" />
@@ -94,48 +94,49 @@
             </li>
           </ol>
         </section>
-        <section class="resume-section" id="education" aria-labelledby="education-heading">
-          <h2 class="resume-section-heading" id="education-heading">学歴</h2>
-          <ol class="resume-timeline">
+        <section
+          class="resume-section"
+          id="education"
+          aria-labelledby="education-heading"
+        >
+          <h2 class="resume-section-heading" id="education-heading">
+            <button class="education-toggle" type="button" aria-expanded="false" aria-controls="education-timeline">
+              <span>学歴</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+          </h2>
+          <ol class="resume-timeline" id="education-timeline">
             <li class="resume-event">
               <time class="resume-date" datetime="2027-03">2027年3月</time>
               <p class="resume-event-name">
                 <a class="resume-inline-link" href="https://www.u-fukui.ac.jp/" target="_blank" rel="noopener noreferrer">福井大学 工学部 電気電子情報工学科 卒業見込み</a>
               </p>
             </li>
+            <li class="resume-event" hidden>
+              <time class="resume-date" datetime="2025-04">2025年4月</time>
+              <p class="resume-event-name">
+                <a class="resume-inline-link" href="https://www.u-fukui.ac.jp/" target="_blank" rel="noopener noreferrer">福井大学 工学部 電気電子情報工学科 編入学</a>
+              </p>
+            </li>
+            <li class="resume-event" hidden>
+              <time class="resume-date" datetime="2025-03">2025年3月</time>
+              <p class="resume-event-name">
+                <a class="resume-inline-link" href="https://www.toyota-ct.ac.jp/" target="_blank" rel="noopener noreferrer">豊田工業高等専門学校 情報工学科 卒業</a>
+              </p>
+            </li>
+            <li class="resume-event" hidden>
+              <time class="resume-date" datetime="2021-08">2021年8月</time>
+              <p class="resume-event-name">
+                <a class="resume-inline-link" href="https://www.ken.ch/" target="_blank" rel="noopener noreferrer">チューリッヒ州立学校 エンゲ 留学（11ヶ月）</a>
+              </p>
+            </li>
+            <li class="resume-event" hidden>
+              <time class="resume-date" datetime="2019-04">2019年4月</time>
+              <p class="resume-event-name">
+                <a class="resume-inline-link" href="https://www.toyota-ct.ac.jp/" target="_blank" rel="noopener noreferrer">豊田工業高等専門学校 情報工学科 入学</a>
+              </p>
+            </li>
           </ol>
-          <details class="resume-disclosure education-history">
-            <summary>
-              <span>以前の学歴</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-            </summary>
-            <ol class="resume-timeline">
-              <li class="resume-event">
-                <time class="resume-date" datetime="2025-04">2025年4月</time>
-                <p class="resume-event-name">
-                  <a class="resume-inline-link" href="https://www.u-fukui.ac.jp/" target="_blank" rel="noopener noreferrer">福井大学 工学部 電気電子情報工学科 編入学</a>
-                </p>
-              </li>
-              <li class="resume-event">
-                <time class="resume-date" datetime="2025-03">2025年3月</time>
-                <p class="resume-event-name">
-                  <a class="resume-inline-link" href="https://www.toyota-ct.ac.jp/" target="_blank" rel="noopener noreferrer">豊田工業高等専門学校 情報工学科 卒業</a>
-                </p>
-              </li>
-              <li class="resume-event">
-                <time class="resume-date" datetime="2021-08">2021年8月</time>
-                <p class="resume-event-name">
-                  <a class="resume-inline-link" href="https://www.ken.ch/" target="_blank" rel="noopener noreferrer">チューリッヒ州立学校 エンゲ 留学（11ヶ月）</a>
-                </p>
-              </li>
-              <li class="resume-event">
-                <time class="resume-date" datetime="2019-04">2019年4月</time>
-                <p class="resume-event-name">
-                  <a class="resume-inline-link" href="https://www.toyota-ct.ac.jp/" target="_blank" rel="noopener noreferrer">豊田工業高等専門学校 情報工学科 入学</a>
-                </p>
-              </li>
-            </ol>
-          </details>
         </section>
         </div>
         <div class="resume-group">

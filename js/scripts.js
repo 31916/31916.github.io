@@ -112,3 +112,12 @@ if (copyEmailButton) {
   });
   document.addEventListener("portfolio:languagechange", resetCopyState);
 }
+
+const educationToggle = document.querySelector(".education-toggle");
+educationToggle?.addEventListener("click", () => {
+  const expanded = educationToggle.getAttribute("aria-expanded") !== "true";
+  educationToggle.setAttribute("aria-expanded", String(expanded));
+  document.querySelectorAll("#education-timeline .resume-event:not(:first-child)").forEach((entry) => {
+    entry.hidden = !expanded;
+  });
+});
