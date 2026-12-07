@@ -4,15 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5efe1" />
-    <title>手形認識ブラウザ実験 — Harry / 31916</title>
-    <meta name="description" content="MediaPipeで手の21点と20関節角度を抽出し、登録した手形を端末内で分類するブラウザ実験。" />
+    <title>両手ジェスチャー認識 — Harry / 31916</title>
+    <meta name="description" content="MediaPipeで両手を同時検出し、標準7ジェスチャーを登録なしで判定するブラウザデモ。" />
     <meta name="author" content="31916" />
-    <meta property="og:title" content="手形認識ブラウザ実験 — Harry / 31916" />
-    <meta property="og:description" content="MediaPipeで手の21点と20関節角度を抽出し、登録した手形を端末内で分類するブラウザ実験。" />
+    <meta property="og:title" content="両手ジェスチャー認識 — Harry / 31916" />
+    <meta property="og:description" content="MediaPipeで両手を同時検出し、標準7ジェスチャーを登録なしで判定するブラウザデモ。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://31916.ch/handshape/" />
-    <meta property="og:image" content="https://31916.ch/assets/art/handshape.svg" />
-    <meta property="og:image:alt" content="手の21個のランドマークを点と線で表した図" />
+    <meta property="og:image" content="https://31916.ch/handshape/supported-handshapes.svg" />
+    <meta property="og:image:alt" content="MediaPipeで判定できる7種類のジェスチャー一覧" />
     <link rel="canonical" href="https://31916.ch/handshape/" />
     <link rel="manifest" href="/handshape/manifest.webmanifest" />
     <link rel="icon" href="/assets/art/favicon.svg?v=20261111-mist-dot" type="image/svg+xml" />
@@ -20,15 +20,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://storage.googleapis.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400..600&family=Noto+Sans+JP:wght@400..700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400..600&amp;family=Noto+Sans+JP:wght@400..700&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/css/styles.css?v=20261121-responsive" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
-    <link rel="stylesheet" href="/handshape/style.css?v=20261207-initial" />
+    <link rel="stylesheet" href="/handshape/style.css?v=20261207-dual" />
     <script src="/js/scripts.js?v=20261121-clean-urls" defer></script>
     <script src="/js/i18n.js?v=20261121-clean-urls" defer></script>
-    <script type="module" src="/handshape/app.js?v=20261207-initial"></script>
+    <script type="module" src="/handshape/app.js?v=20261207-dual"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">本文へ移動</a>
@@ -51,109 +51,58 @@
     </header>
 
     <main id="main" class="shell handshape-page" data-no-translate>
-      <section class="handshape-intro" aria-labelledby="handshape-title">
-        <p class="eyebrow" data-text="eyebrow">Browser experiment</p>
-        <h1 id="handshape-title" data-text="title">手形認識ブラウザ実験</h1>
-        <p class="handshape-lead" data-text="lead">カメラから手の21点を検出し、20個の関節角度で、あなたが登録した手形を分類します。</p>
-        <div class="scope-note">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 10v6M12 7h.01" /></svg>
-          <p data-text="scope">公開リポジトリには研究時の学習済みモデルと撮影データが含まれないため、このデモは研究時の59クラス分類器ではありません。登録した例だけを端末内で比較する個人用実験です。</p>
-        </div>
-      </section>
+      <header class="handshape-intro">
+        <p class="eyebrow">MediaPipe / Browser demo</p>
+        <h1><span data-text="titleMain">両手ジェスチャー</span> <span data-text="titleSub">認識</span></h1>
+        <p class="handshape-lead" data-text="lead">カメラに両手を映すと、左右それぞれの手形を登録なしで判定します。</p>
+      </header>
 
-      <section class="demo-shell" aria-labelledby="demo-heading">
-        <div class="demo-heading-row">
-          <div>
-            <p class="eyebrow" data-text="liveExperiment">Live experiment</p>
-            <h2 id="demo-heading" data-text="tryIt">手を登録して試す</h2>
-          </div>
-          <span class="privacy-pill" data-text="localProcessing">映像はこの端末内で処理</span>
-        </div>
-
-        <div class="demo-grid">
-          <div class="camera-column">
-            <div class="camera-stage" data-camera-stage>
-              <video id="camera" autoplay muted playsinline></video>
-              <canvas id="landmark-canvas" aria-hidden="true"></canvas>
-              <div class="camera-placeholder" id="camera-placeholder">
-                <img src="/assets/art/handshape.svg" alt="" width="560" height="300" />
-                <p data-text="cameraPrompt">カメラを開始すると、手の骨格がここに表示されます。</p>
-              </div>
-              <div class="capture-overlay" id="capture-overlay" hidden>
-                <strong id="capture-count">0 / 12</strong>
-                <span data-text="holdPose">手形を動かさずに保持してください</span>
-              </div>
+      <section class="recognition-workspace" aria-label="ジェスチャー認識デモ" data-aria="workspaceLabel">
+        <div class="camera-panel">
+          <div class="camera-stage" data-camera-stage>
+            <video id="camera" autoplay muted playsinline></video>
+            <canvas id="landmark-canvas" aria-hidden="true"></canvas>
+            <div class="camera-placeholder" id="camera-placeholder">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="6" y="12" width="28" height="24" rx="2" />
+                <path d="m34 20 8-5v18l-8-5z" />
+                <circle cx="20" cy="24" r="6" />
+              </svg>
+              <p data-text="cameraPrompt">カメラを開始すると、両手の骨格と判定結果が表示されます。</p>
             </div>
-            <div class="camera-toolbar">
-              <button class="primary-action" id="camera-button" type="button" aria-pressed="false" data-text="startCamera">カメラを開始</button>
-              <p class="camera-status" id="camera-status" role="status" aria-live="polite" data-text="cameraIdle">カメラは停止しています。</p>
-            </div>
-            <dl class="live-metrics" aria-label="Live hand metrics" data-aria="liveMetrics">
-              <div><dt data-text="landmarks">ランドマーク</dt><dd id="landmark-count">0 / 21</dd></div>
-              <div><dt data-text="angles">関節角度</dt><dd id="angle-count">0 / 20</dd></div>
-              <div><dt data-text="hand">検出した手</dt><dd id="handedness">—</dd></div>
-            </dl>
           </div>
-
-          <div class="control-column">
-            <section class="result-panel" aria-labelledby="result-heading">
-              <p class="panel-label" id="result-heading" data-text="recognition">現在の判定</p>
-              <output class="recognition-result" id="recognition-result" aria-live="polite" data-text="notReady">未準備</output>
-              <div class="similarity-row"><span data-text="similarity">類似度</span><strong id="similarity-value">—</strong></div>
-              <p class="result-note" data-text="similarityNote">類似度は登録例との近さであり、統計的な確率ではありません。</p>
-              <ol class="ranking" id="ranking" aria-label="Classification candidates" data-aria="ranking"></ol>
-            </section>
-
-            <section class="registration-panel" aria-labelledby="registration-heading">
-              <h3 id="registration-heading" data-text="registerHeading">手形を登録</h3>
-              <p data-text="registerHelp">名称を選び、同じ手形を約2秒間保持して12標本を登録します。最低2種類を登録すると判定を始めます。</p>
-              <label for="label-input" data-text="labelName">手形の名称</label>
-              <input id="label-input" list="handshape-labels" maxlength="32" autocomplete="off" data-placeholder="labelPlaceholder" placeholder="例：ア型" />
-              <datalist id="handshape-labels"></datalist>
-              <button class="secondary-action" id="capture-button" type="button" disabled data-text="captureSamples">この手形を12標本登録</button>
-              <progress id="capture-progress" max="12" value="0" aria-label="Capture progress" data-aria="captureProgress"></progress>
-            </section>
-
-            <section class="registered-panel" aria-labelledby="registered-heading">
-              <div class="panel-heading-row">
-                <h3 id="registered-heading" data-text="registeredHeading">登録済み</h3>
-                <span id="registered-count">0</span>
-              </div>
-              <ul class="registered-list" id="registered-list"></ul>
-              <p class="empty-state" id="registered-empty" data-text="registeredEmpty">まだ手形が登録されていません。</p>
-              <div class="data-actions">
-                <button type="button" id="export-button" disabled data-text="exportData">設定を書き出す</button>
-                <button type="button" id="import-button" data-text="importData">設定を読み込む</button>
-                <button type="button" id="clear-button" class="danger-action" disabled data-text="clearData">すべて消去</button>
-                <input type="file" id="import-file" accept="application/json,.json" hidden />
-              </div>
-            </section>
+          <div class="camera-toolbar">
+            <button class="camera-button" id="camera-button" type="button" aria-pressed="false" data-text="startCamera">カメラを開始</button>
+            <p class="camera-status" id="camera-status" role="status" aria-live="polite" data-text="cameraIdle">カメラは停止しています。</p>
+          </div>
+          <div class="result-strip">
+            <p class="result-label" data-text="currentResults">現在の判定</p>
+            <ul id="hand-results" class="hand-results" aria-live="polite" aria-label="両手の判定結果" data-aria="resultAria">
+              <li class="empty-result" data-text="noHands">手を検出していません</li>
+            </ul>
           </div>
         </div>
+
+        <figure class="gesture-guide">
+          <img src="/handshape/supported-handshapes.svg" width="1200" height="720" alt="MediaPipeで判定できる7種類のジェスチャー一覧" data-alt="supportedAlt" />
+          <figcaption>
+            <strong data-text="supportedTitle">判定できる手形</strong>
+            <span data-text="supportedCaption">左右それぞれについて、最も近い標準ジェスチャーを表示します。</span>
+          </figcaption>
+        </figure>
       </section>
 
-      <section class="research-context" aria-labelledby="research-heading">
-        <div>
-          <p class="eyebrow" data-text="researchEyebrow">Research context</p>
-          <h2 id="research-heading" data-text="researchHeading">卒業研究との関係</h2>
-          <p data-text="researchBody">卒業研究では、10名から収集した約6,000標本を用い、59種類の静止手形を被験者単位の5分割交差検証で評価しました。このブラウザ実験は同じ20関節角度を使いますが、分類方法とデータは異なります。</p>
-          <a class="research-link" href="https://github.com/31916/syukei_recognize" target="_blank" rel="noopener noreferrer" data-text="readResearch">研究コードと評価結果を見る</a>
-        </div>
-        <dl class="research-results">
-          <div><dt data-text="sideDistinguished">左右を区別</dt><dd>44.25%</dd></div>
-          <div><dt data-text="sideIgnored">左右を同一視</dt><dd>75.09%</dd></div>
-          <div class="research-note">
-            <dt class="sr-only" data-text="reportedResultsLabel">評価結果の注記</dt>
-            <dd data-text="reportedResults">卒業論文・最終発表で報告された値。現在のWebデモの精度ではありません。</dd>
-          </div>
-        </dl>
-      </section>
+      <aside class="model-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 10v6M12 7h.01" /></svg>
+        <p data-text="modelNote">このデモはMediaPipeの学習済み7ジェスチャーモデルを使用します。卒業研究の59クラス分類器ではなく、手話を翻訳するものではありません。</p>
+      </aside>
 
-      <section class="privacy-details" aria-labelledby="privacy-heading">
-        <h2 id="privacy-heading" data-text="privacyHeading">処理とプライバシー</h2>
-        <p data-text="privacyBody">カメラ映像と登録した20角度特徴は31916.chへ送信しません。特徴はブラウザーのローカルストレージに保存します。MediaPipeの実行ファイルと手検出モデルは、初回利用時にjsDelivrとGoogleから取得します。</p>
-        <p><a href="https://developers.google.com/mediapipe/privacy" target="_blank" rel="noopener noreferrer" data-text="mediapipePrivacy">MediaPipeのプライバシー情報</a></p>
-      </section>
+      <p class="repository-row">
+        <a href="https://github.com/31916/syukei_recognize" target="_blank" rel="noopener noreferrer">
+          <span data-text="repositoryLink">卒業研究のリポジトリを見る</span>
+          <svg class="link-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow" /></svg>
+        </a>
+      </p>
     </main>
 
     <!-- site-footer -->

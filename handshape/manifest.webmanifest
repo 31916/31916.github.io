@@ -1,12 +1,12 @@
 {
-  "name": "手形認識ブラウザ実験",
-  "short_name": "手形認識",
-  "description": "端末内で登録した手形を20関節角度から分類するブラウザ実験",
+  "name": "両手ジェスチャー認識",
+  "short_name": "両手認識",
+  "description": "MediaPipeで両手を同時検出し、標準7ジェスチャーを判定するブラウザデモ",
   "start_url": "/handshape/",
   "scope": "/handshape/",
   "display": "standalone",
   "background_color": "#f5efe1",
-  "theme_color": "#8e0f1b",
+  "theme_color": "#790d16",
   "icons": [
     {
       "src": "/assets/art/favicon.svg",

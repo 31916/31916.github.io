@@ -21,7 +21,7 @@
       "type": "研究",
       "tech": "JavaScript / MediaPipe",
       "title": "日本手話の手形認識",
-      "description": "卒業研究の20関節角度特徴を使い、カメラ内の手形を登録・分類するローカル完結のブラウザ実験です。",
+      "description": "MediaPipeの学習済みモデルで両手を同時検出し、標準7手形を登録なしで判定するブラウザデモです。",
       "href": "/handshape/",
       "image": {
         "src": "/assets/art/handshape.svg",

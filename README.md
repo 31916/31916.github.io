@@ -11,7 +11,7 @@ Personal portfolio at **https://31916.ch/**. Plain HTML, CSS, JavaScript and ori
 - `resume/index.html`: separate education and work timelines, a qualifications list, and a technology stack with icons.
 - `about/index.html`: compatibility redirect to Resume.
 - `hobbies/index.html`: sports with experience, clubs and results, games, anime and manga. Styles are in `css/hobbies.css`.
-- `handshape/`: an on-device MediaPipe browser experiment that registers local handshape examples and classifies them with the thesis project's 20 joint-angle features. The original research model and recordings are not distributed.
+- `handshape/`: a MediaPipe browser demo that detects both hands and recognizes seven built-in gestures without registration. It is separate from the thesis project's 59-class classifier and is not a sign-language translator.
 - `IMELayoutRouter/`: product website sources, published at `/ime/` and `/ime/en/`, and installer distribution.
 - `IdeaDesigns/` publishes Idea Designs in English at `/design/` (`index.html`) and Japanese at `/design/ja/` (`ja.html`). Keep both versions in sync. Add each release as its own article with a unique, stable ID. Its Share button uses that ID as the link fragment. `Design/` and `Design/en.html` redirect to `/design/`.
 - `NumberCursors/`: cursor release assets and redirects from the original download pages.

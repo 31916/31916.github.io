@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title description">
+  <title id="title">判定できる7種類のジェスチャー</title>
+  <desc id="description">閉じた拳、開いた手、上を指す、親指を下、親指を上、Vサイン、ILYの一覧</desc>
+  <defs>
+    <style>
+      .paper{fill:#f5efe1}.mist{fill:#aec4d4}.sand{fill:#e5d3af}.line{fill:none;stroke:#30241f;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.joint{fill:#790d16}.jp{fill:#30241f;font:700 28px 'Noto Sans JP',sans-serif}.en{fill:#66574e;font:20px Arial,sans-serif;letter-spacing:.03em}.heading{fill:#30241f;font:500 44px 'Cormorant Garamond','Noto Sans JP',serif}.kicker{fill:#790d16;font:700 16px Arial,sans-serif;letter-spacing:.16em}
+    </style>
+    <g id="open-hand">
+      <path class="line" d="M42 104 34 67c-2-9 10-12 14-4l7 20-2-49c0-10 14-10 15 0l3 42 6-54c1-10 16-9 16 1l-1 54 10-46c2-9 16-6 14 4l-7 48 13-30c4-9 17-3 13 6l-18 48c-5 14-17 23-31 23H72c-15 0-27-10-30-26Z"/>
+    </g>
+    <g id="fist">
+      <path class="line" d="M44 102 39 72c-2-11 3-19 13-23l47-17c10-4 18 9 9 15l-13 8 12-3c11-3 16 12 6 17l-11 5 9-1c10-1 13 13 4 17l-8 3c7 1 8 12 1 15l-28 13c-15 7-33-2-36-19Z"/>
+      <path class="line" d="M54 49 66 78M76 41l9 31M96 35l7 26"/>
+    </g>
+    <g id="point-up">
+      <path class="line" d="M51 112 43 81c-3-11 2-22 12-27l17-8 1-29c0-11 16-11 17 0l4 51 13-14c7-7 18 2 13 10l-16 29c-7 14-20 22-35 22Z"/>
+      <path class="line" d="M73 46 74 78M94 68l2 18"/>
+    </g>
+    <g id="thumb-up">
+      <path class="line" d="M41 104V71h26l17-43c4-10 19-6 18 5l-2 22h22c10 0 16 9 13 18l-10 34c-3 9-11 15-21 15H67v-18Z"/>
+      <path class="line" d="M41 72H25v48h16"/>
+    </g>
+    <g id="victory">
+      <path class="line" d="M49 112 43 79c-2-11 3-22 13-27l17-8 1-27c0-10 15-11 17-1l4 34 13-27c5-10 19-3 15 7l-15 44 15-12c8-6 18 5 11 13l-22 27c-8 10-19 16-32 16Z"/>
+      <path class="line" d="M74 44 76 75M95 50l-2 27"/>
+    </g>
+    <g id="ily">
+      <path class="line" d="M47 109 39 70c-2-10 10-15 15-6l10 19-1-60c0-10 15-10 16 0l4 49 8-27c3-9 17-5 14 5l-5 28 19-39c5-9 18-3 14 7l-18 51c-5 16-20 26-36 26h-9c-11 0-21-5-23-14Z"/>
+      <path class="line" d="M64 83 67 101M84 73l2 28M101 78l-1 20"/>
+    </g>
+    <g id="thumb-down">
+      <g transform="translate(160 150) rotate(180)"><use href="#thumb-up"/></g>
+    </g>
+  </defs>
+
+  <rect class="sand" width="1200" height="720"/>
+  <text class="kicker" x="44" y="42">SUPPORTED GESTURES</text>
+  <text class="heading" x="44" y="84">判定できる手形</text>
+
+  <g transform="translate(44 112)">
+    <rect class="paper" width="542" height="132" rx="4"/>
+    <g transform="translate(12 2) scale(.82)"><use href="#fist"/></g>
+    <text class="jp" x="160" y="57">閉じた拳</text><text class="en" x="160" y="91">Closed Fist</text>
+  </g>
+  <g transform="translate(614 112)">
+    <rect class="paper" width="542" height="132" rx="4"/>
+    <g transform="translate(12 2) scale(.82)"><use href="#open-hand"/></g>
+    <text class="jp" x="160" y="57">開いた手</text><text class="en" x="160" y="91">Open Palm</text>
+  </g>
+  <g transform="translate(44 256)">
+    <rect class="paper" width="542" height="132" rx="4"/>
+    <g transform="translate(12 2) scale(.82)"><use href="#point-up"/></g>
+    <text class="jp" x="160" y="57">上を指す</text><text class="en" x="160" y="91">Pointing Up</text>
+  </g>
+  <g transform="translate(614 256)">
+    <rect class="paper" width="542" height="132" rx="4"/>
+    <g transform="translate(12 2) scale(.82)"><use href="#thumb-down"/></g>
+    <text class="jp" x="160" y="57">親指を下</text><text class="en" x="160" y="91">Thumb Down</text>
+  </g>
+  <g transform="translate(44 400)">
+    <rect class="paper" width="542" height="132" rx="4"/>
+    <g transform="translate(12 2) scale(.82)"><use href="#thumb-up"/></g>
+    <text class="jp" x="160" y="57">親指を上</text><text class="en" x="160" y="91">Thumb Up</text>
+  </g>
+  <g transform="translate(614 400)">
+    <rect class="paper" width="542" height="132" rx="4"/>
+    <g transform="translate(12 2) scale(.82)"><use href="#victory"/></g>
+    <text class="jp" x="160" y="57">Vサイン</text><text class="en" x="160" y="91">Victory</text>
+  </g>
+  <g transform="translate(44 544)">
+    <rect class="paper" width="1112" height="132" rx="4"/>
+    <g transform="translate(12 2) scale(.82)"><use href="#ily"/></g>
+    <text class="jp" x="160" y="57">ILY</text><text class="en" x="160" y="91">I Love You</text>
+    <path d="M1031 52h36m-18-18 18 18-18 18" fill="none" stroke="#790d16" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
