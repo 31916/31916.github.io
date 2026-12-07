@@ -26,7 +26,19 @@
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
     <link rel="stylesheet" href="/css/layout.css?v=20261207-composition" />
-</head>
+    <style>
+      .purchase-diagram { container-type: inline-size; }
+      .purchase-inputs { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1rem; align-items: start; }
+      .purchase-sheet { width: 100%; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
+      .purchase-sheet caption { text-align: left; padding-block: .5rem; font-weight: 600; }
+      .purchase-sheet :is(th, td) { border-bottom: 1px solid var(--line); padding: .4rem; text-align: left; }
+      .purchase-sheet thead { background: rgb(229 211 175 / 40%); }
+      .purchase-sheet strong { color: var(--accent); }
+      .purchase-result { padding: .75rem; text-align: center; border: 1px solid var(--line); }
+      .purchase-arrow { display: block; width: 20px; height: 28px; margin: .25rem auto; color: var(--muted); }
+      @container (max-width: 38rem) { .purchase-inputs { grid-template-columns: 1fr; } }
+    </style>
+  </head>
   <body data-fluid-layout>
     <a class="skip-link" href="#main">本文へ移動</a>
     <header class="site-header shell">
@@ -90,18 +102,18 @@
           </aside>
         <div class="guide-article">
             <section id="background" class="guide-section" aria-labelledby="background-title">
-              <h2 id="background-title">購入者一覧の一行を、Discordの誰に結び付けるか。</h2>
-              <p>同じ人が午前券を2枚、午後券を1枚購入したとします。受付が知りたいのは「どの券を何枚買ったか」、Discord側で決めたいのは「どのアカウントに午前と午後のロールを付けるか」です。一人の購入者に対して、券種は二つ、枚数は三枚。ここを一件として扱うと、どちらかの情報が落ちてしまいます。</p>
-              <p>そこで、販売サービスが発行する<strong>申込番号</strong>を起点にしました。購入内容、購入時に申告されたDiscordユーザー名、認証後のDiscordユーザーIDを、それぞれの役割に応じて結び付けます。</p>
-              <ol class="guide-flow" aria-label="処理の流れ"><li>販売サービスから購入者一覧と回答を出力</li><li>申込番号で突き合わせてD1に取り込む</li><li>Discordで本人の入力と登録内容を照合</li><li>券種に対応するロールを付与</li></ol>
+              <h2 id="background-title">購入者一覧だけでは、ロールを付ける相手が分からない。</h2>
+              <p>購入者一覧を開くと、どの申込みで何を何枚買ったかが分かります。一方、その購入者がDiscordで使うユーザー名は、購入時のアンケートにあります。ボットは両方に載っている<strong>申込番号</strong>で購入内容と回答を結び付けます。</p>
+              <p>ここでは、午前券を2枚、午後券を1枚買った人を例にします。購入した3枚は受付の記録に残し、この人のDiscordアカウントには「午前」と「午後」のロールを付けるのが目的です。</p>
+              <ol class="guide-flow" aria-label="処理の流れ"><li>販売サービスから購入者一覧と回答を出力</li><li>申込番号で突き合わせてデータベースに登録</li><li>Discordで本人の入力と登録内容を照合</li><li>券種に対応するロールを付与</li></ol>
             </section>
             <section id="import" class="guide-section" aria-labelledby="import-title">
               <h2 id="import-title">2つのExcelファイルを申込番号で結ぶ。</h2>
               <p>管理画面にLivePocketから出力した購入者一覧と、申込みごとのアンケート回答を渡します。Excelの列位置は固定せず、見出しを読んで「申込番号」「入金状況」「チケット名」「申込枚数」などの列を特定します。回答側は申込番号と、Discordユーザー名を尋ねた設問の回答（Q1）を読みます。</p>
               <figure class="guide-figure purchase-diagram" aria-labelledby="purchase-caption">
                 <div class="purchase-inputs">
-                  <table class="purchase-sheet"><caption>購入者一覧（例）</caption><thead><tr><th scope="col">申込番号</th><th scope="col">券種</th><th scope="col">枚数</th><th scope="col">入金</th></tr></thead><tbody><tr><td><strong>0000000001</strong></td><td>午前券</td><td>2</td><td>済</td></tr><tr><td>0000000002</td><td>午前券</td><td>1</td><td>済</td></tr><tr><td><strong>0000000001</strong></td><td>午後券</td><td>1</td><td>済</td></tr></tbody></table>
-                  <table class="purchase-sheet"><caption>アンケート回答（例）</caption><thead><tr><th scope="col">申込番号</th><th scope="col">Q1：Discordユーザー名</th></tr></thead><tbody><tr><td>0000000002</td><td>sample_other</td></tr><tr><td><strong>0000000001</strong></td><td>sample_guest</td></tr></tbody></table>
+                  <table class="purchase-sheet"><caption>購入者一覧（例）</caption><thead><tr><th scope="col">申込番号</th><th scope="col">チケット名</th><th scope="col">申込枚数</th><th scope="col">入金状況</th></tr></thead><tbody><tr><td><strong>0000000001</strong></td><td>午前券</td><td>2</td><td>入金済み</td></tr><tr><td>0000000002</td><td>午前券</td><td>1</td><td>入金済み</td></tr><tr><td><strong>0000000001</strong></td><td>午後券</td><td>1</td><td>入金済み</td></tr></tbody></table>
+                  <table class="purchase-sheet"><caption>アンケート回答（例）</caption><thead><tr><th scope="col">申込番号</th><th scope="col">Q1（Discordユーザー名）</th></tr></thead><tbody><tr><td>0000000002</td><td>sample_other</td></tr><tr><td><strong>0000000001</strong></td><td>sample_guest</td></tr></tbody></table>
                 </div>
                 <svg class="purchase-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 2v22m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
                 <div class="purchase-result"><strong>申込番号で結合</strong><br>0000000001 ／ sample_guest ／ 午前券2枚・午後券1枚</div>
@@ -109,14 +121,15 @@
                 <div class="purchase-result"><strong>Discordで照合</strong><br>sample_guest が 0000000001 を入力。購入記録・登録ユーザー名が一致し、番号をこのアカウントに紐付ける。</div>
                 <svg class="purchase-arrow" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 2v22m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
                 <div class="purchase-result"><strong>付与されるロール</strong><br>sample_guest に「午前」と「午後」を一つずつ付与</div>
-                <figcaption id="purchase-caption">架空の購入データと回答を使った照合例。太字の申込番号をたどると、購入者一覧の2行がアンケート回答の1行に対応します。午前券を2枚購入しても、付く午前ロールは一つです。</figcaption>
+                <figcaption id="purchase-caption">照合に使う列を抜粋した架空の例。太字の番号に注目すると、購入者一覧の1行目と3行目が、アンケートの2行目に対応します。</figcaption>
               </figure>
-              <p>購入者一覧から入金済みの行を選び、対応表にある券種だけを取り込みます。同じ申込番号・同じ券種の行は枚数を合計し、券種が違えば別の行として残します。未対応の券種は集計に分け、既知の券種に見立てて付与することを防ぎます。</p>
-              <p>回答側では、申込番号をキー、ユーザー名を値とする対応表を作ります。同じ番号に異なる有効なユーザー名が書かれていれば、取り込みエラーです。回答が欠けている場合はその番号を把握できるようにし、照合時に自動で通さない扱いにします。承認済みのユーザー名訂正があれば、その値を優先します。</p>
+              <p>購入者一覧から入金済みの行を選び、対応表にある券種だけを取り込みます。同じ申込番号・同じ券種の行は枚数を合計し、券種が違えば別の行として残します。対応表にない券種は別に集計し、ロール付与の対象から外します。</p>
+              <p>回答側では、申込番号をキー、ユーザー名を値とする対応表を作ります。同じ番号に異なる有効なユーザー名が書かれていれば、取り込みエラーです。承認済みの訂正があれば、そのユーザー名を優先します。有効な名前を特定できない番号は取り込み結果で確認でき、Discordで申請されてもロールは付きません。</p>
             </section>
             <section id="join-example" class="guide-section" aria-labelledby="join-example-title">
               <h2 id="join-example-title">行の順序が違っても、同じ申込みを見つける。</h2>
-              <p>次は、実装のうち「購入行に回答を結び付ける」部分を抜き出した説明用のTypeScriptです。「0000000001」は架空の番号です。回答を番号で引けるようにしておけば、Excelの並び順が変わっても同じ申込みを見つけられます。</p>            <div class="guide-code-panel">
+              <p>図の2表を使って、番号で回答を引く部分だけをTypeScriptで再現します。購入者一覧の先頭は sample_guest の申込みですが、回答の先頭は sample_other です。行番号で結ぶと、別の人に午前券を割り当ててしまいます。</p>
+              <div class="guide-code-panel">
               <div class="guide-code-tools">
                 <span>join-example.ts</span>
                 <button class="guide-code-copy" type="button" id="copy-python" aria-label="TypeScriptコードをコピー" title="TypeScriptコードをコピー" hidden>
@@ -125,9 +138,13 @@
               </div>
               <pre tabindex="0" aria-label="コピーして使用するTypeScriptコード" data-no-translate><code id="join-source">const purchases = [
   { number: &quot;0000000001&quot;, ticket: &quot;午前券&quot;, quantity: 2 },
+  { number: &quot;0000000002&quot;, ticket: &quot;午前券&quot;, quantity: 1 },
   { number: &quot;0000000001&quot;, ticket: &quot;午後券&quot;, quantity: 1 },
 ];
-const answers = [{ number: &quot;0000000001&quot;, username: &quot;sample_guest&quot; }];
+const answers = [
+  { number: "0000000002", username: "sample_other" },
+  { number: "0000000001", username: "sample_guest" },
+];
 const usernameByNumber = new Map(
   answers.map(row =&gt; [row.number, row.username] as const)
 );
@@ -139,13 +156,13 @@ const joined = purchases.map(row =&gt; ({
 console.table(joined);</code></pre>
             </div>
             <span role="status" id="copy-status" class="sr-only"></span>
-              <p>結果は2行です。どちらの行にも同じユーザー名が入り、午前券には2枚、午後券には1枚が残ります。ここで分かるのは購入時の申告内容までです。いまDiscordで操作している人との照合は次の段階で行います。</p>
+              <p>出力は購入者一覧と同じ3行です。1行目と3行目に sample_guest、2行目に sample_other が入ります。ここで得られた名前は、購入時に本人が記入したものです。次に、Discordで申請したアカウントのユーザー名と突き合わせます。</p>
             </section>
             <section id="identity" class="guide-section" aria-labelledby="identity-title">
               <h2 id="identity-title">入力された番号と、操作中のアカウントを照合する。</h2>
-              <p>参加者はDiscordの認証パネルから入力フォームを開き、購入時の申込番号を送信します。Cloudflare Workersで動く認証処理は、全角数字などを正規化し、前後の空白を取り除いてから10桁の数字かを確かめます。番号は文字列のまま扱うため、先頭のゼロも照合に使えます。</p>
+              <p>参加者はDiscordの認証パネルから入力フォームを開き、購入時の申込番号を送信します。Cloudflare Workersで動く認証処理は、全角数字などを正規化し、前後の空白を取り除いてから10桁の数字かを確かめます。番号は文字列のまま扱い、先頭のゼロを保ちます。続いて、申請者が対象サーバーのメンバーであることを確認します。</p>
               <p>取り込み時と入力時に、同じ秘密鍵で番号からHMAC-SHA-256の照合キーを作ります。Workersはこのキーで、Cloudflare D1（データベース）の現在有効な購入記録を引きます。購入データの更新中は受付をいったん止めるため、入れ替え途中の一覧を参照せずに済みます。</p>
-              <p>次に、サーバーのメンバーであることと、Discordから届いたユーザー名が登録内容と一致することを確かめます。ここで見るのはアカウントのユーザー名です。サーバー内のニックネームは照合に使いません。不一致は確認用に記録し、ロール付与へは進めません。</p>
+              <p>番号がすでに別のDiscordユーザーIDに紐付いていれば、そこで受付を終了します。新しい申請では、Discordから届いたアカウントのユーザー名を登録内容と照合します。プロフィールの表示名やサーバー内のニックネームを変えても、この照合結果は変わりません。不一致は確認用に記録し、ロール付与へは進めません。</p>
               <p>照合が通ったら、番号の照合キーとDiscordユーザーIDの組をD1に登録します。番号に一意制約を設け、同時に申請されても既存の紐付けを上書きせず、書き込み後に所有者を読み直します。同じ利用者の再申請と、別の利用者による同じ番号の申請をここで区別できます。</p>
             </section>
             <section id="roles" class="guide-section" aria-labelledby="roles-title">
@@ -155,8 +172,8 @@ console.table(joined);</code></pre>
               <p>運営用のGoogleスプレッドシートには、購入データの取り込みやロール付与の結果を別処理で反映します。受付担当者は申込単位の記録をたどれます。参加者にロールが付いたかを調べるときも、番号の照合まで進んだのか、その後の付与まで完了したのかを分けて確認できます。</p>
             </section>
             <section id="verification" class="guide-section" aria-labelledby="verification-title">
-              <h2 id="verification-title">同じ番号を条件を変えて確かめる。</h2>
-              <div class="table-scroll"><table class="guide-table"><thead><tr><th scope="col">確かめるケース</th><th scope="col">期待する結果</th></tr></thead><tbody><tr><td>入金済みでユーザー名も一致する</td><td>番号がアカウントに紐付き、対象ロールの付与がキューに入る。</td></tr><tr><td>番号は登録済みだが、ユーザー名が異なる</td><td>不一致として記録し、付与を保留する。</td></tr><tr><td>紐付け済みの番号を別のアカウントが入力する</td><td>最初の所有者を維持し、新しい付与を受け付けない。</td></tr><tr><td>対象の購入が返金済みとして登録され、再取り込みする</td><td>その番号は有効な購入記録から除外される。</td></tr></tbody></table></div>
+              <h2 id="verification-title">どの段階で付与が止まるかを確かめる。</h2>
+              <div class="table-scroll"><table class="guide-table"><thead><tr><th scope="col">確かめるケース</th><th scope="col">期待する結果</th></tr></thead><tbody><tr><td>対象券種が入金済みで、未使用の番号を登録ユーザーが申請する</td><td>番号がアカウントに紐付き、対象ロールの付与がキューに入る。</td></tr><tr><td>番号は登録済みだが、ユーザー名が異なる</td><td>不一致として記録し、付与を保留する。</td></tr><tr><td>紐付け済みの番号を別のアカウントが入力する</td><td>最初の所有者を維持し、新しい付与を受け付けない。</td></tr><tr><td>対象の購入が返金済みとして登録され、再取り込みする</td><td>その番号は有効な購入記録から除外される。</td></tr></tbody></table></div>
             </section>
             <section id="consultation" class="guide-section guide-consultation" aria-labelledby="consultation-title">
               <p class="guide-eyebrow">導入・カスタマイズ</p>
