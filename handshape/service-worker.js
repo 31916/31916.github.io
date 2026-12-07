@@ -1,16 +1,17 @@
 "use strict";
 
-const CACHE = "handshape-shell-v4";
+const CACHE = "handshape-shell-v5";
 const SHELL = [
   "/handshape/",
-  "/handshape/style.css?v=20261207-research",
-  "/handshape/app.js?v=20261207-research",
+  "/handshape/style.css?v=20261207-article",
+  "/handshape/app.js?v=20261207-article",
   "/handshape/gesture-utils.mjs",
   "/handshape/hagrid-landmark-model.json",
   "/handshape/supported-handshapes.svg",
   "/handshape/manifest.webmanifest",
   "/assets/art/favicon.svg?v=20261111-mist-dot",
-  "/css/styles.css?v=20261121-responsive",
+  "/css/styles.css?v=20261207-fluid-layout",
+  "/google-forms-profile/style.css?v=20261205-title-category",
   "/css/cursors.css?v=5",
   "/css/footer.css?v=20261124-footer-desktop",
   "/css/mobile-typography.css?v=20261126-nav-equal",

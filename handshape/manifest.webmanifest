@@ -1,6 +1,6 @@
 {
-  "name": "両手ジェスチャー認識",
-  "short_name": "両手認識",
+  "name": "手形認識",
+  "short_name": "手形認識",
   "description": "HaGRIDの公開画像から学習したモデルで両手の7ジェスチャーを判定するブラウザデモ",
   "start_url": "/handshape/",
   "scope": "/handshape/",

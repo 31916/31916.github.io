@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5efe1" />
-    <title>両手ジェスチャー認識 — Harry / 31916</title>
+    <title>手形認識 — Harry / 31916</title>
     <meta name="description" content="HaGRIDの公開画像から学習したモデルで両手を同時検出し、7種類のジェスチャーを判定するブラウザデモ。" />
     <meta name="author" content="31916" />
-    <meta property="og:title" content="両手ジェスチャー認識 — Harry / 31916" />
+    <meta property="og:title" content="手形認識 — Harry / 31916" />
     <meta property="og:description" content="HaGRIDの公開画像から学習したモデルで両手を同時検出し、7種類のジェスチャーを判定するブラウザデモ。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://31916.ch/handshape/" />
@@ -20,17 +20,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://storage.googleapis.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400..600&amp;family=Noto+Sans+JP:wght@400..700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/styles.css?v=20261121-responsive" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400..600&amp;family=Noto+Sans+JP:wght@400..600&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/styles.css?v=20261207-fluid-layout" />
+    <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261205-title-category" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
-    <link rel="stylesheet" href="/handshape/style.css?v=20261207-research" />
+    <link rel="stylesheet" href="/handshape/style.css?v=20261207-article" />
     <script src="/js/scripts.js?v=20261121-clean-urls" defer></script>
     <script src="/js/i18n.js?v=20261121-clean-urls" defer></script>
-    <script type="module" src="/handshape/app.js?v=20261207-research"></script>
+    <script type="module" src="/handshape/app.js?v=20261207-article"></script>
   </head>
-  <body>
+  <body data-fluid-layout>
     <a class="skip-link" href="#main">本文へ移動</a>
     <header class="site-header shell">
       <a class="wordmark" data-site-logo href="/" aria-label="31916 ホーム"><img src="/assets/identity/31916-transparent.png" alt="31916" width="120" height="48" loading="eager" fetchpriority="high" /></a>
@@ -50,11 +51,11 @@
       </div>
     </header>
 
-    <main id="main" class="shell handshape-page" data-no-translate>
-      <header class="handshape-intro">
-        <p class="eyebrow">MediaPipe / Browser demo</p>
-        <h1><span data-text="titleMain">両手ジェスチャー</span> <span data-text="titleSub">認識</span></h1>
-        <p class="handshape-lead" data-text="lead">カメラに両手を映すと、公開画像から学習したモデルが左右それぞれの手形を判定します。</p>
+    <main id="main" class="shell guide-page" data-no-translate>
+      <header class="guide-hero">
+        <h1 data-text="title">手形認識</h1>
+        <p class="guide-eyebrow">JavaScript / MediaPipe</p>
+        <p class="guide-summary" data-text="lead">カメラに両手を映すと、公開画像から学習したモデルが左右それぞれの手形を判定します。</p>
       </header>
 
       <section class="recognition-workspace" aria-label="ジェスチャー認識デモ" data-aria="workspaceLabel">
@@ -85,62 +86,54 @@
             <p class="camera-status" id="camera-status" role="status" aria-live="polite" data-text="cameraIdle">カメラは停止しています。</p>
           </div>
         </div>
+      </section>
 
-        <figure class="gesture-guide">
+      <div class="guide-article">
+        <figure class="guide-figure gesture-guide">
           <img src="/handshape/supported-handshapes.svg" width="1200" height="720" alt="HaGRIDの公開画像から学習した7種類のジェスチャー一覧" data-alt="supportedAlt" />
-          <figcaption>
-            <strong data-text="supportedTitle">学習した手形</strong>
-            <span data-text="supportedCaption">HaGRIDの公開画像から、7種類と「該当なし」を学習しています。</span>
-          </figcaption>
+          <figcaption data-text="supportedCaption">HaGRIDの公開画像から、7種類と「該当なし」を学習しています。</figcaption>
         </figure>
-      </section>
 
-      <aside class="model-note">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 10v6M12 7h.01" /></svg>
-        <p id="model-note-copy" data-text="modelNote">HaGRIDの公開画像から抽出したランドマークで学習した軽量モデルです。元画像はサイトに含みません。卒業研究の59クラス分類器ではなく、手話を翻訳するものではありません。</p>
-      </aside>
+        <aside class="guide-note">
+          <p id="model-note-copy" data-text="modelNote">HaGRIDの公開画像から抽出したランドマークで学習した軽量モデルです。元画像はサイトに含みません。卒業研究の59クラス分類器ではなく、手話を翻訳するものではありません。</p>
+        </aside>
 
-      <section id="research" class="handshape-research" aria-labelledby="research-title">
-        <p class="eyebrow" data-text="researchEyebrow">高専卒業研究</p>
-        <h2 id="research-title" data-text="researchTitle">骨格推定と機械学習による日本手話の手形認識</h2>
-        <p class="research-intro" data-text="researchIntro">日本手話に現れる59種類の静止した手形を対象に、手の関節角度から形を分類し、左右や向きが認識にどう影響するかを調べました。手形から手話単語を検索する仕組みへの応用を想定しています。</p>
+        <section id="research" class="guide-section handshape-research" aria-labelledby="research-title">
+          <h2 id="research-title" data-text="researchTitle">骨格推定と機械学習による日本手話の手形認識</h2>
+          <p data-text="researchIntro">日本手話に現れる59種類の静止した手形を対象に、手の関節角度から形を分類し、左右や向きが認識にどう影響するかを調べました。手形から手話単語を検索する仕組みへの応用を想定しています。</p>
 
-        <table class="research-results" aria-describedby="research-result-note">
-          <caption><h3 data-text="researchResults">卒業論文・最終発表の結果</h3></caption>
-          <thead>
-            <tr>
-              <th scope="col" data-text="researchCondition">評価条件</th>
-              <th scope="col" data-text="researchAccuracy">報告正解率</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row" data-text="researchSeparate">左右を別のラベルとして採点</th>
-              <td>44.25%</td>
-            </tr>
-            <tr>
-              <th scope="row" data-text="researchCombined">同じ手形なら左右を問わず正解</th>
-              <td>75.09%</td>
-            </tr>
-          </tbody>
-        </table>
-        <p id="research-result-note" class="research-result-note" data-text="researchResultNote">この差は、左右の取り違えを誤りに数えるかどうかで生じます。数値は卒業論文と最終発表で報告されたものです。</p>
+          <h3 id="research-results-title" data-text="researchResults">卒業論文・最終発表の結果</h3>
+          <table class="guide-table" aria-labelledby="research-results-title" aria-describedby="research-result-note">
+            <thead>
+              <tr>
+                <th scope="col" data-text="researchCondition">評価条件</th>
+                <th scope="col" data-text="researchAccuracy">報告正解率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-text="researchSeparate">左右を別のラベルとして採点</th>
+                <td>44.25%</td>
+              </tr>
+              <tr>
+                <th scope="row" data-text="researchCombined">同じ手形なら左右を問わず正解</th>
+                <td>75.09%</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="research-result-note" class="guide-note" data-text="researchResultNote">この差は、左右の取り違えを誤りに数えるかどうかで生じます。数値は卒業論文と最終発表で報告されたものです。</p>
 
-        <div class="research-details">
-          <div>
-            <h3 data-text="researchMethod">実験方法</h3>
-            <p data-text="researchMethodCopy">10名の手形を撮影しました。研究資料に記載されたデータ規模は約6,000標本です。MediaPipeで手の21点を推定し、20個の関節角度を全結合ニューラルネットワークに入力しました。5分割交差検証では学習用と評価用のデータを参加者ごとに分けました。</p>
-          </div>
-          <div>
-            <h3 data-text="researchErrors">誤認識と今後の課題</h3>
-            <p data-text="researchErrorsCopy">左右を区別しない場合、ア型は99.00%、握り拳平は20.00%、Q型は25.00%でした。手の向きだけが異なる形や、指が隠れる姿勢では誤認識が見られました。手の向きを表す特徴や、動きの情報を取り入れることが今後の課題です。</p>
-          </div>
-        </div>
+          <h3 data-text="researchMethod">実験方法</h3>
+          <p data-text="researchMethodCopy">10名の手形を撮影しました。研究資料に記載されたデータ規模は約6,000標本です。MediaPipeで手の21点を推定し、20個の関節角度を全結合ニューラルネットワークに入力しました。5分割交差検証では学習用と評価用のデータを参加者ごとに分けました。</p>
 
-        <p class="repository-row">
-          <a href="https://github.com/31916/syukei_recognize#readme" target="_blank" rel="noopener noreferrer" data-text="repositoryLink">研究の詳細と出典をGitHubで見る</a>
-        </p>
-      </section>
+          <h3 data-text="researchErrors">誤認識と今後の課題</h3>
+          <p data-text="researchErrorsCopy">左右を区別しない場合、ア型は99.00%、握り拳平は20.00%、Q型は25.00%でした。手の向きだけが異なる形や、指が隠れる姿勢では誤認識が見られました。手の向きを表す特徴や、動きの情報を取り入れることが今後の課題です。</p>
+
+          <p>
+            <a href="https://github.com/31916/syukei_recognize#readme" target="_blank" rel="noopener noreferrer" data-text="repositoryLink">研究の詳細と出典をGitHubで見る</a>
+          </p>
+        </section>
+      </div>
     </main>
 
     <!-- site-footer -->
