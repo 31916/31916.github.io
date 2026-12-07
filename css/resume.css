@@ -5,6 +5,9 @@
   max-width: 61.25rem;
   padding-bottom: 5.125rem;
 }
+@media screen and (min-width: 75rem) {
+  [data-fluid-layout] .resume-content { max-width: none; }
+}
 .resume-section + .resume-section {
   margin-top: 4rem;
 }

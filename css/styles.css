@@ -45,6 +45,9 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 ::selection { background: var(--mist); }
 .shell { width: min(var(--width), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+@media screen {
+  [data-fluid-layout] .shell { inline-size: calc(100% - 2 * var(--gutter)); }
+}
 :is(.hobby-disclosure, .resume-disclosure) > summary {
   display: flex;
   align-items: center;

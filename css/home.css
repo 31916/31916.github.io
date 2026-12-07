@@ -7,6 +7,10 @@
 .home-intro-copy { align-self: start; min-width: 0; max-width: 42rem; }
 .home-intro p { font-size: 1rem; line-height: 1.95; }
 .home-intro p + p { margin-top: .5rem; }
+@media screen and (min-width: 75rem) {
+  .home-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .home-intro-icon { width: clamp(16rem, min(22vw, 42svh), 26rem); justify-self: center; }
+}
 @media (max-width: 700px) {
   .home-intro { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .home-intro-hero { display: grid; justify-items: center; gap: 1.25rem; }
