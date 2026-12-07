@@ -311,7 +311,7 @@ def project_image(project):
 
 
 def render_project_filters(settings):
-    categories = [project["category"] for project in settings["projects"]]
+    categories = [project["category"] for project in settings["projects"] if "topic" not in project]
     buttons = ['<button data-filter="all" type="button" aria-pressed="true">すべて</button>']
     for category, label in PROJECT_CATEGORIES.items():
         buttons.append(
@@ -348,7 +348,7 @@ def render_project_catalog(settings, *, posts_only=False):
     """Choose entries and labels; visual markup always comes from the shared card."""
     cards = []
     for project in settings["projects"]:
-        if posts_only and "topic" not in project:
+        if ("topic" in project) != posts_only:
             continue
         category = project["topic"] if posts_only else project["category"]
         label = POST_CATEGORIES[project["topic"]] if posts_only else PROJECT_CATEGORIES[project["category"]]
