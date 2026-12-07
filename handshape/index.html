@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
-    <link rel="stylesheet" href="/handshape/style.css?v=20261208-kana" />
+    <link rel="stylesheet" href="/handshape/style.css?v=20261208-workspace" />
     <script src="/js/scripts.js?v=20261121-clean-urls" defer></script>
     <script src="/js/i18n.js?v=20261121-clean-urls" defer></script>
     <script type="module" src="/handshape/app.js?v=20261208-kana"></script>
@@ -52,24 +52,8 @@
     </header>
 
     <main id="main" class="shell guide-page" data-no-translate>
-      <header class="guide-hero">
-        <h1 data-text="title">手形認識</h1>
-        <p class="guide-eyebrow">JavaScript / MediaPipe</p>
-        <p class="guide-summary" data-text="lead">実写の見本で日本手話の指文字を練習できます。カメラ映像の判定は端末内で行います。</p>
-      </header>
-
       <section class="recognition-workspace" aria-label="ジェスチャー認識デモ" data-aria="workspaceLabel">
-        <div class="kana-guide">
-          <h2>指文字であいうえお</h2>
-          <p>写真を見ながら、左右どちらかの手でお題の文字を作ってみましょう。指先までカメラに映して、同じ形を少し保つと正解です。</p>
-          <div class="kana-photos"><figure><img src="/handshape/photos/A-jsl-yubimoji.png" width="320" height="240" alt="日本手話の指文字「あ」の手形" /><figcaption><strong>あ</strong> <a href="https://commons.wikimedia.org/wiki/File:A-jsl-yubimoji.png">写真の出典</a></figcaption></figure>
-<figure><img src="/handshape/photos/I-jsl-yubimoji.png" width="320" height="240" alt="日本手話の指文字「い」の手形" /><figcaption><strong>い</strong> <a href="https://commons.wikimedia.org/wiki/File:I-jsl-yubimoji.png">写真の出典</a></figcaption></figure>
-<figure><img src="/handshape/photos/U-jsl-yubimoji.png" width="320" height="240" alt="日本手話の指文字「う」の手形" /><figcaption><strong>う</strong> <a href="https://commons.wikimedia.org/wiki/File:U-jsl-yubimoji.png">写真の出典</a></figcaption></figure>
-<figure><img src="/handshape/photos/E-jsl-yubimoji.png" width="320" height="240" alt="日本手話の指文字「え」の手形" /><figcaption><strong>え</strong> <a href="https://commons.wikimedia.org/wiki/File:E-jsl-yubimoji.png">写真の出典</a></figcaption></figure>
-<figure><img src="/handshape/photos/O-jsl-yubimoji.png" width="320" height="240" alt="日本手話の指文字「お」の手形" /><figcaption><strong>お</strong> <a href="https://commons.wikimedia.org/wiki/File:O-jsl-yubimoji.png">写真の出典</a></figcaption></figure>
-</div>
-          <small>撮影：Nesnad（Wikimedia Commons）／ <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small>
-        </div>
+        <header class="practice-heading"><h1 data-text="title">手形認識</h1><button class="camera-button" id="camera-button" type="button" aria-pressed="false" data-text="startCamera">カメラを開始</button></header>
         <div class="camera-panel">
           <div class="camera-stage" data-camera-stage>
             <video id="camera" autoplay muted playsinline></video>
@@ -94,20 +78,33 @@
               </ul>
             </aside>
           </div>
-          <div class="camera-toolbar">
+        </div>
+        <aside class="handshape-examples" aria-label="手形の見本"><div class="kana-photos"><figure><a href="https://commons.wikimedia.org/wiki/File:A-jsl-yubimoji.png" aria-label="指文字「あ」の写真の出典"><img src="/handshape/photos/A-jsl-yubimoji.png" width="320" height="240" alt="指文字「あ」" /></a><figcaption>あ</figcaption></figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:I-jsl-yubimoji.png" aria-label="指文字「い」の写真の出典"><img src="/handshape/photos/I-jsl-yubimoji.png" width="320" height="240" alt="指文字「い」" /></a><figcaption>い</figcaption></figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:U-jsl-yubimoji.png" aria-label="指文字「う」の写真の出典"><img src="/handshape/photos/U-jsl-yubimoji.png" width="320" height="240" alt="指文字「う」" /></a><figcaption>う</figcaption></figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:E-jsl-yubimoji.png" aria-label="指文字「え」の写真の出典"><img src="/handshape/photos/E-jsl-yubimoji.png" width="320" height="240" alt="指文字「え」" /></a><figcaption>え</figcaption></figure>
+<figure><a href="https://commons.wikimedia.org/wiki/File:O-jsl-yubimoji.png" aria-label="指文字「お」の写真の出典"><img src="/handshape/photos/O-jsl-yubimoji.png" width="320" height="240" alt="指文字「お」" /></a><figcaption>お</figcaption></figure>
+</div>
+<figure class="guide-figure gesture-guide">
+          <a href="/handshape/supported-handshapes.svg"><img src="/handshape/supported-handshapes.svg" width="1200" height="720" alt="HaGRIDの公開画像から学習した7種類のジェスチャー一覧" data-alt="supportedAlt" /></a>
+        </figure></aside>
+        <div class="camera-toolbar">
             <label>遊び方 <select id="practice-mode"><option value="kana">指文字のお題</option><option value="gesture">両手のジェスチャー認識</option></select></label>
             <button id="next-kana" class="camera-button" type="button">次のお題</button>
-            <button class="camera-button" id="camera-button" type="button" aria-pressed="false" data-text="startCamera">カメラを開始</button>
+
             <p class="camera-status" id="camera-status" role="status" aria-live="polite" data-text="cameraIdle">カメラは停止しています。</p>
-          </div>
         </div>
       </section>
 
       <div class="guide-article">
-        <figure class="guide-figure gesture-guide">
-          <img src="/handshape/supported-handshapes.svg" width="1200" height="720" alt="HaGRIDの公開画像から学習した7種類のジェスチャー一覧" data-alt="supportedAlt" />
-          <figcaption data-text="supportedCaption">HaGRIDの公開画像から、7種類と「該当なし」を学習しています。</figcaption>
-        </figure>
+<div class="kana-guide">
+          <h2>指文字であいうえお</h2>
+          <p>写真を見ながら、左右どちらかの手でお題の文字を作ってみましょう。指先までカメラに映して、同じ形を少し保つと正解です。</p>
+
+          <small>撮影：Nesnad（Wikimedia Commons）／ <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small>
+        </div>
+<p class="guide-summary" data-text="lead">実写の見本で日本手話の指文字を練習できます。カメラ映像の判定は端末内で行います。</p>
+
 
         <aside class="guide-note">
           <p id="model-note-copy" data-text="modelNote">HaGRIDの公開画像から抽出したランドマークで学習した軽量モデルです。元画像はサイトに含みません。卒業研究の59クラス分類器ではなく、手話を翻訳するものではありません。</p>

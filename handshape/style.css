@@ -221,3 +221,48 @@
 .handshape-research td, .handshape-research a { overflow-wrap: anywhere; }
 .research-flow { display: block; overflow-x: auto; }
 .research-flow img { width: 936px; min-width: 740px; }
+
+.guide-page { padding-top: 0; }
+.recognition-workspace {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 3fr) minmax(0, 2fr);
+  gap: .75rem 1.25rem;
+  height: calc(100svh - var(--header-height, 7rem));
+  min-height: 15rem;
+  padding-block: .75rem;
+}
+.practice-heading { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.practice-heading h1 { margin: 0; font-size: clamp(1.35rem, 3vw, 2rem); }
+.practice-heading .camera-button { width: auto; }
+.camera-panel { min-height: 0; }
+.camera-stage { height: 100%; min-height: 0; }
+.handshape-examples { display: grid; grid-template-rows: auto minmax(0, 1fr); align-content: center; gap: .5rem; min-height: 0; }
+.handshape-examples .kana-photos { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .3rem; margin: 0; }
+.handshape-examples .kana-photos figcaption { display: block; text-align: center; font-weight: 600; padding: 0; }
+.handshape-examples .gesture-guide { margin: 0; min-height: 0; }
+.handshape-examples .gesture-guide img { height: 100%; object-fit: contain; border: 0; }
+.camera-stage:has(.camera-placeholder:not([hidden])) .result-hud { visibility: hidden; }
+@media (max-width: 700px) and (orientation: portrait) {
+  .recognition-workspace { grid-template: auto minmax(0, 1.25fr) minmax(0, 1fr) / 1fr; gap: .45rem; padding-block: .45rem; }
+  .handshape-examples { gap: .15rem; }
+  .camera-placeholder { padding: .5rem; gap: .3rem; }
+  .camera-placeholder svg { width: 2.25rem; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .recognition-workspace { gap: .25rem .75rem; min-height: 0; padding-block: .25rem; }
+  .kana-photos img { max-height: 9svh; object-fit: contain; }
+  .camera-placeholder { padding: .25rem; }
+}
+.recognition-workspace .camera-toolbar { grid-column: 1 / -1; gap: .3rem .75rem; padding: .25rem 0; }
+.camera-toolbar .camera-button { width: auto; min-height: 2rem; padding: .25rem .65rem; }
+@media (max-width: 700px) {
+  .camera-toolbar label, .camera-toolbar .camera-status { font-size: .8rem; }
+}
+.gesture-guide a { display: block; height: 100%; }
+@media (max-height: 700px) and (max-width: 700px) and (orientation: portrait) {
+  .site-header { padding-block: .25rem; gap: .25rem; }
+  .recognition-workspace { grid-template-rows: auto minmax(0, 1fr) minmax(0, 1.2fr); }
+  .recognition-workspace .camera-toolbar { position: relative; }
+  .handshape-examples .kana-photos img { max-height: 2.4rem; object-fit: contain; }
+  .practice-heading .camera-button { min-height: 2.5rem; padding-block: .25rem; }
+}
