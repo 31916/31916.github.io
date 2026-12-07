@@ -25,10 +25,10 @@
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
-    <link rel="stylesheet" href="/handshape/style.css?v=20261207-hagrid" />
+    <link rel="stylesheet" href="/handshape/style.css?v=20261207-research" />
     <script src="/js/scripts.js?v=20261121-clean-urls" defer></script>
     <script src="/js/i18n.js?v=20261121-clean-urls" defer></script>
-    <script type="module" src="/handshape/app.js?v=20261207-hagrid"></script>
+    <script type="module" src="/handshape/app.js?v=20261207-research"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">本文へ移動</a>
@@ -100,12 +100,47 @@
         <p id="model-note-copy" data-text="modelNote">HaGRIDの公開画像から抽出したランドマークで学習した軽量モデルです。元画像はサイトに含みません。卒業研究の59クラス分類器ではなく、手話を翻訳するものではありません。</p>
       </aside>
 
-      <p class="repository-row">
-        <a href="https://github.com/31916/syukei_recognize" target="_blank" rel="noopener noreferrer">
-          <span data-text="repositoryLink">卒業研究のリポジトリを見る</span>
-          <svg class="link-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow" /></svg>
-        </a>
-      </p>
+      <section id="research" class="handshape-research" aria-labelledby="research-title">
+        <p class="eyebrow" data-text="researchEyebrow">高専卒業研究</p>
+        <h2 id="research-title" data-text="researchTitle">骨格推定と機械学習による日本手話の手形認識</h2>
+        <p class="research-intro" data-text="researchIntro">日本手話に現れる59種類の静止した手形を対象に、手の関節角度から形を分類し、左右や向きが認識にどう影響するかを調べました。手形から手話単語を検索する仕組みへの応用を想定しています。</p>
+
+        <table class="research-results" aria-describedby="research-result-note">
+          <caption><h3 data-text="researchResults">卒業論文・最終発表の結果</h3></caption>
+          <thead>
+            <tr>
+              <th scope="col" data-text="researchCondition">評価条件</th>
+              <th scope="col" data-text="researchAccuracy">報告正解率</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-text="researchSeparate">左右を別のラベルとして採点</th>
+              <td>44.25%</td>
+            </tr>
+            <tr>
+              <th scope="row" data-text="researchCombined">同じ手形なら左右を問わず正解</th>
+              <td>75.09%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="research-result-note" class="research-result-note" data-text="researchResultNote">この差は、左右の取り違えを誤りに数えるかどうかで生じます。数値は卒業論文と最終発表で報告されたものです。</p>
+
+        <div class="research-details">
+          <div>
+            <h3 data-text="researchMethod">実験方法</h3>
+            <p data-text="researchMethodCopy">10名の手形を撮影しました。研究資料に記載されたデータ規模は約6,000標本です。MediaPipeで手の21点を推定し、20個の関節角度を全結合ニューラルネットワークに入力しました。5分割交差検証では学習用と評価用のデータを参加者ごとに分けました。</p>
+          </div>
+          <div>
+            <h3 data-text="researchErrors">誤認識と今後の課題</h3>
+            <p data-text="researchErrorsCopy">左右を区別しない場合、ア型は99.00%、握り拳平は20.00%、Q型は25.00%でした。手の向きだけが異なる形や、指が隠れる姿勢では誤認識が見られました。手の向きを表す特徴や、動きの情報を取り入れることが今後の課題です。</p>
+          </div>
+        </div>
+
+        <p class="repository-row">
+          <a href="https://github.com/31916/syukei_recognize#readme" target="_blank" rel="noopener noreferrer" data-text="repositoryLink">研究の詳細と出典をGitHubで見る</a>
+        </p>
+      </section>
     </main>
 
     <!-- site-footer -->

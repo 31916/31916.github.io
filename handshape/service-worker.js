@@ -1,10 +1,10 @@
 "use strict";
 
-const CACHE = "handshape-shell-v3";
+const CACHE = "handshape-shell-v4";
 const SHELL = [
   "/handshape/",
-  "/handshape/style.css?v=20261207-hagrid",
-  "/handshape/app.js?v=20261207-hagrid",
+  "/handshape/style.css?v=20261207-research",
+  "/handshape/app.js?v=20261207-research",
   "/handshape/gesture-utils.mjs",
   "/handshape/hagrid-landmark-model.json",
   "/handshape/supported-handshapes.svg",
