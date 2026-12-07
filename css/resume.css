@@ -27,6 +27,8 @@
 .resume-disclosure[open] > summary {
   margin-bottom: 1.75rem;
 }
+.education-history { margin-top: 1rem; }
+.education-history > summary { min-height: 2.75rem; color: var(--muted); font-size: .875rem; }
 .resume-timeline {
   margin: 0;
   padding: 0;
