@@ -51,7 +51,6 @@ def main(source, output):
         return d.min(2), np.array(targets)
 
     d, targets = measure(calibration)
-    radii = np.array([np.quantile(d[targets == i, i], .99) for i in range(len(labels))])
     def probabilities(d, temperature):
         weights = np.exp(-(d - d.min(1)[:, None]) / temperature)
         return weights / weights.sum(1)[:, None]
@@ -62,11 +61,11 @@ def main(source, output):
     d, targets = measure(test)
     probabilities_test = probabilities(d, temperature)
     pred = d.argmin(1)
-    accepted = (d.min(1) <= radii[pred]) & (probabilities_test.max(1) >= .75)
+    accepted = probabilities_test.max(1) > .5
     print(f"train {len(data)-len(test)-len(calibration)}, calibration {len(calibration)}, test {len(test)}, "
           f"accepted {accepted.sum()}, correct among accepted {((pred == targets) & accepted).sum()}")
     model = dict(schemaVersion=2, labels=[KANA[i] for i in labels], temperature=temperature,
-                 radii=radii.tolist(), minConfidence=.75, centers=centers.astype(float).round(5).tolist(),
+                 minConfidence=.5, centers=centers.astype(float).round(5).tolist(),
                  license="MIT", source="https://github.com/koyama-mizuki/JSL-Recognition/tree/359fc11d7fcd48781a68d4391edc1154833f0c23")
     output.write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")) + "\n")
 

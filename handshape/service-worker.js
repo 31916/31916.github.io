@@ -1,13 +1,13 @@
 "use strict";
 
-const CACHE = "handshape-shell-v14";
+const CACHE = "handshape-shell-v15";
 const SHELL = [
   "/handshape/",
   "/handshape/style.css?v=20261208-larger-chart",
-  "/handshape/app.js?v=20261208-fingerspelling",
+  "/handshape/app.js?v=20261208-kana50",
   "/handshape/gesture-utils.mjs",
-  "/handshape/fingerspelling-model.json",
-  "/handshape/fingerspelling.mjs",
+  "/handshape/fingerspelling-model.json?v=50",
+  "/handshape/fingerspelling.mjs?v=50",
   "/handshape/supported-handshapes.svg",
   "/handshape/manifest.webmanifest",
   "/assets/art/favicon.svg?v=20261111-mist-dot",

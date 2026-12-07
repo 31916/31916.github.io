@@ -13,10 +13,10 @@ curl -fL https://raw.githubusercontent.com/koyama-mizuki/JSL-Recognition/359fc11
 OPENBLAS_NUM_THREADS=1 python3 tools/train-fingerspelling.py /tmp/NormalizedData.csv handshape/fingerspelling-model.json
 ```
 
-The trainer pins the input checksum. It allocates whole 50-frame blocks to training, calibration and testing. It fits 12 mirror-invariant cluster centers per class on 28,700 frames. The 4,100 calibration frames determine the softmax temperature and per-class distance limits. The browser rejects distant poses and scores below 75%. A result requires three consecutive agreeing frames on the same side. The displayed percentage is their average model score, not a guarantee of correctness.
+The trainer pins the input checksum. It allocates whole 50-frame blocks to training, calibration and testing. It fits 12 mirror-invariant cluster centers per class on 28,700 frames. The 4,100 calibration frames determine the softmax temperature. For each detected side, the page displays the top kana immediately when its unrounded score exceeds 50%. At or below 50% it abstains. The displayed percentage is rounded and is not a measured probability of being correct.
 
 ## Evaluation
 
-Of 8,200 held-out frames, 7,154 passed the single-frame rejection gates and 6,972 of those matched the label. This split measures different blocks from the same collection, not performance on independently recruited signers.
+Of 8,200 held-out frames, 8,092 scored above 50% and 7,659 of those matched the label. This split measures different blocks from the same collection, not performance on independently recruited signers.
 
-A separate check used 36 labeled static fingerspelling photographs from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Yubimoji), none used for training or calibration. MediaPipe detected a hand in all 36. The classifier matched 22 labels, abstained on 12, and confused は with に and ほ with ゆ. This small check covers few signers and omits five of the trained classes.
+A separate check used 36 labeled static fingerspelling photographs from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Yubimoji), none used for training or calibration. MediaPipe detected a hand in all 36. The classifier matched 29 labels and misclassified seven, with no abstentions. This small check covers few signers and omits five of the trained classes.

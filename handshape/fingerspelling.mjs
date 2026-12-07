@@ -26,8 +26,8 @@ export function classifyKana(points, model) {
   });
   const nearest = Math.min(...errors);
   const index = errors.indexOf(nearest);
-  if (index < 0 || nearest > model.radii[index]) return null;
+  if (index < 0) return null;
   const weightSum = errors.reduce((sum, error) => sum + Math.exp((nearest - error) / model.temperature), 0);
   const score = 1 / weightSum;
-  return score >= model.minConfidence ? { categoryName: model.labels[index], score } : null;
+  return score > model.minConfidence ? { categoryName: model.labels[index], score } : null;
 }

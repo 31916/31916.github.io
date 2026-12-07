@@ -1,12 +1,11 @@
 import { getHandedness } from "./gesture-utils.mjs";
-import { classifyKana } from "./fingerspelling.mjs";
+import { classifyKana } from "./fingerspelling.mjs?v=50";
 
 const MEDIAPIPE_VERSION = "1.3.0";
 const MEDIAPIPE_MODULE = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}/+esm`;
 const MEDIAPIPE_WASM = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}/wasm`;
 const HAND_MODEL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
-const CLASSIFIER_MODEL = "/handshape/fingerspelling-model.json";
-const HISTORY_SIZE = 3;
+const CLASSIFIER_MODEL = "/handshape/fingerspelling-model.json?v=50";
 
 const CONNECTIONS = [
   [0, 1], [1, 2], [2, 3], [3, 4],
@@ -106,7 +105,6 @@ let stream;
 let animationFrame;
 let lastVideoTime = -1;
 let lastHands = [];
-const histories = new Map();
 
 function copy() {
   return COPY[language] || COPY.ja;
@@ -139,7 +137,7 @@ async function loadClassifier() {
         return response.json();
       })
       .then((model) => {
-        if (model.schemaVersion !== 2 || !model.centers?.length || model.centers.length !== model.labels?.length || model.labels.length !== model.radii?.length) throw new Error("Unsupported classifier model");
+        if (model.schemaVersion !== 2 || !model.centers?.length || model.centers.length !== model.labels?.length) throw new Error("Unsupported classifier model");
         classifier = model;
         return model;
       })
@@ -246,28 +244,6 @@ function drawResults(result) {
   });
 }
 
-function stabilizeHands(hands) {
-  const active = new Set();
-  const stabilized = hands.map((hand) => {
-    const key = hand.handedness === "Unknown" ? `index-${hand.index}` : hand.handedness;
-    active.add(key);
-    const history = histories.get(key) || [];
-    history.push({ categoryName: hand.categoryName, score: hand.score });
-    if (history.length > HISTORY_SIZE) history.shift();
-    histories.set(key, history);
-    // An uncertain frame immediately clears the result. Require consecutive
-    // agreement before showing a new kana, independently for each hand.
-    const recent = history;
-    if (hand.categoryName === "None" || recent.length < HISTORY_SIZE ||
-        recent.some(entry => entry.categoryName !== hand.categoryName)) {
-      return { ...hand, categoryName: "None", score: 0 };
-    }
-    return { ...hand, score: recent.reduce((sum, entry) => sum + entry.score, 0) / recent.length };
-  });
-  [...histories.keys()].forEach((key) => { if (!active.has(key)) histories.delete(key); });
-  return stabilized;
-}
-
 const resultRows = ["Left", "Right"].map(side => {
   const row = document.createElement("li");
   row.className = "hand-result";
@@ -316,17 +292,17 @@ function classifyFrame(result) {
     handedness: getHandedness(result, index),
     ...(classifyKana(points, classifier) || { categoryName: "None", score: 0 }),
   }));
-  // Resolve duplicate laterality predictions before adding a frame to either history.
+  // Resolve duplicate laterality predictions before filling the two result rows.
   const labels = result.handedness ?? result.handednesses ?? [];
   hands.sort((a, b) => (labels[b.index]?.[0]?.score ?? 0) - (labels[a.index]?.[0]?.score ?? 0));
   const sides = new Set();
   const assigned = [];
   for (const hand of hands) {
-    if (hand.handedness === "Unknown" || (labels[hand.index]?.[0]?.score ?? 0) < 0.65 || sides.has(hand.handedness)) continue;
+    if (hand.handedness === "Unknown" || sides.has(hand.handedness)) continue;
     sides.add(hand.handedness);
     assigned.push(hand);
   }
-  return stabilizeHands(assigned);
+  return assigned;
 }
 
 function recognizeFrame() {
@@ -397,7 +373,6 @@ function stopCamera() {
   video.srcObject = null;
   placeholder.hidden = false;
   context.clearRect(0, 0, canvas.width, canvas.height);
-  histories.clear();
   lastHands = [];
   renderResults(lastHands);
   cameraButton.textContent = copy().startCamera;
