@@ -1,10 +1,10 @@
 "use strict";
 
-const CACHE = "handshape-shell-v15";
+const CACHE = "handshape-shell-v16";
 const SHELL = [
   "/handshape/",
   "/handshape/style.css?v=20261208-larger-chart",
-  "/handshape/app.js?v=20261208-kana50",
+  "/handshape/app.js?v=20261208-credit",
   "/handshape/gesture-utils.mjs",
   "/handshape/fingerspelling-model.json?v=50",
   "/handshape/fingerspelling.mjs?v=50",

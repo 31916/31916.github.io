@@ -37,7 +37,9 @@ const COPY = {
     right: "右手",
     unknownHand: "検出した手",
     notRecognized: "判定不可能",
-    repositoryLink: "研究の詳細をGitHubで見る",
+    demoNote: "このデモはMediaPipeで左右の手の関節点を検出します。指文字の判定には、Mizuki Koyama氏の公開データ（MITライセンス）を使ってデモ用に学習した、静止指文字41種類の分類器を使います。",
+    modelLink: "デモの実装・学習データ",
+    repositoryLink: "卒業研究（59種類の手形認識）",
   },
   en: {
     confidence: "Confidence",
@@ -60,7 +62,9 @@ const COPY = {
     right: "Right hand",
     unknownHand: "Detected hand",
     notRecognized: "No match",
-    repositoryLink: "View the research details and sources on GitHub",
+    demoNote: "This demo uses MediaPipe to locate landmarks on each hand. A classifier trained for this demo on Mizuki Koyama’s public dataset (MIT license) recognizes 41 static kana signs.",
+    modelLink: "Demo implementation and training data",
+    repositoryLink: "Graduation research (59 handshapes)",
   },
   de: {
     confidence: "Konfidenz",
@@ -83,7 +87,9 @@ const COPY = {
     right: "Rechte Hand",
     unknownHand: "Erkannte Hand",
     notRecognized: "Keine Zuordnung",
-    repositoryLink: "Forschungsdetails und Quellen auf GitHub ansehen",
+    demoNote: "Diese Demo erfasst mit MediaPipe die Gelenkpunkte beider Hände. Ein eigens für die Demo mit dem öffentlichen Datensatz von Mizuki Koyama (MIT-Lizenz) trainierter Klassifikator erkennt 41 statische Kana-Zeichen.",
+    modelLink: "Implementierung und Trainingsdaten",
+    repositoryLink: "Abschlussarbeit (59 Handformen)",
   },
 };
 
