@@ -1,0 +1,2 @@
+# This project is published by its own GitHub Pages deployment under the same domain.
+/himoparty/

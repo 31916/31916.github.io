@@ -26,6 +26,7 @@
 
   const drawer = document.createElement("dialog");
   drawer.id = "article-drawer";
+  toggle.setAttribute("aria-controls", drawer.id);
   drawer.className = "guide-drawer";
   drawer.setAttribute("aria-labelledby", "article-drawer-title");
   drawer.innerHTML = `

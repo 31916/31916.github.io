@@ -19,10 +19,10 @@
       "id": "handshape-recognition",
       "category": "research",
       "type": "研究",
-      "tech": "Python / MediaPipe",
+      "tech": "JavaScript / MediaPipe",
       "title": "日本手話の手形認識",
-      "description": "高専時代の卒業研究で、MediaPipeを用いた骨格推定と機械学習（CNN）で手形認識の精度向上を目指しました。",
-      "href": "https://github.com/31916/syukei_recognize",
+      "description": "卒業研究の20関節角度特徴を使い、カメラ内の手形を登録・分類するローカル完結のブラウザ実験です。",
+      "href": "/handshape/",
       "image": {
         "src": "/assets/art/handshape.svg",
         "width": 560,

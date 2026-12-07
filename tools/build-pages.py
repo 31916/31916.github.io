@@ -62,6 +62,8 @@ PUBLIC = (
     "CNAME", "index.html", "404.html", "robots.txt", "sitemap.xml",
     "google97bf67731c686ec9.html",  # Search Console ownership verification.
     "about/index.html", "resume/index.html", "projects/index.html", "posts/index.html", "posts/discord-role-bot/index.html", "hobbies/index.html",
+    "handshape/index.html", "handshape/style.css", "handshape/app.js", "handshape/handshape-core.mjs",
+    "handshape/manifest.webmanifest", "handshape/service-worker.js",
     "google-forms-profile/index.html", "google-forms-profile/style.css",
     "google-forms-profile/article.js", "google-forms-profile/sample.gs", "google-forms-profile/setup.gs",
     "google-forms-profile/screenshots/01-resume-template.jpg",
@@ -330,7 +332,7 @@ def render_project_card(project, category, label):
         '    <div class="project-caption">\n'
         '      <div>\n'
         f'        <p class="project-type">{escape(label)} <span>{escape(project["tech"])}</span></p>\n'
-        f'        <h3>{escape(project["title"])}</h3>\n'
+        f'        <h2>{escape(project["title"])}</h2>\n'
         '      </div>\n'
         '      <svg class="link-arrow project-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg>\n'
         '    </div>\n'

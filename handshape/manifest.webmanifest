@@ -1,0 +1,18 @@
+{
+  "name": "手形認識ブラウザ実験",
+  "short_name": "手形認識",
+  "description": "端末内で登録した手形を20関節角度から分類するブラウザ実験",
+  "start_url": "/handshape/",
+  "scope": "/handshape/",
+  "display": "standalone",
+  "background_color": "#f5efe1",
+  "theme_color": "#8e0f1b",
+  "icons": [
+    {
+      "src": "/assets/art/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

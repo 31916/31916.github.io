@@ -102,7 +102,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .project-caption > div { min-width: 0; }
 .project-type { color: var(--muted); font-size: .875rem; line-height: 1.6; }
 .project-type > span { display: inline-block; margin-left: .75rem; font-size: .8125rem; }
-.project-caption h3 { margin-top: .5rem; font-size: 1.25rem; font-weight: 500; line-height: 1.65; overflow-wrap: anywhere; }
+.project-caption h2 { margin-top: .5rem; font-size: 1.25rem; font-weight: 500; line-height: 1.65; overflow-wrap: anywhere; }
 .project-description { margin-top: .625rem; color: var(--muted); font-size: 1rem; line-height: 1.9; white-space: pre-line; }
 .link-arrow { inline-size: .9em; block-size: .9em; flex: none; vertical-align: -.1em; }
 .project-arrow { font-size: 1.375rem; margin-top: 1.9rem; transition: transform .2s; }
@@ -127,7 +127,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .site-header { gap: .75rem; padding-block: .875rem; }
   .site-header nav { gap: .375rem; }
   .site-header nav a { padding-inline: .25rem; }
-  .project-caption h3 { font-size: 1.125rem; }
+  .project-caption h2 { font-size: 1.125rem; }
   .project-type > span { margin-left: .5rem; }
   .filter-bar { gap: .5rem; }
   .filter-bar button { padding-inline: .875rem; }

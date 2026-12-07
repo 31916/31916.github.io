@@ -11,6 +11,7 @@ Personal portfolio at **https://31916.ch/**. Plain HTML, CSS, JavaScript and ori
 - `resume/index.html`: separate education and work timelines, a qualifications list, and a technology stack with icons.
 - `about/index.html`: compatibility redirect to Resume.
 - `hobbies/index.html`: sports with experience, clubs and results, games, anime and manga. Styles are in `css/hobbies.css`.
+- `handshape/`: an on-device MediaPipe browser experiment that registers local handshape examples and classifies them with the thesis project's 20 joint-angle features. The original research model and recordings are not distributed.
 - `IMELayoutRouter/`: product website sources, published at `/ime/` and `/ime/en/`, and installer distribution.
 - `IdeaDesigns/` publishes Idea Designs in English at `/design/` (`index.html`) and Japanese at `/design/ja/` (`ja.html`). Keep both versions in sync. Add each release as its own article with a unique, stable ID. Its Share button uses that ID as the link fragment. `Design/` and `Design/en.html` redirect to `/design/`.
 - `NumberCursors/`: cursor release assets and redirects from the original download pages.
@@ -47,6 +48,19 @@ The site uses the configured logo; personal portrait images are not included in 
 ## Local preview
 
 Run `python -m http.server 8000` from the repository root, then open `http://localhost:8000`. Use a server because asset paths start at the site root.
+
+## Quality checks
+
+Install the pinned quality tools with `npm ci`, then run the Python and Node unit tests with `npm test`. The remaining checks operate on a directory extracted from `tools/build-pages.py` output:
+
+- `npm run check:links -- /absolute/path/to/built-site` validates internal files, letter case and page fragments. `tools/internal-link-allowlist.txt` contains the documented exception for the separately deployed `/himoparty/` GitHub Pages project.
+- `npm run check:html -- /absolute/path/to/built-site` validates published HTML while excluding Search Console verification files, which are intentionally plain verification tokens.
+- Run `npx playwright install chromium` once, then use `npm run check:axe -- /absolute/path/to/built-site` to audit the public routes with axe.
+- Set `SITE_DIR` to the built-site directory and run `npm run check:lighthouse` to enforce the scores and performance budgets in `lighthouserc.cjs`.
+
+The Pages workflow runs all of these gates before it uploads or deploys the artifact.
+
+The published archive contains case-sensitive legacy aliases. On a case-insensitive local filesystem, extract `design/index.html` and `design/ja/index.html` last before running browser checks; the Linux CI job validates the complete case-sensitive artifact.
 
 ## Languages
 

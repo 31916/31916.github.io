@@ -1,0 +1,25 @@
+{
+  "name": "31916-portfolio-quality",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Quality gates for the 31916.ch static portfolio",
+  "packageManager": "npm@12.2.3",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "test": "npm run test:node && npm run test:python",
+    "test:node": "node --test tests/*.mjs tests/*.cjs",
+    "test:python": "python3 -m unittest discover -s tests -p 'test_*.py'",
+    "check:links": "python3 tools/check_internal_links.py",
+    "check:html": "node tools/check-html.mjs",
+    "check:axe": "node tools/check-accessibility.mjs",
+    "check:lighthouse": "lhci autorun --config=lighthouserc.cjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.16.1",
+    "html-validate": "11.25.0",
+    "playwright": "1.65.2"
+  }
+}

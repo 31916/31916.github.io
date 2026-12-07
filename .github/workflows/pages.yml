@@ -16,7 +16,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install quality tooling
+        run: npm ci
+      - name: Run Python and Node tests
+        run: npm test
       - uses: actions/configure-pages@v5
       - name: Build current and legacy URLs
         run: |
@@ -40,6 +48,18 @@ jobs:
           sha256sum -c SHA256SUMS.txt
           cd "$RUNNER_TEMP/site/NumberCursors/downloads"
           sha256sum -c SHA256SUMS.txt
+      - name: Check internal links and HTML
+        run: |
+          npm run check:links -- "$RUNNER_TEMP/site"
+          npm run check:html -- "$RUNNER_TEMP/site"
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Check accessibility with axe
+        run: npm run check:axe -- "$RUNNER_TEMP/site"
+      - name: Enforce Lighthouse budgets
+        env:
+          SITE_DIR: ${{ runner.temp }}/site
+        run: npm run check:lighthouse
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/site
