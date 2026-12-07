@@ -4,6 +4,7 @@
 .resume-content {
   max-width: 61.25rem;
   padding-bottom: 5.125rem;
+  container-type: inline-size;
 }
 .resume-group { display: contents; }
 .resume-section + .resume-section,
@@ -135,7 +136,8 @@ html:lang(de) .qualification-entry > a {
 }
 #tech-stack {
   --tech-gap: 2rem;
-  --tech-column: max(11.5rem, calc((100% - 4 * var(--tech-gap)) / 5));
+  --tech-columns: 1;
+  --tech-column: 100%;
 }
 .tech-group + .tech-group,
 .tech-group-row,
@@ -152,38 +154,34 @@ html:lang(de) .qualification-entry > a {
   font-weight: 500;
   line-height: 1.7;
   overflow-wrap: anywhere;
-}
-#tech-stack > .tech-group > h3 {
   max-inline-size: calc(var(--tech-items) * var(--tech-column) + (var(--tech-items) - 1) * var(--tech-gap));
 }
 .tech-stack,
 .tech-group-row {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: var(--tech-column);
+  grid-template-columns: repeat(var(--tech-columns), var(--tech-column));
+  grid-auto-flow: row;
   align-content: start;
-  column-gap: var(--tech-gap);
-  overflow-x: auto;
+  gap: var(--tech-gap);
 }
 .tech-stack {
   list-style: none;
   padding: 0;
   margin: 0;
 }
-.tech-stack:focus-visible, .tech-group-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .tech-group-row > .tech-group {
   display: grid;
   grid-template-columns: subgrid;
   grid-template-rows: subgrid;
-  grid-column: span var(--tech-items);
+  grid-column: 1 / -1;
   grid-row: span 2;
+  row-gap: 0;
   margin-top: 0;
 }
 .tech-group-row h3 { grid-column: 1 / -1; }
 .tech-group-row .tech-stack {
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
-  overflow: visible;
 }
 .tech-stack li {
   display: flex;
@@ -199,6 +197,24 @@ html:lang(de) .qualification-entry > a {
   width: 1.75rem;
   height: 1.75rem;
   object-fit: contain;
+}
+@supports (width: 1cqw) {
+  #tech-stack {
+    --tech-column: calc((100cqw - (var(--tech-columns) - 1) * var(--tech-gap)) / var(--tech-columns));
+  }
+  @container (min-width: 25rem) {
+    #tech-stack { --tech-columns: 2; }
+    .tech-group-row > .tech-group { grid-column: span var(--tech-items); }
+  }
+  @container (min-width: 38.5rem) {
+    #tech-stack { --tech-columns: 3; }
+  }
+  @container (min-width: 52rem) {
+    #tech-stack { --tech-columns: 4; }
+  }
+  @container (min-width: 65.5rem) {
+    #tech-stack { --tech-columns: 5; }
+  }
 }
 @media (max-width: 650px) {
   .resume-content {
