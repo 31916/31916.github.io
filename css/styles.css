@@ -115,7 +115,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .filter-bar { display: flex; gap: .625rem; flex-wrap: wrap; margin: 0 0 2rem; }
 .filter-bar button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .625rem 1.125rem; font-size: .875rem; line-height: 1.5; border: 1px solid var(--muted); color: var(--muted); background: transparent; border-radius: 2rem; cursor: pointer; }
 .filter-bar button[aria-pressed="true"] { color: var(--paper); background: var(--accent); border-color: var(--accent); }
-.filter-bar button:hover { border-color: var(--accent); }
+.filter-bar button:hover, .filter-bar button:focus-visible { color: var(--accent); background: var(--sand); border-color: var(--accent); }
+.filter-bar button[aria-pressed="true"]:hover, .filter-bar button[aria-pressed="true"]:focus-visible { color: var(--paper); background: var(--ink); border-color: var(--ink); }
 .error-page { padding-block: 4rem; text-align: center; }
 .error-page h1 { font: 500 clamp(6rem, 20vw, 8rem)/1.3 "Quicksand", var(--sans); }
 .error-page p { color: var(--muted); }
