@@ -37,6 +37,10 @@
       .purchase-result { padding: .75rem; text-align: center; border: 1px solid var(--line); }
       .purchase-arrow { display: block; width: 20px; height: 28px; margin: .25rem auto; color: var(--muted); }
       @container (max-width: 38rem) { .purchase-inputs { grid-template-columns: 1fr; } }
+      @media (min-width: 601px) {
+        #verification .guide-table { table-layout: fixed; }
+        #verification .guide-table th:first-child { width: 46%; min-width: 0; white-space: normal; }
+      }
     </style>
   </head>
   <body data-fluid-layout>
@@ -172,8 +176,18 @@ console.table(joined);</code></pre>
               <p>運営用のGoogleスプレッドシートには、購入データの取り込みやロール付与の結果を別処理で反映します。受付担当者は申込単位の記録をたどれます。参加者にロールが付いたかを調べるときも、番号の照合まで進んだのか、その後の付与まで完了したのかを分けて確認できます。</p>
             </section>
             <section id="verification" class="guide-section" aria-labelledby="verification-title">
-              <h2 id="verification-title">どの段階で付与が止まるかを確かめる。</h2>
-              <div class="table-scroll"><table class="guide-table"><thead><tr><th scope="col">確かめるケース</th><th scope="col">期待する結果</th></tr></thead><tbody><tr><td>対象券種が入金済みで、未使用の番号を登録ユーザーが申請する</td><td>番号がアカウントに紐付き、対象ロールの付与がキューに入る。</td></tr><tr><td>番号は登録済みだが、ユーザー名が異なる</td><td>不一致として記録し、付与を保留する。</td></tr><tr><td>紐付け済みの番号を別のアカウントが入力する</td><td>最初の所有者を維持し、新しい付与を受け付けない。</td></tr><tr><td>対象の購入が返金済みとして登録され、再取り込みする</td><td>その番号は有効な購入記録から除外される。</td></tr></tbody></table></div>
+              <h2 id="verification-title">申込番号の照合条件と処理結果</h2>
+              <div class="table-scroll">
+                <table class="guide-table" aria-labelledby="verification-title">
+                  <thead><tr><th scope="col">処理条件</th><th scope="col">処理結果</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">対象券種の代金は入金済みで、申込番号は未使用。申請者のDiscordユーザー名が登録内容と一致する。</th><td>申込番号を申請者のDiscordユーザーIDに関連付け、券種に対応するロールの付与処理をキューに登録する。</td></tr>
+                    <tr><th scope="row">申込番号は有効だが、申請者のDiscordユーザー名が購入時の登録内容と異なる。</th><td>ユーザー名の不一致を記録し、ロール付与のジョブを作成せずに照合を終了する。</td></tr>
+                    <tr><th scope="row">別のDiscordユーザーIDに関連付けられた申込番号で申請する。</th><td>申請を拒否し、既存の関連付けを維持する。</td></tr>
+                    <tr><th scope="row">返金済みの申込番号を含む購入者一覧を再度取り込む。</th><td>取り込み時に返金済みの申込番号を除外し、以降の照合対象から外す。</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </section>
             <section id="consultation" class="guide-section guide-consultation" aria-labelledby="consultation-title">
               <p class="guide-eyebrow">導入・カスタマイズ</p>
