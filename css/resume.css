@@ -153,6 +153,7 @@ html:lang(de) .qualification-entry > a {
   column-gap: 2rem;
 }
 .tech-stack {
+  align-content: start;
   row-gap: 1.625rem;
   list-style: none;
   padding: 0;
@@ -168,16 +169,14 @@ html:lang(de) .qualification-entry > a {
 .tech-group-row .tech-stack {
   grid-template-columns: minmax(0, 1fr);
 }
-.tech-group-row .tech-stack li {
-  align-items: flex-start;
-}
+.tech-group-row { align-content: start; }
 .tech-stack li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.75rem;
   min-width: 0;
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.75rem;
 }
 .tech-stack img {
   flex-shrink: 0;
