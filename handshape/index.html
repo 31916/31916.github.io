@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5efe1" />
     <title>手形認識 — Harry / 31916</title>
-    <meta name="description" content="実写の見本を見ながら、日本手話の指文字「あ・い・う・え・お」をカメラで練習できます。" />
+    <meta name="description" content="カメラで両手の手形と信頼度を確認できます。日本手話の指文字46文字の一覧も掲載しています。" />
     <meta name="author" content="31916" />
     <meta property="og:title" content="手形認識 — Harry / 31916" />
-    <meta property="og:description" content="実写の見本を見ながら、日本手話の指文字「あ・い・う・え・お」をカメラで練習できます。" />
+    <meta property="og:description" content="カメラで両手の手形と信頼度を確認できます。日本手話の指文字46文字の一覧も掲載しています。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://31916.ch/handshape/" />
     <meta property="og:image" content="https://31916.ch/handshape/supported-handshapes.svg" />
@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="/handshape/style.css?v=20261208-larger-chart" />
     <script src="/js/scripts.js?v=20261121-clean-urls" defer></script>
     <script src="/js/i18n.js?v=20261121-clean-urls" defer></script>
-    <script type="module" src="/handshape/app.js?v=20261208-compact"></script>
+    <script type="module" src="/handshape/app.js?v=20261208-both"></script>
   </head>
   <body data-fluid-layout>
     <a class="skip-link" href="#main">本文へ移動</a>
@@ -69,7 +69,6 @@
             <aside class="result-hud" aria-labelledby="result-heading">
               <div class="result-heading-row">
                 <p id="result-heading" class="result-label" data-text="currentResults">現在の判定</p>
-                <span id="method-label">指文字</span>
               </div>
               <ul id="hand-results" class="hand-results" aria-label="両手の判定結果" data-aria="resultAria">
                 <li class="empty-result" data-text="noHands">手を検出していません</li>
@@ -129,12 +128,8 @@
               <a href="/handshape/line-guide/94.webp" style="grid-column:1;grid-row:5" data-kana="ん"><img src="/handshape/line-guide/94.webp" alt="" /><span>ん</span></a>
             </div>
           </div>
-          <div id="gesture-guide" hidden><figure class="guide-figure gesture-guide">
-          <a href="/handshape/supported-handshapes.svg"><img src="/handshape/supported-handshapes.svg" width="1200" height="720" alt="HaGRIDの公開画像から学習した7種類のジェスチャー一覧" data-alt="supportedAlt" /></a>
-        </figure></div>
         </aside>
         <div class="camera-toolbar">
-            <label>認識モード <select id="practice-mode"><option value="kana">指文字（あ行）</option><option value="gesture">両手のジェスチャー認識</option></select></label>
 
             <p class="camera-status" id="camera-status" role="status" aria-live="polite" data-text="cameraIdle">カメラは停止しています。</p>
         </div>
@@ -147,7 +142,6 @@
         <p id="detail-motion"></p>
         <p><a href="https://commons.wikimedia.org/wiki/File:JSL-AIUEO.jpg">原図：Dr. Koto（切り抜き）</a> ／ <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
       </dialog>
-      <details><summary>あ行の実写見本</summary><div class="kana-photos"><figure><a href="https://commons.wikimedia.org/wiki/File:A-jsl-yubimoji.png"><img src="/handshape/photos/A-jsl-yubimoji.png" width="320" height="240" loading="lazy" alt="指文字「あ」の実写" /></a><figcaption>あ</figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:I-jsl-yubimoji.png"><img src="/handshape/photos/I-jsl-yubimoji.png" width="320" height="240" loading="lazy" alt="指文字「い」の実写" /></a><figcaption>い</figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:U-jsl-yubimoji.png"><img src="/handshape/photos/U-jsl-yubimoji.png" width="320" height="240" loading="lazy" alt="指文字「う」の実写" /></a><figcaption>う</figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:E-jsl-yubimoji.png"><img src="/handshape/photos/E-jsl-yubimoji.png" width="320" height="240" loading="lazy" alt="指文字「え」の実写" /></a><figcaption>え</figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:O-jsl-yubimoji.png"><img src="/handshape/photos/O-jsl-yubimoji.png" width="320" height="240" loading="lazy" alt="指文字「お」の実写" /></a><figcaption>お</figcaption></figure></div><small>撮影：Nesnad ／ <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></details>
       <p id="research"><a href="https://github.com/31916/syukei_recognize#readme" data-text="repositoryLink">研究の詳細をGitHubで見る</a></p>
     </main>
 

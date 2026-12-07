@@ -1,6 +1,5 @@
-import { getHandedness, normalizeHandResults } from "./gesture-utils.mjs";
+import { normalizeHandResults } from "./gesture-utils.mjs";
 
-import { classifyKana } from "./kana.mjs?v=20261208-hands";
 
 const MEDIAPIPE_VERSION = "1.3.0";
 const MEDIAPIPE_MODULE = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}/+esm`;
@@ -302,7 +301,6 @@ function stabilizeHands(hands) {
   return stabilized;
 }
 
-const mode = document.querySelector("#practice-mode");
 const resultRows = ["Left", "Right"].map(side => {
   const row = document.createElement("li");
   row.className = "hand-result";
@@ -327,16 +325,6 @@ function renderResults(hands) {
   }
 }
 
-mode.addEventListener("change", () => {
-  const isKana = mode.value === "kana";
-  document.querySelector("#kana-guide").hidden = !isKana;
-  document.querySelector("#gesture-guide").hidden = isKana;
-  document.querySelector("#method-label").textContent = isKana ? "指文字" : "HaGRID / k-NN";
-  histories.clear();
-  lastHands = [];
-  renderResults(lastHands);
-});
-
 const detail = document.querySelector("#kana-detail");
 document.querySelector(".syllabary").addEventListener("click", event => {
   const item = event.target.closest("a[data-kana]");
@@ -356,12 +344,7 @@ document.querySelector(".syllabary").addEventListener("click", event => {
 });
 
 function classifyFrame(result) {
-  const hands = mode.value === "gesture" ? normalizeHandResults(result, classifier)
-    : result.landmarks.map((points, index) => ({
-      index,
-      handedness: getHandedness(result, index),
-      ...(classifyKana(points, video.videoWidth / video.videoHeight) || { categoryName: "None", score: 0 }),
-    }));
+  const hands = normalizeHandResults(result, classifier);
   // Resolve duplicate laterality predictions before adding a frame to either history.
   const labels = result.handedness ?? result.handednesses ?? [];
   hands.sort((a, b) => (labels[b.index]?.[0]?.score ?? 0) - (labels[a.index]?.[0]?.score ?? 0));
