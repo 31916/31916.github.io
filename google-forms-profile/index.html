@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400..600&family=Noto+Sans+JP:wght@400..600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/css/styles.css?v=20261207-composition" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
-    <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261208-natural-heading" />
+    <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261208-full-article-width" />
     <script src="/js/scripts.js?v=20261207-layout-scope" defer></script>
     <script src="/js/article-navigation.js?v=20261205-reading-navigation-v2" defer></script>
     <script src="/google-forms-profile/article.js?v=20261205-reading-navigation-v2" defer></script>
@@ -70,9 +70,9 @@
           <div class="guide-article">
             <section id="background" class="guide-section" aria-labelledby="background-title">
               <h2 id="background-title">応募情報を、確認しやすい形に。</h2>
-              <p>Googleフォームは、採用やオーディションの応募受付にも使えます。<br class="guide-desktop-break" />回答をスプレッドシートに集められる一方で、長文が横に並ぶと、<br class="guide-desktop-break" />一人ひとりの情報を読むためにスクロールや転記が必要になります。</p>
-              <p>そこで、応募が届くたびに、回答を履歴書風のGoogleドキュメントへ<br class="guide-desktop-break" /><strong>自動で整理する仕組み</strong>を開発しました。<br class="guide-desktop-break" />担当者が確認したい順番に情報をまとめ、資料を作る作業を減らすことが目的です。</p>
-              <p>この記事では、自分のGoogleアカウントで試せるテンプレートを無料で配布します。<br class="guide-desktop-break" />フォームの回答から履歴書とPDFを作り、<br class="guide-desktop-break" /><strong>回答者へGmailでコピーを送るところまで</strong>設定できます。<br class="guide-desktop-break" />コードの書き方を学ばなくても、コピーと初期設定で試せる構成です。</p>
+              <p>Googleフォームは、採用やオーディションの応募受付にも使えます。回答をスプレッドシートに集められる一方で、長文が横に並ぶと、一人ひとりの情報を読むためにスクロールや転記が必要になります。</p>
+              <p>そこで、応募が届くたびに、回答を履歴書風のGoogleドキュメントへ<strong>自動で整理する仕組み</strong>を開発しました。担当者が確認したい順番に情報をまとめ、資料を作る作業を減らすことが目的です。</p>
+              <p>この記事では、自分のGoogleアカウントで試せるテンプレートを無料で配布します。フォームの回答から履歴書とPDFを作り、<strong>回答者へGmailでコピーを送るところまで</strong>設定できます。コードの書き方を学ばなくても、コピーと初期設定で試せる構成です。</p>
               <aside class="guide-note">掲載している画面は、この記事のために新しく作成したフォーム・スプレッドシート・Googleドキュメントを実際に操作して撮影しました。応募情報は架空です。業務で使用した応募者情報や社内テンプレートは含めていません。画像は操作箇所を切り出して掲載しています。操作位置を示すNumber Cursors 4は、撮影後に注釈として重ねています。</aside>
             </section>
             <section id="how-it-works" class="guide-section" aria-labelledby="mechanism-title">
@@ -95,7 +95,7 @@
             </section>
             <section id="templates" class="guide-section" aria-labelledby="templates-title">
               <h2 id="templates-title">最初に、配布テンプレートを開く。</h2>
-              <p>Googleアカウントでログインし、設定用スプレッドシートをコピーします。<br class="guide-desktop-break" />この設定用シートと、記事内のサンプルコードを組み合わせて使います。</p>
+              <p>Googleアカウントでログインし、設定用スプレッドシートをコピーします。この設定用シートと、記事内のサンプルコードを組み合わせて使います。</p>
               <div class="guide-downloads">
                 <a href="https://docs.google.com/spreadsheets/d/1ScwfJs-5uB75VL1dhs6qbyTiysjtZSldqZU6d_aCD7E/copy" target="_blank" rel="noopener"><strong>設定用スプレッドシートをコピー</strong><span>ここから始めます。フォーム・保存先・自動実行を初期設定します。</span></a>
                 <a href="https://docs.google.com/document/d/1vokek-JRURHA0WHqzKWlOyjFC3I96xDzQuU6lFx1FQM/edit" target="_blank" rel="noopener"><strong>枠付きの履歴書テンプレートを見る</strong><span>初期設定時に、自分専用のコピーが作成されます。</span></a>
@@ -105,7 +105,7 @@
             <section id="setup" class="guide-section" aria-labelledby="setup-title">
               <h2 id="setup-title">コピーしたシートから、初期設定をする。</h2>
               <h3>1. 保存先フォルダとメール送信を設定する</h3>
-              <p>コピーしたスプレッドシートの下部にある「設定」タブを開きます。<br class="guide-desktop-break" />最初は履歴書とPDFの作成を確認するため、B8のメール送信を「無効」にしてください。以降の操作は、同じGoogleアカウントで行います。</p>
+              <p>コピーしたスプレッドシートの下部にある「設定」タブを開きます。最初は履歴書とPDFの作成を確認するため、B8のメール送信を「無効」にしてください。以降の操作は、同じGoogleアカウントで行います。</p>
               <div class="table-scroll" tabindex="0" role="region" aria-label="設定シートの入力項目">
                 <table class="guide-table"><thead><tr><th scope="col">セル・項目</th><th scope="col">入力する内容</th></tr></thead><tbody>
                   <tr><th scope="row">B6：作業フォルダURL</th><td>初回は空欄のままで構いません。実行すると、自分のDriveに作業用フォルダが作成されます。保存先を指定したい場合だけ、自分で作ったフォルダのURLを入れます。</td></tr>
@@ -124,7 +124,7 @@
                 <figcaption>「拡張機能（Extensions）」から「Apps Script」を選びます。</figcaption>
               </figure>
               <h3 id="sample-code">3. サンプルコードを貼り付けて保存する</h3>
-              <p>コード右上のコピーアイコンを押し、Apps Scriptの「Code.gs」を開きます。<br class="guide-desktop-break" />エディター内をクリックしてコードをすべて選択し、コピーした内容に置き換えてください。</p>
+              <p>コード右上のコピーアイコンを押し、Apps Scriptの「Code.gs」を開きます。エディター内をクリックしてコードをすべて選択し、コピーした内容に置き換えてください。</p>
               <ol>
                 <li>エディター内で <kbd>Ctrl</kbd>＋<kbd>A</kbd> を押して全選択する。Macでは <kbd>⌘</kbd>＋<kbd>A</kbd>。</li>
                 <li><kbd>Ctrl</kbd>＋<kbd>V</kbd> で貼り付ける。Macでは <kbd>⌘</kbd>＋<kbd>V</kbd>。</li>
