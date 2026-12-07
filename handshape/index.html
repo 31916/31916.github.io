@@ -249,7 +249,7 @@
 <p>現行コードのモデル入力は <strong>20個の角度のみ</strong>です。<code>yaw</code> と <code>rl</code> は保存しますが入力に含めません。出力クラス数は左右を含む実際のラベル数から決まり、59手形の左右が揃えば118クラスになります。</p>
 <h3>誤認識から分かった課題</h3>
 <p>論文では、同じ手形の左右の取り違えに加え、手の向きだけが異なる類似手形や、カメラ方向を向いて指が隠れる手形で誤認識が見られました。</p>
-<p><img loading="lazy" src="/handshape/figures/orientation-confusions.png" alt="マ型とミ型、一型と人差指下の手の向きとランドマークを比較した論文の図" /></p>
+<p><a href="/handshape/figures/orientation-confusions.png"><img loading="lazy" width="1400" height="787" src="/handshape/figures/orientation-confusions.webp" alt="マ型とミ型、一型と人差指下の手の向きとランドマークを比較した論文の図" /></a></p>
 <p><strong>図2. 手の向きが異なる類似手形。</strong> 卒業論文 図10を原画像のまま掲載。左側は30（マ型）と31（ミ型）、右側は45（一型）と44（人差指下）の比較で、<code>r</code> / <code>l</code> は右手 / 左手です。</p>
 <p>左右をまとめた報告結果でも、01（ア型）は99.00%である一方、52（握り拳平）は20.00%、61（Q型）は25.00%でした。角度だけでは捉えにくい向きの違いや、骨格推定誤差への対処が課題です。<a href="https://github.com/31916/syukei_recognize/blob/main/docs/research.md#%E5%A0%B1%E5%91%8A%E3%81%95%E3%82%8C%E3%81%9F%E8%AA%8D%E8%AD%98%E7%B5%90%E6%9E%9C">ラベル別の結果表・グラフと考察</a></p>
 <h3>コードの構成</h3>
