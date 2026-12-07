@@ -22,7 +22,6 @@ const COPY = {
     missing: "未検出",
     confidence: "信頼度",
     title: "手形認識",
-    lead: "左右の手形と信頼度を表示します。カメラ映像の判定は端末内で行います。",
     workspaceLabel: "ジェスチャー認識デモ",
     cameraPrompt: "カメラを開始すると、手の骨格と判定結果が表示されます。",
     startCamera: "カメラを開始",
@@ -41,23 +40,8 @@ const COPY = {
     right: "右手",
     unknownHand: "検出した手",
     notRecognized: "判定なし",
-    supportedCaption: "HaGRIDの公開画像から、7種類と「該当なし」を学習しています。",
     supportedAlt: "HaGRIDの公開画像から学習した7種類のジェスチャー一覧",
-    modelNote: "HaGRIDの公開画像から抽出したランドマークで学習した軽量モデルです。元画像はサイトに含みません。卒業研究の59クラス分類器ではなく、手話を翻訳するものではありません。",
-    modelNoteWithStats: "HaGRIDの公開画像から検出できた{train}標本で学習し、独立した{test}標本で上位1候補一致率{accuracy}%でした。元画像はサイトに含みません。卒業研究の59クラス分類器ではなく、手話を翻訳するものではありません。",
-    researchTitle: "骨格推定と機械学習による日本手話の手形認識",
-    researchIntro: "日本手話に現れる59種類の静止した手形を対象に、手の関節角度から形を分類し、左右や向きが認識にどう影響するかを調べました。手形から手話単語を検索する仕組みへの応用を想定しています。",
-    researchResults: "卒業論文・最終発表の結果",
-    researchCondition: "評価条件",
-    researchAccuracy: "報告正解率",
-    researchSeparate: "左右を別のラベルとして採点",
-    researchCombined: "同じ手形なら左右を問わず正解",
-    researchResultNote: "この差は、左右の取り違えを誤りに数えるかどうかで生じます。数値は卒業論文と最終発表で報告されたものです。",
-    researchMethod: "実験方法",
-    researchMethodCopy: "10名の手形を撮影しました。研究資料に記載されたデータ規模は約6,000標本です。MediaPipeで手の21点を推定し、20個の関節角度を全結合ニューラルネットワークに入力しました。5分割交差検証では学習用と評価用のデータを参加者ごとに分けました。",
-    researchErrors: "誤認識と今後の課題",
-    researchErrorsCopy: "左右を区別しない場合、ア型は99.00%、握り拳平は20.00%、Q型は25.00%でした。手の向きだけが異なる形や、指が隠れる姿勢では誤認識が見られました。手の向きを表す特徴や、動きの情報を取り入れることが今後の課題です。",
-    repositoryLink: "研究の詳細と出典をGitHubで見る",
+    repositoryLink: "研究の詳細をGitHubで見る",
     gestures: {
       Closed_Fist: "閉じた拳",
       Open_Palm: "開いた手",
@@ -73,7 +57,6 @@ const COPY = {
     missing: "Not detected",
     confidence: "Confidence",
     title: "Handshape recognition",
-    lead: "See each hand’s recognized shape and confidence. Camera recognition runs on your device.",
     workspaceLabel: "Gesture recognition demo",
     cameraPrompt: "Start the camera to show both hand skeletons and recognition results.",
     startCamera: "Start camera",
@@ -92,22 +75,7 @@ const COPY = {
     right: "Right hand",
     unknownHand: "Detected hand",
     notRecognized: "No match",
-    supportedCaption: "The model learns seven gestures and a no-gesture class from public HaGRID images.",
     supportedAlt: "Seven gestures learned from public HaGRID images",
-    modelNote: "This lightweight model is trained on hand landmarks extracted from public HaGRID images. Source images are not included in the site. It is not the thesis project's 59-class classifier and does not translate sign language.",
-    modelNoteWithStats: "The model was trained on {train} detected samples from public HaGRID images and achieved {accuracy}% top-1 accuracy on {test} separate samples. Source images are not included in the site. It is not the thesis project's 59-class classifier and does not translate sign language.",
-    researchTitle: "Japanese Sign Language handshape recognition with landmark estimation and machine learning",
-    researchIntro: "I classified 59 static Japanese Sign Language handshapes using hand joint angles and examined how handedness and orientation affect recognition. One potential application is looking up signs by handshape.",
-    researchResults: "Results from the thesis and final presentation",
-    researchCondition: "Scoring rule",
-    researchAccuracy: "Reported accuracy",
-    researchSeparate: "Score left and right hands as distinct labels",
-    researchCombined: "Count the correct handshape on either hand",
-    researchResultNote: "The scores differ because the two rules count left–right mix-ups differently. The figures come from the thesis and final presentation.",
-    researchMethod: "Experimental method",
-    researchMethodCopy: "I filmed handshapes from 10 participants. The research materials report a dataset of about 6,000 samples. I used MediaPipe to estimate 21 points per hand and fed 20 joint angles into a fully connected neural network. Five-fold cross-validation kept each participant’s data together when splitting training and evaluation sets.",
-    researchErrors: "Recognition errors and future work",
-    researchErrorsCopy: "When left and right hands were scored together, accuracy was 99.00% for the A handshape, 20.00% for the flat fist, and 25.00% for the Q handshape. The model confused some shapes that differ in orientation and struggled when fingers were obscured. Future work could incorporate hand orientation and motion features.",
     repositoryLink: "View the research details and sources on GitHub",
     gestures: {
       Closed_Fist: "Closed fist",
@@ -124,7 +92,6 @@ const COPY = {
     missing: "Nicht erkannt",
     confidence: "Konfidenz",
     title: "Handformerkennung",
-    lead: "Erkannte Handformen und Konfidenz für jede Hand. Die Kameraerkennung läuft auf deinem Gerät.",
     workspaceLabel: "Demo zur Gestenerkennung",
     cameraPrompt: "Starte die Kamera, um beide Handskelette und Ergebnisse anzuzeigen.",
     startCamera: "Kamera starten",
@@ -143,22 +110,7 @@ const COPY = {
     right: "Rechte Hand",
     unknownHand: "Erkannte Hand",
     notRecognized: "Keine Zuordnung",
-    supportedCaption: "Das Modell lernt sieben Gesten und eine Negativklasse aus öffentlichen HaGRID-Bildern.",
     supportedAlt: "Sieben aus öffentlichen HaGRID-Bildern gelernte Gesten",
-    modelNote: "Dieses kompakte Modell wurde mit Handpunkten aus öffentlichen HaGRID-Bildern trainiert. Die Quellbilder sind nicht Teil der Website. Es ist weder der 59-Klassen-Klassifikator der Abschlussarbeit noch eine Übersetzung von Gebärdensprache.",
-    modelNoteWithStats: "Das Modell wurde mit {train} erkannten Beispielen aus öffentlichen HaGRID-Bildern trainiert und erreichte bei {test} unabhängigen Beispielen eine Top-1-Genauigkeit von {accuracy}%. Die Quellbilder sind nicht Teil der Website. Es ist weder der 59-Klassen-Klassifikator der Abschlussarbeit noch eine Übersetzung von Gebärdensprache.",
-    researchTitle: "Handformerkennung in der Japanischen Gebärdensprache mit Gelenkpunkten und maschinellem Lernen",
-    researchIntro: "Ich klassifizierte 59 statische Handformen der Japanischen Gebärdensprache anhand von Gelenkwinkeln und untersuchte den Einfluss von Handseite und Ausrichtung. Eine mögliche Anwendung ist die Suche nach Gebärden anhand ihrer Handform.",
-    researchResults: "Ergebnisse aus Abschlussarbeit und Abschlusspräsentation",
-    researchCondition: "Bewertungsregel",
-    researchAccuracy: "Berichtete Trefferquote",
-    researchSeparate: "Linke und rechte Hand als getrennte Klassen bewerten",
-    researchCombined: "Die richtige Handform auf beiden Handseiten anerkennen",
-    researchResultNote: "Die Werte unterscheiden sich, weil die beiden Regeln Verwechslungen von links und rechts unterschiedlich werten. Die Zahlen stammen aus der Abschlussarbeit und der Abschlusspräsentation.",
-    researchMethod: "Versuchsmethode",
-    researchMethodCopy: "Ich filmte die Handformen von 10 Personen. Die Forschungsunterlagen nennen einen Umfang von rund 6.000 Beispielen. MediaPipe schätzte 21 Punkte pro Hand. Aus diesen berechnete ich 20 Gelenkwinkel als Eingabe für ein vollständig verbundenes neuronales Netz. Bei der fünffachen Kreuzvalidierung wurden die Daten nach Personen in Trainings- und Bewertungsgruppen aufgeteilt.",
-    researchErrors: "Fehler und weitere Forschung",
-    researchErrorsCopy: "Bei gemeinsamer Bewertung beider Handseiten lag die Trefferquote für die A-Form bei 99,00 %, für die flache Faust bei 20,00 % und für die Q-Form bei 25,00 %. Fehler traten bei ähnlichen Formen mit unterschiedlicher Ausrichtung und bei verdeckten Fingern auf. Künftige Modelle könnten die Handausrichtung und Bewegungsmerkmale einbeziehen.",
     repositoryLink: "Forschungsdetails und Quellen auf GitHub ansehen",
     gestures: {
       Closed_Fist: "Geschlossene Faust",
@@ -181,7 +133,6 @@ const placeholder = document.querySelector("#camera-placeholder");
 const cameraButton = document.querySelector("#camera-button");
 const cameraStatus = document.querySelector("#camera-status");
 const handResults = document.querySelector("#hand-results");
-const modelNote = document.querySelector("#model-note-copy");
 
 let language = ["ja", "en", "de"].includes(document.documentElement.lang) ? document.documentElement.lang : "ja";
 let landmarker;
@@ -198,14 +149,6 @@ function copy() {
   return COPY[language] || COPY.ja;
 }
 
-function formatModelNote() {
-  if (!classifier) return copy().modelNote;
-  return copy().modelNoteWithStats
-    .replace("{train}", String(classifier.training.detectedHands))
-    .replace("{test}", String(classifier.validation.detectedHands))
-    .replace("{accuracy}", (classifier.validation.accuracy * 100).toFixed(1));
-}
-
 function applyCopy() {
   const strings = copy();
   document.querySelectorAll("[data-text]").forEach((element) => {
@@ -220,7 +163,6 @@ function applyCopy() {
     const value = strings[element.dataset.aria];
     if (typeof value === "string") element.setAttribute("aria-label", value);
   });
-  modelNote.textContent = formatModelNote();
   cameraButton.textContent = stream ? strings.stopCamera : strings.startCamera;
   renderResults(lastHands);
 }
@@ -236,7 +178,6 @@ async function loadClassifier() {
       .then((model) => {
         if (model.schemaVersion !== 1 || !Array.isArray(model.samples) || !model.samples.length) throw new Error("Unsupported classifier model");
         classifier = model;
-        modelNote.textContent = formatModelNote();
         return model;
       })
       .catch((error) => {
