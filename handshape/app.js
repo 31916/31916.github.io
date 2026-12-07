@@ -1,10 +1,11 @@
-import { normalizeGestureResults, sortHandResults } from "./gesture-utils.mjs";
+import { normalizeHandResults, sortHandResults } from "./gesture-utils.mjs";
 
 const MEDIAPIPE_VERSION = "1.3.0";
 const MEDIAPIPE_MODULE = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}/+esm`;
 const MEDIAPIPE_WASM = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}/wasm`;
-const GESTURE_MODEL = "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task";
-const SCORE_THRESHOLD = 0.45;
+const HAND_MODEL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+const CLASSIFIER_MODEL = "/handshape/hagrid-landmark-model.json";
+const HISTORY_SIZE = 5;
 
 const CONNECTIONS = [
   [0, 1], [1, 2], [2, 3], [3, 4],
@@ -18,13 +19,13 @@ const COPY = {
   ja: {
     titleMain: "両手ジェスチャー",
     titleSub: "認識",
-    lead: "カメラに両手を映すと、左右それぞれの手形を登録なしで判定します。",
+    lead: "カメラに両手を映すと、公開画像から学習したモデルが左右それぞれの手形を判定します。",
     workspaceLabel: "ジェスチャー認識デモ",
     cameraPrompt: "カメラを開始すると、両手の骨格と判定結果が表示されます。",
     startCamera: "カメラを開始",
     stopCamera: "カメラを停止",
     cameraIdle: "カメラは停止しています。",
-    cameraLoading: "ジェスチャー認識モデルを読み込んでいます。",
+    cameraLoading: "手検出器とHaGRID学習モデルを読み込んでいます。",
     cameraStarting: "カメラへの接続を待っています。",
     cameraRunning: "両手をカメラに映してください。",
     cameraUnsupported: "このブラウザーはカメラ入力に対応していません。",
@@ -37,10 +38,11 @@ const COPY = {
     right: "右手",
     unknownHand: "検出した手",
     notRecognized: "判定なし",
-    supportedTitle: "判定できる手形",
-    supportedCaption: "左右それぞれについて、最も近い標準ジェスチャーを表示します。",
-    supportedAlt: "MediaPipeで判定できる7種類のジェスチャー一覧",
-    modelNote: "このデモはMediaPipeの学習済み7ジェスチャーモデルを使用します。卒業研究の59クラス分類器ではなく、手話を翻訳するものではありません。",
+    supportedTitle: "学習した手形",
+    supportedCaption: "HaGRIDの公開画像から、7種類と「該当なし」を学習しています。",
+    supportedAlt: "HaGRIDの公開画像から学習した7種類のジェスチャー一覧",
+    modelNote: "HaGRIDの公開画像から抽出したランドマークで学習した軽量モデルです。元画像はサイトに含みません。卒業研究の59クラス分類器ではなく、手話を翻訳するものではありません。",
+    modelNoteWithStats: "HaGRIDの公開画像から検出できた{train}標本で学習し、独立した{test}標本で上位1候補一致率{accuracy}%でした。元画像はサイトに含みません。卒業研究の59クラス分類器ではなく、手話を翻訳するものではありません。",
     repositoryLink: "卒業研究のリポジトリを見る",
     gestures: {
       Closed_Fist: "閉じた拳",
@@ -49,20 +51,20 @@ const COPY = {
       Thumb_Down: "親指を下",
       Thumb_Up: "親指を上",
       Victory: "Vサイン",
-      ILoveYou: "ILY",
+      OK: "OKサイン",
       None: "判定なし",
     },
   },
   en: {
     titleMain: "Dual-hand gesture",
     titleSub: "recognition",
-    lead: "Show both hands to the camera to recognize each hand without registering examples.",
+    lead: "Show both hands to the camera and a model trained from public images will recognize each one.",
     workspaceLabel: "Gesture recognition demo",
     cameraPrompt: "Start the camera to show both hand skeletons and recognition results.",
     startCamera: "Start camera",
     stopCamera: "Stop camera",
     cameraIdle: "The camera is stopped.",
-    cameraLoading: "Loading the gesture recognition model.",
+    cameraLoading: "Loading the hand detector and HaGRID-trained model.",
     cameraStarting: "Waiting for the camera.",
     cameraRunning: "Show both hands to the camera.",
     cameraUnsupported: "This browser does not support camera input.",
@@ -75,10 +77,11 @@ const COPY = {
     right: "Right hand",
     unknownHand: "Detected hand",
     notRecognized: "No match",
-    supportedTitle: "Supported gestures",
-    supportedCaption: "The closest built-in gesture is shown for each hand.",
-    supportedAlt: "Seven gestures supported by MediaPipe",
-    modelNote: "This demo uses MediaPipe's pretrained seven-gesture model. It is not the thesis project's 59-class classifier and does not translate sign language.",
+    supportedTitle: "Trained gestures",
+    supportedCaption: "The model learns seven gestures and a no-gesture class from public HaGRID images.",
+    supportedAlt: "Seven gestures learned from public HaGRID images",
+    modelNote: "This lightweight model is trained on hand landmarks extracted from public HaGRID images. Source images are not included in the site. It is not the thesis project's 59-class classifier and does not translate sign language.",
+    modelNoteWithStats: "The model was trained on {train} detected samples from public HaGRID images and achieved {accuracy}% top-1 accuracy on {test} separate samples. Source images are not included in the site. It is not the thesis project's 59-class classifier and does not translate sign language.",
     repositoryLink: "View the thesis repository",
     gestures: {
       Closed_Fist: "Closed fist",
@@ -87,20 +90,20 @@ const COPY = {
       Thumb_Down: "Thumb down",
       Thumb_Up: "Thumb up",
       Victory: "Victory",
-      ILoveYou: "I love you",
+      OK: "OK sign",
       None: "No match",
     },
   },
   de: {
     titleMain: "Zweihändige",
     titleSub: "Gestenerkennung",
-    lead: "Zeige beide Hände in die Kamera, um jede Hand ohne eigene Registrierung zu erkennen.",
+    lead: "Zeige beide Hände in die Kamera; ein mit öffentlichen Bildern trainiertes Modell erkennt jede Hand.",
     workspaceLabel: "Demo zur Gestenerkennung",
     cameraPrompt: "Starte die Kamera, um beide Handskelette und Ergebnisse anzuzeigen.",
     startCamera: "Kamera starten",
     stopCamera: "Kamera stoppen",
     cameraIdle: "Die Kamera ist ausgeschaltet.",
-    cameraLoading: "Das Modell zur Gestenerkennung wird geladen.",
+    cameraLoading: "Handerkennung und HaGRID-Modell werden geladen.",
     cameraStarting: "Verbindung zur Kamera wird hergestellt.",
     cameraRunning: "Zeige beide Hände in die Kamera.",
     cameraUnsupported: "Dieser Browser unterstützt keinen Kamerazugriff.",
@@ -113,10 +116,11 @@ const COPY = {
     right: "Rechte Hand",
     unknownHand: "Erkannte Hand",
     notRecognized: "Keine Zuordnung",
-    supportedTitle: "Unterstützte Gesten",
-    supportedCaption: "Für jede Hand wird die ähnlichste Standardgeste angezeigt.",
-    supportedAlt: "Sieben von MediaPipe unterstützte Gesten",
-    modelNote: "Diese Demo nutzt das vortrainierte MediaPipe-Modell mit sieben Gesten. Es ist weder der 59-Klassen-Klassifikator der Abschlussarbeit noch eine Übersetzung von Gebärdensprache.",
+    supportedTitle: "Trainierte Gesten",
+    supportedCaption: "Das Modell lernt sieben Gesten und eine Negativklasse aus öffentlichen HaGRID-Bildern.",
+    supportedAlt: "Sieben aus öffentlichen HaGRID-Bildern gelernte Gesten",
+    modelNote: "Dieses kompakte Modell wurde mit Handpunkten aus öffentlichen HaGRID-Bildern trainiert. Die Quellbilder sind nicht Teil der Website. Es ist weder der 59-Klassen-Klassifikator der Abschlussarbeit noch eine Übersetzung von Gebärdensprache.",
+    modelNoteWithStats: "Das Modell wurde mit {train} erkannten Beispielen aus öffentlichen HaGRID-Bildern trainiert und erreichte bei {test} unabhängigen Beispielen eine Top-1-Genauigkeit von {accuracy}%. Die Quellbilder sind nicht Teil der Website. Es ist weder der 59-Klassen-Klassifikator der Abschlussarbeit noch eine Übersetzung von Gebärdensprache.",
     repositoryLink: "Repository der Abschlussarbeit ansehen",
     gestures: {
       Closed_Fist: "Geschlossene Faust",
@@ -125,7 +129,7 @@ const COPY = {
       Thumb_Down: "Daumen nach unten",
       Thumb_Up: "Daumen nach oben",
       Victory: "V-Zeichen",
-      ILoveYou: "Ich liebe dich",
+      OK: "OK-Zeichen",
       None: "Keine Zuordnung",
     },
   },
@@ -139,17 +143,29 @@ const placeholder = document.querySelector("#camera-placeholder");
 const cameraButton = document.querySelector("#camera-button");
 const cameraStatus = document.querySelector("#camera-status");
 const handResults = document.querySelector("#hand-results");
+const modelNote = document.querySelector("#model-note-copy");
 
 let language = ["ja", "en", "de"].includes(document.documentElement.lang) ? document.documentElement.lang : "ja";
-let recognizer;
-let recognizerPromise;
+let landmarker;
+let classifier;
+let runtimePromise;
+let classifierPromise;
 let stream;
 let animationFrame;
 let lastVideoTime = -1;
 let lastHands = [];
+const histories = new Map();
 
 function copy() {
   return COPY[language] || COPY.ja;
+}
+
+function formatModelNote() {
+  if (!classifier) return copy().modelNote;
+  return copy().modelNoteWithStats
+    .replace("{train}", String(classifier.training.detectedHands))
+    .replace("{test}", String(classifier.validation.detectedHands))
+    .replace("{accuracy}", (classifier.validation.accuracy * 100).toFixed(1));
 }
 
 function applyCopy() {
@@ -166,45 +182,62 @@ function applyCopy() {
     const value = strings[element.dataset.aria];
     if (typeof value === "string") element.setAttribute("aria-label", value);
   });
+  modelNote.textContent = formatModelNote();
   cameraButton.textContent = stream ? strings.stopCamera : strings.startCamera;
   renderResults(lastHands);
 }
 
-async function createRecognizer(delegate) {
+async function loadClassifier() {
+  if (classifier) return classifier;
+  if (!classifierPromise) {
+    classifierPromise = fetch(CLASSIFIER_MODEL)
+      .then((response) => {
+        if (!response.ok) throw new Error(`Classifier request failed: ${response.status}`);
+        return response.json();
+      })
+      .then((model) => {
+        if (model.schemaVersion !== 1 || !Array.isArray(model.samples) || !model.samples.length) throw new Error("Unsupported classifier model");
+        classifier = model;
+        modelNote.textContent = formatModelNote();
+        return model;
+      })
+      .catch((error) => {
+        classifierPromise = undefined;
+        throw error;
+      });
+  }
+  return classifierPromise;
+}
+
+async function createLandmarker(delegate) {
   const vision = await import(MEDIAPIPE_MODULE);
   const fileset = await vision.FilesetResolver.forVisionTasks(MEDIAPIPE_WASM);
-  return vision.GestureRecognizer.createFromOptions(fileset, {
-    baseOptions: {
-      modelAssetPath: GESTURE_MODEL,
-      delegate,
-    },
+  return vision.HandLandmarker.createFromOptions(fileset, {
+    baseOptions: { modelAssetPath: HAND_MODEL, delegate },
     runningMode: "VIDEO",
     numHands: 2,
     minHandDetectionConfidence: 0.55,
     minHandPresenceConfidence: 0.55,
     minTrackingConfidence: 0.55,
-    cannedGesturesClassifierOptions: {
-      maxResults: 1,
-      scoreThreshold: SCORE_THRESHOLD,
-    },
   });
 }
 
-async function loadRecognizer() {
-  if (recognizer) return recognizer;
-  if (!recognizerPromise) {
-    recognizerPromise = createRecognizer("GPU")
-      .catch(() => createRecognizer("CPU"))
-      .then((instance) => {
-        recognizer = instance;
-        return instance;
-      })
-      .catch((error) => {
-        recognizerPromise = undefined;
-        throw error;
-      });
+async function loadRuntime() {
+  if (landmarker && classifier) return { landmarker, classifier };
+  if (!runtimePromise) {
+    runtimePromise = Promise.all([
+      createLandmarker("GPU").catch(() => createLandmarker("CPU")),
+      loadClassifier(),
+    ]).then(([detector, model]) => {
+      landmarker = detector;
+      classifier = model;
+      return { landmarker, classifier };
+    }).catch((error) => {
+      runtimePromise = undefined;
+      throw error;
+    });
   }
-  return recognizerPromise;
+  return runtimePromise;
 }
 
 function setStatus(key) {
@@ -225,7 +258,21 @@ function resizeCanvas() {
   return { width, height };
 }
 
-function drawResults(result, hands) {
+function projectPoint(point, width, height) {
+  const sourceWidth = video.videoWidth || width;
+  const sourceHeight = video.videoHeight || height;
+  const scale = Math.max(width / sourceWidth, height / sourceHeight);
+  const renderedWidth = sourceWidth * scale;
+  const renderedHeight = sourceHeight * scale;
+  const offsetX = (renderedWidth - width) / 2;
+  const offsetY = (renderedHeight - height) / 2;
+  return {
+    x: (1 - point.x) * renderedWidth - offsetX,
+    y: point.y * renderedHeight - offsetY,
+  };
+}
+
+function drawResults(result) {
   const { width, height } = resizeCanvas();
   context.clearRect(0, 0, width, height);
   const landmarks = Array.isArray(result?.landmarks) ? result.landmarks : [];
@@ -237,41 +284,43 @@ function drawResults(result, hands) {
     context.fillStyle = color;
     context.lineWidth = Math.max(2, width / 320);
     context.lineCap = "round";
-
     CONNECTIONS.forEach(([from, to]) => {
       const first = points[from];
       const second = points[to];
       if (!first || !second) return;
+      const start = projectPoint(first, width, height);
+      const end = projectPoint(second, width, height);
       context.beginPath();
-      context.moveTo((1 - first.x) * width, first.y * height);
-      context.lineTo((1 - second.x) * width, second.y * height);
+      context.moveTo(start.x, start.y);
+      context.lineTo(end.x, end.y);
       context.stroke();
     });
-
     points.forEach((point) => {
+      const projected = projectPoint(point, width, height);
       context.beginPath();
-      context.arc((1 - point.x) * width, point.y * height, Math.max(2.6, width / 180), 0, Math.PI * 2);
+      context.arc(projected.x, projected.y, Math.max(2.6, width / 220), 0, Math.PI * 2);
       context.fill();
     });
-
-    const hand = hands.find((item) => item.index === index);
-    const wrist = points[0];
-    if (!hand || !wrist) return;
-    const handName = hand.handedness === "Left" ? copy().left : hand.handedness === "Right" ? copy().right : copy().unknownHand;
-    const gestureName = copy().gestures[hand.categoryName] || copy().notRecognized;
-    const label = `${handName} · ${gestureName}`;
-    const x = Math.min(Math.max((1 - wrist.x) * width, 8), width - 8);
-    const y = Math.min(Math.max(wrist.y * height + 30, 24), height - 10);
-    context.font = `700 ${Math.max(13, width / 45)}px "Noto Sans JP", sans-serif`;
-    context.textAlign = x > width * .67 ? "right" : "left";
-    const metrics = context.measureText(label);
-    const padding = 7;
-    const boxX = context.textAlign === "right" ? x - metrics.width - padding * 2 : x;
-    context.fillStyle = "rgba(48, 36, 31, .86)";
-    context.fillRect(boxX, y - 21, metrics.width + padding * 2, 28);
-    context.fillStyle = "#f5efe1";
-    context.fillText(label, context.textAlign === "right" ? x - padding : x + padding, y);
   });
+}
+
+function stabilizeHands(hands) {
+  const active = new Set();
+  const stabilized = hands.map((hand) => {
+    const key = hand.handedness === "Unknown" ? `index-${hand.index}` : hand.handedness;
+    active.add(key);
+    const history = histories.get(key) || [];
+    history.push({ categoryName: hand.categoryName, score: hand.score });
+    if (history.length > HISTORY_SIZE) history.shift();
+    histories.set(key, history);
+    const votes = new Map();
+    history.forEach((entry) => votes.set(entry.categoryName, (votes.get(entry.categoryName) || 0) + Math.max(entry.score, 0.2)));
+    const categoryName = [...votes.entries()].sort((first, second) => second[1] - first[1])[0][0];
+    const matching = history.filter((entry) => entry.categoryName === categoryName);
+    return { ...hand, categoryName, score: matching.reduce((sum, entry) => sum + entry.score, 0) / matching.length };
+  });
+  [...histories.keys()].forEach((key) => { if (!active.has(key)) histories.delete(key); });
+  return stabilized;
 }
 
 function renderResults(hands) {
@@ -302,14 +351,14 @@ function renderResults(hands) {
 }
 
 function recognizeFrame() {
-  if (!stream || !recognizer) return;
+  if (!stream || !landmarker || !classifier) return;
   if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && video.currentTime !== lastVideoTime) {
     lastVideoTime = video.currentTime;
     try {
-      const result = recognizer.recognizeForVideo(video, performance.now());
-      lastHands = normalizeGestureResults(result, SCORE_THRESHOLD);
+      const result = landmarker.detectForVideo(video, performance.now());
+      lastHands = stabilizeHands(normalizeHandResults(result, classifier));
       renderResults(lastHands);
-      drawResults(result, lastHands);
+      drawResults(result);
     } catch (error) {
       console.error("Gesture recognition failed", error);
     }
@@ -326,9 +375,9 @@ async function startCamera() {
   cameraButton.disabled = true;
   setStatus("cameraLoading");
   try {
-    await loadRecognizer();
+    await loadRuntime();
   } catch (error) {
-    console.error("Gesture model failed to load", error);
+    console.error("Gesture runtime failed to load", error);
     setStatus("modelFailed");
     cameraButton.disabled = false;
     return;
@@ -369,6 +418,7 @@ function stopCamera() {
   video.srcObject = null;
   placeholder.hidden = false;
   context.clearRect(0, 0, canvas.width, canvas.height);
+  histories.clear();
   lastHands = [];
   renderResults(lastHands);
   cameraButton.textContent = copy().startCamera;
@@ -393,6 +443,7 @@ window.addEventListener("portfolio:languagechange", (event) => {
 window.addEventListener("pagehide", stopCamera);
 
 applyCopy();
+loadClassifier().catch(() => {});
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   navigator.serviceWorker.register("/handshape/service-worker.js").catch(() => {});

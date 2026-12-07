@@ -62,7 +62,7 @@ PUBLIC = (
     "CNAME", "index.html", "404.html", "robots.txt", "sitemap.xml",
     "google97bf67731c686ec9.html",  # Search Console ownership verification.
     "about/index.html", "resume/index.html", "projects/index.html", "posts/index.html", "posts/discord-role-bot/index.html", "hobbies/index.html",
-    "handshape/index.html", "handshape/style.css", "handshape/app.js", "handshape/gesture-utils.mjs", "handshape/supported-handshapes.svg",
+    "handshape/index.html", "handshape/style.css", "handshape/app.js", "handshape/gesture-utils.mjs", "handshape/hagrid-landmark-model.json", "handshape/supported-handshapes.svg",
     "handshape/manifest.webmanifest", "handshape/service-worker.js",
     "google-forms-profile/index.html", "google-forms-profile/style.css",
     "google-forms-profile/article.js", "google-forms-profile/sample.gs", "google-forms-profile/setup.gs",

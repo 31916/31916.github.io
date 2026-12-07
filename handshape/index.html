@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5efe1" />
     <title>両手ジェスチャー認識 — Harry / 31916</title>
-    <meta name="description" content="MediaPipeで両手を同時検出し、標準7ジェスチャーを登録なしで判定するブラウザデモ。" />
+    <meta name="description" content="HaGRIDの公開画像から学習したモデルで両手を同時検出し、7種類のジェスチャーを判定するブラウザデモ。" />
     <meta name="author" content="31916" />
     <meta property="og:title" content="両手ジェスチャー認識 — Harry / 31916" />
-    <meta property="og:description" content="MediaPipeで両手を同時検出し、標準7ジェスチャーを登録なしで判定するブラウザデモ。" />
+    <meta property="og:description" content="HaGRIDの公開画像から学習したモデルで両手を同時検出し、7種類のジェスチャーを判定するブラウザデモ。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://31916.ch/handshape/" />
     <meta property="og:image" content="https://31916.ch/handshape/supported-handshapes.svg" />
-    <meta property="og:image:alt" content="MediaPipeで判定できる7種類のジェスチャー一覧" />
+    <meta property="og:image:alt" content="HaGRIDの公開画像から学習した7種類のジェスチャー一覧" />
     <link rel="canonical" href="https://31916.ch/handshape/" />
     <link rel="manifest" href="/handshape/manifest.webmanifest" />
     <link rel="icon" href="/assets/art/favicon.svg?v=20261111-mist-dot" type="image/svg+xml" />
@@ -25,10 +25,10 @@
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
-    <link rel="stylesheet" href="/handshape/style.css?v=20261207-dual" />
+    <link rel="stylesheet" href="/handshape/style.css?v=20261207-hagrid" />
     <script src="/js/scripts.js?v=20261121-clean-urls" defer></script>
     <script src="/js/i18n.js?v=20261121-clean-urls" defer></script>
-    <script type="module" src="/handshape/app.js?v=20261207-dual"></script>
+    <script type="module" src="/handshape/app.js?v=20261207-hagrid"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">本文へ移動</a>
@@ -54,7 +54,7 @@
       <header class="handshape-intro">
         <p class="eyebrow">MediaPipe / Browser demo</p>
         <h1><span data-text="titleMain">両手ジェスチャー</span> <span data-text="titleSub">認識</span></h1>
-        <p class="handshape-lead" data-text="lead">カメラに両手を映すと、左右それぞれの手形を登録なしで判定します。</p>
+        <p class="handshape-lead" data-text="lead">カメラに両手を映すと、公開画像から学習したモデルが左右それぞれの手形を判定します。</p>
       </header>
 
       <section class="recognition-workspace" aria-label="ジェスチャー認識デモ" data-aria="workspaceLabel">
@@ -70,31 +70,34 @@
               </svg>
               <p data-text="cameraPrompt">カメラを開始すると、両手の骨格と判定結果が表示されます。</p>
             </div>
+            <aside class="result-hud" aria-labelledby="result-heading">
+              <div class="result-heading-row">
+                <p id="result-heading" class="result-label" data-text="currentResults">現在の判定</p>
+                <span>HaGRID / k-NN</span>
+              </div>
+              <ul id="hand-results" class="hand-results" aria-live="polite" aria-label="両手の判定結果" data-aria="resultAria">
+                <li class="empty-result" data-text="noHands">手を検出していません</li>
+              </ul>
+            </aside>
           </div>
           <div class="camera-toolbar">
             <button class="camera-button" id="camera-button" type="button" aria-pressed="false" data-text="startCamera">カメラを開始</button>
             <p class="camera-status" id="camera-status" role="status" aria-live="polite" data-text="cameraIdle">カメラは停止しています。</p>
           </div>
-          <div class="result-strip">
-            <p class="result-label" data-text="currentResults">現在の判定</p>
-            <ul id="hand-results" class="hand-results" aria-live="polite" aria-label="両手の判定結果" data-aria="resultAria">
-              <li class="empty-result" data-text="noHands">手を検出していません</li>
-            </ul>
-          </div>
         </div>
 
         <figure class="gesture-guide">
-          <img src="/handshape/supported-handshapes.svg" width="1200" height="720" alt="MediaPipeで判定できる7種類のジェスチャー一覧" data-alt="supportedAlt" />
+          <img src="/handshape/supported-handshapes.svg" width="1200" height="720" alt="HaGRIDの公開画像から学習した7種類のジェスチャー一覧" data-alt="supportedAlt" />
           <figcaption>
-            <strong data-text="supportedTitle">判定できる手形</strong>
-            <span data-text="supportedCaption">左右それぞれについて、最も近い標準ジェスチャーを表示します。</span>
+            <strong data-text="supportedTitle">学習した手形</strong>
+            <span data-text="supportedCaption">HaGRIDの公開画像から、7種類と「該当なし」を学習しています。</span>
           </figcaption>
         </figure>
       </section>
 
       <aside class="model-note">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 10v6M12 7h.01" /></svg>
-        <p data-text="modelNote">このデモはMediaPipeの学習済み7ジェスチャーモデルを使用します。卒業研究の59クラス分類器ではなく、手話を翻訳するものではありません。</p>
+        <p id="model-note-copy" data-text="modelNote">HaGRIDの公開画像から抽出したランドマークで学習した軽量モデルです。元画像はサイトに含みません。卒業研究の59クラス分類器ではなく、手話を翻訳するものではありません。</p>
       </aside>
 
       <p class="repository-row">

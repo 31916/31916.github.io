@@ -21,7 +21,7 @@
       "type": "研究",
       "tech": "JavaScript / MediaPipe",
       "title": "日本手話の手形認識",
-      "description": "MediaPipeの学習済みモデルで両手を同時検出し、標準7手形を登録なしで判定するブラウザデモです。",
+      "description": "HaGRIDの公開画像から学習した軽量モデルで両手を同時検出し、7手形を判定するブラウザデモです。",
       "href": "/handshape/",
       "image": {
         "src": "/assets/art/handshape.svg",
