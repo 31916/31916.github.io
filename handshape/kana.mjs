@@ -26,5 +26,9 @@ export function classifyKana(landmarks, aspect) {
   const ranked = poses.map(([key, pose]) => ({
     key, error: Math.min(distance(hand, pose, 1), distance(hand, pose, -1)),
   })).sort((a, b) => a.error - b.error);
-  return ranked[0].error < 0.48 && ranked[1].error - ranked[0].error > 0.08 ? ranked[0].key : null;
+  const [nearest, runnerUp] = ranked;
+  if (!(nearest.error < 0.48 && runnerUp.error - nearest.error > 0.08)) return null;
+  // A normalized match score: penalize both distance and ambiguous neighbors.
+  const score = (1 - nearest.error / runnerUp.error) * (1 - nearest.error / 0.48);
+  return { categoryName: kana[nearest.key], score };
 }

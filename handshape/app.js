@@ -1,6 +1,6 @@
-import { normalizeHandResults, sortHandResults } from "./gesture-utils.mjs";
+import { getHandedness, normalizeHandResults } from "./gesture-utils.mjs";
 
-import { classifyKana, kana } from "./kana.mjs";
+import { classifyKana } from "./kana.mjs?v=20261208-hands";
 
 const MEDIAPIPE_VERSION = "1.3.0";
 const MEDIAPIPE_MODULE = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}/+esm`;
@@ -19,8 +19,10 @@ const CONNECTIONS = [
 
 const COPY = {
   ja: {
+    missing: "未検出",
+    confidence: "信頼度",
     title: "手形認識",
-    lead: "実写の見本で日本手話の指文字を練習できます。カメラ映像の判定は端末内で行います。",
+    lead: "左右の手形と信頼度を表示します。カメラ映像の判定は端末内で行います。",
     workspaceLabel: "ジェスチャー認識デモ",
     cameraPrompt: "カメラを開始すると、手の骨格と判定結果が表示されます。",
     startCamera: "カメラを開始",
@@ -68,8 +70,10 @@ const COPY = {
     },
   },
   en: {
+    missing: "Not detected",
+    confidence: "Confidence",
     title: "Handshape recognition",
-    lead: "Practice Japanese fingerspelling with photo examples. Camera recognition runs on your device.",
+    lead: "See each hand’s recognized shape and confidence. Camera recognition runs on your device.",
     workspaceLabel: "Gesture recognition demo",
     cameraPrompt: "Start the camera to show both hand skeletons and recognition results.",
     startCamera: "Start camera",
@@ -117,8 +121,10 @@ const COPY = {
     },
   },
   de: {
+    missing: "Nicht erkannt",
+    confidence: "Konfidenz",
     title: "Handformerkennung",
-    lead: "Übe das japanische Fingeralphabet mit Fotos. Die Kameraerkennung läuft auf deinem Gerät.",
+    lead: "Erkannte Handformen und Konfidenz für jede Hand. Die Kameraerkennung läuft auf deinem Gerät.",
     workspaceLabel: "Demo zur Gestenerkennung",
     cameraPrompt: "Starte die Kamera, um beide Handskelette und Ergebnisse anzuzeigen.",
     startCamera: "Kamera starten",
@@ -355,67 +361,39 @@ function stabilizeHands(hands) {
   return stabilized;
 }
 
-function renderResults(hands) {
-  handResults.replaceChildren();
-  if (!hands.length) {
-    const item = document.createElement("li");
-    item.className = "empty-result";
-    item.textContent = copy().noHands;
-    handResults.append(item);
-    return;
-  }
-
-  sortHandResults(hands).forEach((hand) => {
-    const item = document.createElement("li");
-    item.className = "hand-result";
-    const side = document.createElement("span");
-    side.textContent = hand.handedness === "Left" ? copy().left : hand.handedness === "Right" ? copy().right : copy().unknownHand;
-    const gesture = document.createElement("strong");
-    gesture.textContent = copy().gestures[hand.categoryName] || copy().notRecognized;
-    item.append(side, gesture);
-    if (hand.categoryName !== "None") {
-      const score = document.createElement("small");
-      score.textContent = `${Math.round(hand.score * 100)}%`;
-      item.append(score);
-    }
-    handResults.append(item);
-  });
-}
-
 const mode = document.querySelector("#practice-mode");
-const nextKana = document.querySelector("#next-kana");
-const feedback = document.querySelector("#kana-feedback");
-const targets = Object.keys(kana);
-let targetIndex = 0;
-let matchingSince = null;
-let solved = false;
-
-function showKana(detail = "") {
-  const message = `お題「${kana[targets[targetIndex]]}」　${detail}`.trim();
-  if (feedback.textContent !== message) feedback.textContent = message;
-}
-
-function resetRound() {
-  document.querySelector("#target-photo").src = `/handshape/photos/${targets[targetIndex]}-jsl-yubimoji.png`;
-  matchingSince = null;
-  solved = false;
-  showKana();
-}
-
-nextKana.addEventListener("click", () => {
-  targetIndex = (targetIndex + 1) % targets.length;
-  resetRound();
+const resultRows = ["Left", "Right"].map(side => {
+  const row = document.createElement("li");
+  row.className = "hand-result";
+  const label = document.createElement("span");
+  const shape = document.createElement("strong");
+  const confidence = document.createElement("small");
+  row.append(label, shape, confidence);
+  return { side, row, label, shape, confidence };
 });
+handResults.replaceChildren(...resultRows.map(entry => entry.row));
+
+function renderResults(hands) {
+  const strings = copy();
+  for (const { side, label, shape, confidence } of resultRows) {
+    const hand = hands.find(entry => entry.handedness === side);
+    const name = hand?.categoryName;
+    const accepted = name && name !== "None";
+    const value = accepted ? `${Math.round(hand.score * 100)}%` : "—";
+    label.textContent = side === "Left" ? strings.left : strings.right;
+    shape.textContent = hand ? (strings.gestures[name] || name) : strings.missing;
+    confidence.textContent = `${strings.confidence} ${value}`;
+  }
+}
 
 mode.addEventListener("change", () => {
-  const practicing = mode.value === "kana";
-  document.querySelector("#kana-guide").hidden = !practicing;
-  document.querySelector("#gesture-guide").hidden = practicing;
-  document.querySelector("#target-photo").hidden = !practicing;
-  handResults.hidden = practicing;
-  feedback.hidden = nextKana.hidden = !practicing;
-  document.querySelector("#method-label").textContent = practicing ? "指文字" : "HaGRID / k-NN";
-  resetRound();
+  const isKana = mode.value === "kana";
+  document.querySelector("#kana-guide").hidden = !isKana;
+  document.querySelector("#gesture-guide").hidden = isKana;
+  document.querySelector("#method-label").textContent = isKana ? "指文字" : "HaGRID / k-NN";
+  histories.clear();
+  lastHands = [];
+  renderResults(lastHands);
 });
 
 const detail = document.querySelector("#kana-detail");
@@ -425,12 +403,6 @@ document.querySelector(".syllabary").addEventListener("click", event => {
   event.preventDefault();
   document.querySelector("#detail-kana").textContent = `指文字「${item.dataset.kana}」`;
   document.querySelector("#detail-photo").src = item.href;
-  const source = document.querySelector("#detail-source");
-  source.href = item.dataset.source;
-  source.textContent = item.dataset.author;
-  const license = document.querySelector("#detail-license");
-  license.href = item.dataset.licenseUrl;
-  license.textContent = item.dataset.license;
   const motions = {
     "の": "人差し指で「ノ」を書きます。",
     "も": "親指と人差し指を合わせます。",
@@ -442,18 +414,24 @@ document.querySelector(".syllabary").addEventListener("click", event => {
   detail.showModal();
 });
 
-function checkAnswer(result, now) {
-  if (solved) return;
-  const hands = result.landmarks;
-  const guess = hands.length === 1 ? classifyKana(hands[0], video.videoWidth / video.videoHeight) : null;
-  if (guess === targets[targetIndex]) {
-    matchingSince ??= now;
-    solved = now - matchingSince >= 550;
-    showKana(solved ? "正解！ 次のお題に進めます。" : "そのまま…");
-  } else {
-    matchingSince = null;
-    showKana(guess ? `判定「${kana[guess]}」` : hands.length === 1 ? "見本と手の向きを合わせてください。" : "片手を映してください。");
+function classifyFrame(result) {
+  const hands = mode.value === "gesture" ? normalizeHandResults(result, classifier)
+    : result.landmarks.map((points, index) => ({
+      index,
+      handedness: getHandedness(result, index),
+      ...(classifyKana(points, video.videoWidth / video.videoHeight) || { categoryName: "None", score: 0 }),
+    }));
+  // Resolve duplicate laterality predictions before adding a frame to either history.
+  const labels = result.handedness ?? result.handednesses ?? [];
+  hands.sort((a, b) => (labels[b.index]?.[0]?.score ?? 0) - (labels[a.index]?.[0]?.score ?? 0));
+  const sides = new Set();
+  const assigned = [];
+  for (const hand of hands) {
+    if (hand.handedness === "Unknown" || sides.has(hand.handedness)) continue;
+    sides.add(hand.handedness);
+    assigned.push(hand);
   }
+  return stabilizeHands(assigned);
 }
 
 function recognizeFrame() {
@@ -462,11 +440,8 @@ function recognizeFrame() {
     lastVideoTime = video.currentTime;
     try {
       const result = landmarker.detectForVideo(video, performance.now());
-      if (mode.value === "kana") checkAnswer(result, performance.now());
-      else {
-        lastHands = stabilizeHands(normalizeHandResults(result, classifier));
-        renderResults(lastHands);
-      }
+      lastHands = classifyFrame(result);
+      renderResults(lastHands);
       drawResults(result);
     } catch (error) {
       console.error("Gesture recognition failed", error);
@@ -528,7 +503,6 @@ function stopCamera() {
   placeholder.hidden = false;
   context.clearRect(0, 0, canvas.width, canvas.height);
   histories.clear();
-  resetRound();
   lastHands = [];
   renderResults(lastHands);
   cameraButton.textContent = copy().startCamera;
