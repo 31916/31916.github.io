@@ -64,6 +64,7 @@ PUBLIC = (
     "about/index.html", "resume/index.html", "projects/index.html", "posts/index.html", "posts/discord-role-bot/index.html", "hobbies/index.html",
     "handshape/index.html", "handshape/style.css", "handshape/app.js", "handshape/gesture-utils.mjs", "handshape/hagrid-landmark-model.json", "handshape/supported-handshapes.svg",
     "handshape/figures/recognition-flow.svg", "handshape/figures/reported-overall-accuracy.svg", "handshape/figures/orientation-confusions.png",
+    *(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "handshape/kana-guide").glob("*.webp"))),
     "handshape/kana.mjs", "handshape/kana-references.mjs",
     *(f"handshape/photos/{letter}-jsl-yubimoji.png" for letter in "AIUEO"),
     "handshape/manifest.webmanifest", "handshape/service-worker.js",

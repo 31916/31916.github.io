@@ -409,11 +409,37 @@ nextKana.addEventListener("click", () => {
 
 mode.addEventListener("change", () => {
   const practicing = mode.value === "kana";
+  document.querySelector("#kana-guide").hidden = !practicing;
+  document.querySelector("#gesture-guide").hidden = practicing;
   document.querySelector("#target-photo").hidden = !practicing;
   handResults.hidden = practicing;
   feedback.hidden = nextKana.hidden = !practicing;
   document.querySelector("#method-label").textContent = practicing ? "指文字" : "HaGRID / k-NN";
   resetRound();
+});
+
+const detail = document.querySelector("#kana-detail");
+document.querySelector(".syllabary").addEventListener("click", event => {
+  const item = event.target.closest("a[data-kana]");
+  if (!item || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  document.querySelector("#detail-kana").textContent = `指文字「${item.dataset.kana}」`;
+  document.querySelector("#detail-photo").src = item.href;
+  const source = document.querySelector("#detail-source");
+  source.href = item.dataset.source;
+  source.textContent = item.dataset.author;
+  const license = document.querySelector("#detail-license");
+  license.href = item.dataset.licenseUrl;
+  license.textContent = item.dataset.license;
+  const motions = {
+    "の": "人差し指で「ノ」を書きます。",
+    "も": "親指と人差し指を合わせます。",
+    "り": "人差し指と中指をそろえて「リ」を書きます。",
+    "を": "「お」の手形を手前に引きます。",
+    "ん": "人差し指で「ン」を書きます。",
+  };
+  document.querySelector("#detail-motion").textContent = motions[item.dataset.kana] || "";
+  detail.showModal();
 });
 
 function checkAnswer(result, now) {
