@@ -46,8 +46,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 ::selection { background: var(--mist); }
 .shell { width: min(var(--width), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
 @media screen {
-  [data-fluid-layout] .shell { inline-size: calc(100% - 2 * var(--gutter)); }
+  [data-fluid-layout] .shell { inline-size: min(var(--layout-width, 100%), calc(100% - 2 * var(--gutter))); }
 }
+.catalog-toolbar { display: contents; }
 :is(.hobby-disclosure, .resume-disclosure) > summary {
   display: flex;
   align-items: center;

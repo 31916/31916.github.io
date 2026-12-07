@@ -22,13 +22,14 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400..600&family=Noto+Sans+JP:wght@400..600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/styles.css?v=20261207-fluid-layout" />
-    <link rel="stylesheet" href="/css/resume.css?v=20261207-fluid-layout" />
+    <link rel="stylesheet" href="/css/styles.css?v=20261207-composition" />
+    <link rel="stylesheet" href="/css/resume.css?v=20261207-composition" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
-    <script src="/js/scripts.js?v=20261121-clean-urls" defer></script>
+    <script src="/js/scripts.js?v=20261207-layout-scope" defer></script>
     <script src="/js/i18n.js?v=20261121-clean-urls" defer></script>
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
+    <link rel="stylesheet" href="/css/layout.css?v=20261207-composition" />
   </head>
   <body data-fluid-layout>
     <a class="skip-link" href="#main">本文へ移動</a>
@@ -63,8 +64,9 @@
       </div>
     </header>
     <main id="main" class="shell resume-page">
-      <h1 class="sr-only">履歴書</h1>
+      <h1 class="sr-only page-heading">履歴書</h1>
       <div class="resume-content">
+        <div class="resume-group">
         <section
           class="resume-section"
           id="experience"
@@ -136,6 +138,8 @@
             </li>
           </ol>
         </details>
+        </div>
+        <div class="resume-group">
         <section
           class="resume-section"
           id="languages"
@@ -171,6 +175,7 @@
             </li>
           </ul>
         </section>
+        </div>
         <section
           class="resume-section"
           id="tech-stack"

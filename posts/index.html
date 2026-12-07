@@ -16,13 +16,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400..600&family=Noto+Sans+JP:wght@400..600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/styles.css?v=20261207-fluid-layout" />
+    <link rel="stylesheet" href="/css/styles.css?v=20261207-composition" />
     <link rel="stylesheet" href="/css/projects.css?v=20261124-cleanup" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
-    <script src="/js/scripts.js?v=20261121-clean-urls" defer></script>
+    <script src="/js/scripts.js?v=20261207-layout-scope" defer></script>
     <script src="/js/i18n.js?v=20261121-clean-urls" defer></script>
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
+    <link rel="stylesheet" href="/css/layout.css?v=20261207-composition" />
   </head>
   <body data-fluid-layout>
     <a class="skip-link" href="#main">本文へ移動</a>
@@ -57,7 +58,8 @@
       </div>
     </header>
     <main id="main" class="shell posts-page">
-      <h1 class="sr-only">投稿</h1>
+      <div class="catalog-toolbar">
+      <h1 class="sr-only page-heading">投稿</h1>
       <div class="filter-bar" role="group" aria-label="投稿を絞り込む">
         <!-- post-filters:start -->
 <button data-filter="all" type="button" aria-pressed="true">すべて</button>
@@ -65,6 +67,7 @@
 <button data-filter="languages" type="button" aria-pressed="false"><span>言語</span><span>（0）</span></button>
 <button data-filter="qualifications" type="button" aria-pressed="false"><span>資格</span><span>（0）</span></button>
 <!-- post-filters:end -->
+      </div>
       </div>
       <p class="sr-only" role="status" aria-live="polite" id="filter-result" data-i18n-dynamic>1件の投稿を表示</p>
       <section class="page-content" aria-label="投稿の一覧">

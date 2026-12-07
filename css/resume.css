@@ -5,10 +5,10 @@
   max-width: 61.25rem;
   padding-bottom: 5.125rem;
 }
-@media screen and (min-width: 75rem) {
-  [data-fluid-layout] .resume-content { max-width: none; }
-}
-.resume-section + .resume-section {
+.resume-group { display: contents; }
+.resume-section + .resume-section,
+.resume-group + .resume-group > .resume-section:first-child,
+.resume-group + .resume-section {
   margin-top: 4rem;
 }
 .resume-section-heading {
@@ -175,7 +175,9 @@ html:lang(de) .qualification-entry > a {
   .resume-content {
     padding-bottom: 3.375rem;
   }
-  .resume-section + .resume-section {
+  .resume-section + .resume-section,
+  .resume-group + .resume-group > .resume-section:first-child,
+  .resume-group + .resume-section {
     margin-top: 2.75rem;
   }
   .resume-section-heading {

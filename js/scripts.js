@@ -1,5 +1,7 @@
 "use strict";
 
+if (window.self !== window.top) document.body.removeAttribute("data-fluid-layout");
+
 const pageAliases = {
   "/IMELayoutRouter/": "/ime/",
   "/IMELayoutRouter/en.html": "/ime/en/",

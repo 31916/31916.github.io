@@ -7,7 +7,9 @@
   grid-template-columns: 12.5rem minmax(0, 1fr);
   gap: 2.5rem;
 }
-.hobby-section + .hobby-section {
+.hobby-interests { display: contents; }
+.hobby-section + .hobby-section,
+.hobby-interests > .hobby-section:first-child {
   margin-top: 3.25rem;
   padding-top: 2.25rem;
   border-top: 0.0625rem solid var(--line);
@@ -209,7 +211,8 @@ html:lang(de) .hobby-section-content {
     font-size: 1.375rem;
     line-height: 1.5;
   }
-  .hobby-section + .hobby-section {
+  .hobby-section + .hobby-section,
+  .hobby-interests > .hobby-section:first-child {
     margin-top: 2.25rem;
     padding-top: 1.75rem;
   }
