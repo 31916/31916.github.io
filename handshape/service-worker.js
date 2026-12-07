@@ -1,10 +1,13 @@
 "use strict";
 
-const CACHE = "handshape-shell-v5";
+const CACHE = "handshape-shell-v6";
 const SHELL = [
   "/handshape/",
-  "/handshape/style.css?v=20261207-article",
-  "/handshape/app.js?v=20261207-article",
+  "/handshape/style.css?v=20261208-kana",
+  "/handshape/app.js?v=20261208-kana",
+  "/handshape/kana.mjs",
+  "/handshape/kana-references.mjs",
+  ...Array.from("AIUEO", key => `/handshape/photos/${key}-jsl-yubimoji.png`),
   "/handshape/gesture-utils.mjs",
   "/handshape/hagrid-landmark-model.json",
   "/handshape/supported-handshapes.svg",

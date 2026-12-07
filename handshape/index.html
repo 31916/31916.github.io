@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5efe1" />
     <title>手形認識 — Harry / 31916</title>
-    <meta name="description" content="HaGRIDの公開画像から学習したモデルで両手を同時検出し、7種類のジェスチャーを判定するブラウザデモ。" />
+    <meta name="description" content="実写の見本を見ながら、日本手話の指文字「あ・い・う・え・お」をカメラで練習できます。" />
     <meta name="author" content="31916" />
     <meta property="og:title" content="手形認識 — Harry / 31916" />
-    <meta property="og:description" content="HaGRIDの公開画像から学習したモデルで両手を同時検出し、7種類のジェスチャーを判定するブラウザデモ。" />
+    <meta property="og:description" content="実写の見本を見ながら、日本手話の指文字「あ・い・う・え・お」をカメラで練習できます。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://31916.ch/handshape/" />
     <meta property="og:image" content="https://31916.ch/handshape/supported-handshapes.svg" />
@@ -26,10 +26,10 @@
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
-    <link rel="stylesheet" href="/handshape/style.css?v=20261207-article" />
+    <link rel="stylesheet" href="/handshape/style.css?v=20261208-kana" />
     <script src="/js/scripts.js?v=20261121-clean-urls" defer></script>
     <script src="/js/i18n.js?v=20261121-clean-urls" defer></script>
-    <script type="module" src="/handshape/app.js?v=20261207-article"></script>
+    <script type="module" src="/handshape/app.js?v=20261208-kana"></script>
   </head>
   <body data-fluid-layout>
     <a class="skip-link" href="#main">本文へ移動</a>
@@ -55,10 +55,21 @@
       <header class="guide-hero">
         <h1 data-text="title">手形認識</h1>
         <p class="guide-eyebrow">JavaScript / MediaPipe</p>
-        <p class="guide-summary" data-text="lead">カメラに両手を映すと、公開画像から学習したモデルが左右それぞれの手形を判定します。</p>
+        <p class="guide-summary" data-text="lead">実写の見本で日本手話の指文字を練習できます。カメラ映像の判定は端末内で行います。</p>
       </header>
 
       <section class="recognition-workspace" aria-label="ジェスチャー認識デモ" data-aria="workspaceLabel">
+        <div class="kana-guide">
+          <h2>指文字であいうえお</h2>
+          <p>写真を見ながら、左右どちらかの手でお題の文字を作ってみましょう。指先までカメラに映して、同じ形を少し保つと正解です。</p>
+          <div class="kana-photos"><figure><img src="/handshape/photos/A-jsl-yubimoji.png" width="320" height="240" alt="日本手話の指文字「あ」の手形" /><figcaption><strong>あ</strong> <a href="https://commons.wikimedia.org/wiki/File:A-jsl-yubimoji.png">写真の出典</a></figcaption></figure>
+<figure><img src="/handshape/photos/I-jsl-yubimoji.png" width="320" height="240" alt="日本手話の指文字「い」の手形" /><figcaption><strong>い</strong> <a href="https://commons.wikimedia.org/wiki/File:I-jsl-yubimoji.png">写真の出典</a></figcaption></figure>
+<figure><img src="/handshape/photos/U-jsl-yubimoji.png" width="320" height="240" alt="日本手話の指文字「う」の手形" /><figcaption><strong>う</strong> <a href="https://commons.wikimedia.org/wiki/File:U-jsl-yubimoji.png">写真の出典</a></figcaption></figure>
+<figure><img src="/handshape/photos/E-jsl-yubimoji.png" width="320" height="240" alt="日本手話の指文字「え」の手形" /><figcaption><strong>え</strong> <a href="https://commons.wikimedia.org/wiki/File:E-jsl-yubimoji.png">写真の出典</a></figcaption></figure>
+<figure><img src="/handshape/photos/O-jsl-yubimoji.png" width="320" height="240" alt="日本手話の指文字「お」の手形" /><figcaption><strong>お</strong> <a href="https://commons.wikimedia.org/wiki/File:O-jsl-yubimoji.png">写真の出典</a></figcaption></figure>
+</div>
+          <small>撮影：Nesnad（Wikimedia Commons）／ <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small>
+        </div>
         <div class="camera-panel">
           <div class="camera-stage" data-camera-stage>
             <video id="camera" autoplay muted playsinline></video>
@@ -74,14 +85,18 @@
             <aside class="result-hud" aria-labelledby="result-heading">
               <div class="result-heading-row">
                 <p id="result-heading" class="result-label" data-text="currentResults">現在の判定</p>
-                <span>HaGRID / k-NN</span>
+                <span id="method-label">指文字</span>
               </div>
-              <ul id="hand-results" class="hand-results" aria-live="polite" aria-label="両手の判定結果" data-aria="resultAria">
+              <img id="target-photo" width="80" height="60" src="/handshape/photos/A-jsl-yubimoji.png" alt="" />
+              <p id="kana-feedback" role="status">お題「あ」</p>
+              <ul hidden id="hand-results" class="hand-results" aria-live="polite" aria-label="両手の判定結果" data-aria="resultAria">
                 <li class="empty-result" data-text="noHands">手を検出していません</li>
               </ul>
             </aside>
           </div>
           <div class="camera-toolbar">
+            <label>遊び方 <select id="practice-mode"><option value="kana">指文字のお題</option><option value="gesture">両手のジェスチャー認識</option></select></label>
+            <button id="next-kana" class="camera-button" type="button">次のお題</button>
             <button class="camera-button" id="camera-button" type="button" aria-pressed="false" data-text="startCamera">カメラを開始</button>
             <p class="camera-status" id="camera-status" role="status" aria-live="polite" data-text="cameraIdle">カメラは停止しています。</p>
           </div>
@@ -98,40 +113,151 @@
           <p id="model-note-copy" data-text="modelNote">HaGRIDの公開画像から抽出したランドマークで学習した軽量モデルです。元画像はサイトに含みません。卒業研究の59クラス分類器ではなく、手話を翻訳するものではありません。</p>
         </aside>
 
-        <section id="research" class="guide-section handshape-research" aria-labelledby="research-title">
-          <h2 id="research-title" data-text="researchTitle">骨格推定と機械学習による日本手話の手形認識</h2>
-          <p data-text="researchIntro">日本手話に現れる59種類の静止した手形を対象に、手の関節角度から形を分類し、左右や向きが認識にどう影響するかを調べました。手形から手話単語を検索する仕組みへの応用を想定しています。</p>
-
-          <h3 id="research-results-title" data-text="researchResults">卒業論文・最終発表の結果</h3>
-          <table class="guide-table" aria-labelledby="research-results-title" aria-describedby="research-result-note">
-            <thead>
-              <tr>
-                <th scope="col" data-text="researchCondition">評価条件</th>
-                <th scope="col" data-text="researchAccuracy">報告正解率</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row" data-text="researchSeparate">左右を別のラベルとして採点</th>
-                <td>44.25%</td>
-              </tr>
-              <tr>
-                <th scope="row" data-text="researchCombined">同じ手形なら左右を問わず正解</th>
-                <td>75.09%</td>
-              </tr>
-            </tbody>
-          </table>
-          <p id="research-result-note" class="guide-note" data-text="researchResultNote">この差は、左右の取り違えを誤りに数えるかどうかで生じます。数値は卒業論文と最終発表で報告されたものです。</p>
-
-          <h3 data-text="researchMethod">実験方法</h3>
-          <p data-text="researchMethodCopy">10名の手形を撮影しました。研究資料に記載されたデータ規模は約6,000標本です。MediaPipeで手の21点を推定し、20個の関節角度を全結合ニューラルネットワークに入力しました。5分割交差検証では学習用と評価用のデータを参加者ごとに分けました。</p>
-
-          <h3 data-text="researchErrors">誤認識と今後の課題</h3>
-          <p data-text="researchErrorsCopy">左右を区別しない場合、ア型は99.00%、握り拳平は20.00%、Q型は25.00%でした。手の向きだけが異なる形や、指が隠れる姿勢では誤認識が見られました。手の向きを表す特徴や、動きの情報を取り入れることが今後の課題です。</p>
-
-          <p>
-            <a href="https://github.com/31916/syukei_recognize#readme" target="_blank" rel="noopener noreferrer" data-text="repositoryLink">研究の詳細と出典をGitHubで見る</a>
-          </p>
+        <section id="research" lang="ja" class="guide-section handshape-research" aria-labelledby="research-title">
+<h2 id="research-title">syukei_recognize</h2>
+<h3>骨格推定と機械学習を用いた日本手話の手形認識</h3>
+<p><strong>Japanese Sign Language Handshape Recognition with Landmark Estimation and Machine Learning</strong></p>
+<p>北川 温人 · 三浦研究室 · 高専卒業研究</p>
+<p><a href="https://github.com/31916/syukei_recognize/blob/main/docs/research.md">研究の詳細</a> · <a href="https://github.com/31916/syukei_recognize/blob/main/docs/labels.md">ラベル一覧</a> · <a href="https://github.com/31916/syukei_recognize/blob/main/docs/usage.md">実行手順</a> · <a href="https://github.com/31916/syukei_recognize/blob/main/docs/data-format.md">データ形式</a> · <a href="https://github.com/31916/syukei_recognize/blob/main/docs/sources.md">出典</a></p>
+<p>日本手話の手形59種類を対象に、撮影動画から手のランドマークを推定し、関節角度を用いたニューラルネットワークで分類する研究です。被験者10名からデータを収集し、被験者単位の5分割交差検証で、左右の区別と手の向きが認識に与える影響を調べました。</p>
+<p>本リポジトリには、研究コード、卒業論文・発表資料に基づく説明、報告結果の表とグラフを収録しています。旧名は <code>matura_arbeit</code> です。撮影動画、学習用の全標本、学習済みモデルは同梱していません。</p>
+<h3>主要な結果</h3>
+<table class="guide-table">
+<thead>
+<tr>
+<th scope="col">評価条件</th>
+<th scope="col" style="text-align:right">研究時の報告正解率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>右手と左手を区別する</td>
+<td style="text-align:right"><strong>44.25%</strong></td>
+</tr>
+<tr>
+<td>右手と左手を区別しない</td>
+<td style="text-align:right"><strong>75.09%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><img src="/handshape/figures/reported-overall-accuracy.svg" alt="左右を区別した場合44.25%、区別しない場合75.09%という研究時の報告正解率" /></p>
+<p><strong>図1. 卒業論文と最終発表で報告された正解率。</strong> 出典：卒業論文「評価実施」「まとめ」、最終発表スライド9・11。<a href="https://github.com/31916/syukei_recognize/blob/main/docs/sources.md#%E8%A1%A8%E3%81%A8%E3%82%B0%E3%83%A9%E3%83%95">出典の対応</a> · <a href="https://github.com/31916/syukei_recognize/blob/main/docs/tables/reported-overall-accuracy.csv">数値のCSV</a> · <a href="https://github.com/31916/syukei_recognize/blob/main/docs/figures/reported-overall-accuracy.png">PNG版</a></p>
+<p>左右の条件を変えると、正解とみなすラベルも変わります。この比較はモデル改良による精度向上を示すものではありません。また、数値は資料からの転記であり、現在のコードを再実行した測定値ではありません。集計方法や入力特徴量には<a href="https://github.com/31916/syukei_recognize/blob/main/docs/sources.md#implementation-differences">資料と実装の相違</a>があります。</p>
+<h3>研究の位置付け</h3>
+<p>手形は手話に現れる手の形と向きに関わる要素です。本研究では、手の形から手話単語を検索する竹村茂『手話・日本語大辞典』の分類を参照しました。指文字に加えて、握り拳の向きや、指文字だけでは表せない手指形状を含む59種類を扱います。出典：卒業論文「手形」「目的」、<a href="https://github.com/31916/syukei_recognize/blob/main/docs/sources.md#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE">参考文献</a>。</p>
+<p>研究の目的は、手形のデータセットを作り、骨格推定と機械学習による分類を評価することです。将来的には手話単語・文中での手形認識や、手形からの単語検索への応用を想定しています。現在のコードが扱う範囲は、静止した手形のフレーム単位の分類です。</p>
+<h3>データと実験条件</h3>
+<table class="guide-table">
+<thead>
+<tr>
+<th scope="col">項目</th>
+<th scope="col">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>被験者</td>
+<td>10名（t1〜t10）</td>
+</tr>
+<tr>
+<td>研究対象</td>
+<td>59種類の手形</td>
+</tr>
+<tr>
+<td>撮影対象</td>
+<td>59手形＋指文字「け・ち・つ・へ」＝63種類</td>
+</tr>
+<tr>
+<td>収録条件</td>
+<td>白い背景、赤いジャージ、カメラとの距離1.5 m、高さ1.3 m、各ポーズ2秒以上静止</td>
+</tr>
+<tr>
+<td>報告データ規模</td>
+<td>約6,000標本。59種類×左右2×10名×5フレームの想定規模は5,900</td>
+</tr>
+<tr>
+<td>特徴抽出</td>
+<td>各手21点のランドマーク、20個の関節角度、左右・方向情報を保存</td>
+</tr>
+<tr>
+<td>分類器</td>
+<td>全結合層128 → 256 → 256 → 128、Batch Normalization、ReLU、Dropout、Softmax</td>
+</tr>
+<tr>
+<td>学習条件</td>
+<td>Adam、バッチサイズ16、最大100エポック、Early Stopping の patience 30</td>
+</tr>
+<tr>
+<td>評価</td>
+<td>被験者単位の5分割交差検証</td>
+</tr>
+</tbody>
+</table>
+<p>出典：卒業論文「データセット作成」「認識モデル作成」「評価設計」、スライド5〜8。最終採用標本数や被験者ごとの内訳は未確認です。<a href="https://github.com/31916/syukei_recognize/blob/main/docs/research.md">実験条件・数式・評価方法の詳細</a> · <a href="https://github.com/31916/syukei_recognize/blob/main/docs/labels.md">全63ラベルと採用区分</a></p>
+<p>現行コードのモデル入力は <strong>20個の角度のみ</strong>です。<code>yaw</code> と <code>rl</code> は保存しますが入力に含めません。出力クラス数は左右を含む実際のラベル数から決まり、59手形の左右が揃えば118クラスになります。</p>
+<h3>誤認識から分かった課題</h3>
+<p>論文では、同じ手形の左右の取り違えに加え、手の向きだけが異なる類似手形や、カメラ方向を向いて指が隠れる手形で誤認識が見られました。</p>
+<p><img loading="lazy" src="/handshape/figures/orientation-confusions.png" alt="マ型とミ型、一型と人差指下の手の向きとランドマークを比較した論文の図" /></p>
+<p><strong>図2. 手の向きが異なる類似手形。</strong> 卒業論文 図10を原画像のまま掲載。左側は30（マ型）と31（ミ型）、右側は45（一型）と44（人差指下）の比較で、<code>r</code> / <code>l</code> は右手 / 左手です。</p>
+<p>左右をまとめた報告結果でも、01（ア型）は99.00%である一方、52（握り拳平）は20.00%、61（Q型）は25.00%でした。角度だけでは捉えにくい向きの違いや、骨格推定誤差への対処が課題です。<a href="https://github.com/31916/syukei_recognize/blob/main/docs/research.md#%E5%A0%B1%E5%91%8A%E3%81%95%E3%82%8C%E3%81%9F%E8%AA%8D%E8%AD%98%E7%B5%90%E6%9E%9C">ラベル別の結果表・グラフと考察</a></p>
+<h3>コードの構成</h3>
+<a class="research-flow" href="/handshape/figures/recognition-flow.svg"><img src="/handshape/figures/recognition-flow.svg" width="936" height="88" alt="ラベル付きMP4 → ランドマーク・20角度の抽出 → 被験者単位の学習 → 保存した検証標本の評価 → 左右をまとめた集計" /></a>
+<table class="guide-table">
+<thead>
+<tr>
+<th scope="col">ファイル</th>
+<th scope="col">役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/31916/syukei_recognize/blob/main/extract_hand_features.py">extract_hand_features.py</a></td>
+<td>動画から手の座標・角度・画像を抽出</td>
+</tr>
+<tr>
+<td><a href="https://github.com/31916/syukei_recognize/blob/main/training_utils.py">training_utils.py</a></td>
+<td>標本選択、JSON入出力、分類モデルの定義</td>
+</tr>
+<tr>
+<td><a href="https://github.com/31916/syukei_recognize/blob/main/train_cross_validation.py">train_cross_validation.py</a></td>
+<td>GroupKFold による学習と標本・分割情報の保存</td>
+</tr>
+<tr>
+<td><a href="https://github.com/31916/syukei_recognize/blob/main/evaluate_models.py">evaluate_models.py</a></td>
+<td>fold ごとの Top-10 確率とクラス別正解率</td>
+</tr>
+<tr>
+<td><a href="https://github.com/31916/syukei_recognize/blob/main/summarize_results.py">summarize_results.py</a></td>
+<td>左右を同一視した Top-1 正解率の集計</td>
+</tr>
+<tr>
+<td><a href="https://github.com/31916/syukei_recognize/blob/main/scripts/generate_research_figures.py">scripts/generate_research_figures.py</a></td>
+<td>転記した論文報告値からグラフを再描画</td>
+</tr>
+</tbody>
+</table>
+<p>学習・評価では同じ <code>selected_data.json</code> を使い、標本の選び直しによる行番号のずれを防ぎます。既存コードからの変更は<a href="https://github.com/31916/syukei_recognize/blob/main/docs/migration.md">移行メモ</a>にまとめています。</p>
+<h3>実行</h3>
+<p>Python 3.10〜3.12 と <a href="https://github.com/31916/syukei_recognize/blob/main/requirements.txt">requirements.txt</a> の依存ライブラリを使用します。仮想環境の準備、入力ファイルの命名、保存場所の指定は<a href="https://github.com/31916/syukei_recognize/blob/main/docs/usage.md">実行手順</a>を参照してください。</p>
+<p><code>data/video/</code> に <code>t1_01.mp4</code> のような動画を用意した後、次の順に実行します。</p>
+<pre><code class="language-sh">python extract_hand_features.py
+python train_cross_validation.py
+python evaluate_models.py
+python summarize_results.py
+</code></pre>
+<p>新しい実験では空のモデル・評価出力先を使用してください。標準の5分割には、有効な標本を持つ被験者が5名以上必要です。</p>
+<pre><code class="language-sh">python -m unittest discover -s tests -v
+</code></pre>
+<p>テストは人工データによる処理の接続と整合性を確認するものです。研究時の精度を再現するテストではありません。各 fold の検証データをモデル選択にも使うため、独立した最終テストによる性能ではない点にも注意してください。</p>
+<h3>研究資料と引用</h3>
+<ul>
+<li><a href="https://github.com/31916/syukei_recognize/blob/main/docs/research.md">研究の方法と結果</a>：特徴量の式、モデル、交差検証、結果表、誤認識の分析</li>
+<li><a href="https://github.com/31916/syukei_recognize/blob/main/docs/labels.md">ラベル一覧</a>：卒業論文 表1の全63ラベルと59手形への採用区分</li>
+<li><a href="https://github.com/31916/syukei_recognize/blob/main/docs/sources.md">出典と資料の対応</a>：原資料、図表の出典、資料と実装の相違、参考文献</li>
+<li><a href="https://github.com/31916/syukei_recognize/blob/main/CITATION.cff">引用情報</a>：著者とリポジトリのメタデータ</li>
+</ul>
+<p>報告結果を参照する場合は対応する論文の節・表を、コードを利用する場合はリポジトリと利用したコミットを記載してください。</p>
+<p><a href="https://github.com/31916/syukei_recognize/blob/main/README.md">GitHubでREADMEを読む</a></p>
         </section>
       </div>
     </main>

@@ -1,5 +1,7 @@
 import { normalizeHandResults, sortHandResults } from "./gesture-utils.mjs";
 
+import { classifyKana, kana } from "./kana.mjs";
+
 const MEDIAPIPE_VERSION = "1.3.0";
 const MEDIAPIPE_MODULE = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}/+esm`;
 const MEDIAPIPE_WASM = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}/wasm`;
@@ -18,15 +20,15 @@ const CONNECTIONS = [
 const COPY = {
   ja: {
     title: "手形認識",
-    lead: "カメラに両手を映すと、公開画像から学習したモデルが左右それぞれの手形を判定します。",
+    lead: "実写の見本で日本手話の指文字を練習できます。カメラ映像の判定は端末内で行います。",
     workspaceLabel: "ジェスチャー認識デモ",
-    cameraPrompt: "カメラを開始すると、両手の骨格と判定結果が表示されます。",
+    cameraPrompt: "カメラを開始すると、手の骨格と判定結果が表示されます。",
     startCamera: "カメラを開始",
     stopCamera: "カメラを停止",
     cameraIdle: "カメラは停止しています。",
     cameraLoading: "手検出器とHaGRID学習モデルを読み込んでいます。",
     cameraStarting: "カメラへの接続を待っています。",
-    cameraRunning: "両手をカメラに映してください。",
+    cameraRunning: "カメラで判定しています。",
     cameraUnsupported: "このブラウザーはカメラ入力に対応していません。",
     cameraDenied: "カメラを開始できませんでした。ブラウザーの権限設定を確認してください。",
     modelFailed: "認識モデルを読み込めませんでした。通信環境を確認してください。",
@@ -67,7 +69,7 @@ const COPY = {
   },
   en: {
     title: "Handshape recognition",
-    lead: "Show both hands to the camera and a model trained from public images will recognize each one.",
+    lead: "Practice Japanese fingerspelling with photo examples. Camera recognition runs on your device.",
     workspaceLabel: "Gesture recognition demo",
     cameraPrompt: "Start the camera to show both hand skeletons and recognition results.",
     startCamera: "Start camera",
@@ -75,7 +77,7 @@ const COPY = {
     cameraIdle: "The camera is stopped.",
     cameraLoading: "Loading the hand detector and HaGRID-trained model.",
     cameraStarting: "Waiting for the camera.",
-    cameraRunning: "Show both hands to the camera.",
+    cameraRunning: "Camera recognition is active.",
     cameraUnsupported: "This browser does not support camera input.",
     cameraDenied: "The camera could not start. Check your browser permission settings.",
     modelFailed: "The recognition model could not load. Check your connection.",
@@ -116,7 +118,7 @@ const COPY = {
   },
   de: {
     title: "Handformerkennung",
-    lead: "Zeige beide Hände in die Kamera; ein mit öffentlichen Bildern trainiertes Modell erkennt jede Hand.",
+    lead: "Übe das japanische Fingeralphabet mit Fotos. Die Kameraerkennung läuft auf deinem Gerät.",
     workspaceLabel: "Demo zur Gestenerkennung",
     cameraPrompt: "Starte die Kamera, um beide Handskelette und Ergebnisse anzuzeigen.",
     startCamera: "Kamera starten",
@@ -124,7 +126,7 @@ const COPY = {
     cameraIdle: "Die Kamera ist ausgeschaltet.",
     cameraLoading: "Handerkennung und HaGRID-Modell werden geladen.",
     cameraStarting: "Verbindung zur Kamera wird hergestellt.",
-    cameraRunning: "Zeige beide Hände in die Kamera.",
+    cameraRunning: "Die Kameraerkennung ist aktiv.",
     cameraUnsupported: "Dieser Browser unterstützt keinen Kamerazugriff.",
     cameraDenied: "Die Kamera konnte nicht gestartet werden. Prüfe die Browserberechtigungen.",
     modelFailed: "Das Erkennungsmodell konnte nicht geladen werden. Prüfe die Verbindung.",
@@ -380,14 +382,65 @@ function renderResults(hands) {
   });
 }
 
+const mode = document.querySelector("#practice-mode");
+const nextKana = document.querySelector("#next-kana");
+const feedback = document.querySelector("#kana-feedback");
+const targets = Object.keys(kana);
+let targetIndex = 0;
+let matchingSince = null;
+let solved = false;
+
+function showKana(detail = "") {
+  const message = `お題「${kana[targets[targetIndex]]}」　${detail}`.trim();
+  if (feedback.textContent !== message) feedback.textContent = message;
+}
+
+function resetRound() {
+  document.querySelector("#target-photo").src = `/handshape/photos/${targets[targetIndex]}-jsl-yubimoji.png`;
+  matchingSince = null;
+  solved = false;
+  showKana();
+}
+
+nextKana.addEventListener("click", () => {
+  targetIndex = (targetIndex + 1) % targets.length;
+  resetRound();
+});
+
+mode.addEventListener("change", () => {
+  const practicing = mode.value === "kana";
+  document.querySelector("#target-photo").hidden = !practicing;
+  handResults.hidden = practicing;
+  feedback.hidden = nextKana.hidden = !practicing;
+  document.querySelector("#method-label").textContent = practicing ? "指文字" : "HaGRID / k-NN";
+  resetRound();
+});
+
+function checkAnswer(result, now) {
+  if (solved) return;
+  const hands = result.landmarks;
+  const guess = hands.length === 1 ? classifyKana(hands[0], video.videoWidth / video.videoHeight) : null;
+  if (guess === targets[targetIndex]) {
+    matchingSince ??= now;
+    solved = now - matchingSince >= 550;
+    showKana(solved ? "正解！ 次のお題に進めます。" : "そのまま…");
+  } else {
+    matchingSince = null;
+    showKana(guess ? `判定「${kana[guess]}」` : hands.length === 1 ? "見本と手の向きを合わせてください。" : "片手を映してください。");
+  }
+}
+
 function recognizeFrame() {
   if (!stream || !landmarker || !classifier) return;
   if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && video.currentTime !== lastVideoTime) {
     lastVideoTime = video.currentTime;
     try {
       const result = landmarker.detectForVideo(video, performance.now());
-      lastHands = stabilizeHands(normalizeHandResults(result, classifier));
-      renderResults(lastHands);
+      if (mode.value === "kana") checkAnswer(result, performance.now());
+      else {
+        lastHands = stabilizeHands(normalizeHandResults(result, classifier));
+        renderResults(lastHands);
+      }
       drawResults(result);
     } catch (error) {
       console.error("Gesture recognition failed", error);
@@ -449,6 +502,7 @@ function stopCamera() {
   placeholder.hidden = false;
   context.clearRect(0, 0, canvas.width, canvas.height);
   histories.clear();
+  resetRound();
   lastHands = [];
   renderResults(lastHands);
   cameraButton.textContent = copy().startCamera;

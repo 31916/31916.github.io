@@ -203,3 +203,21 @@
     min-height: 1.45rem;
   }
 }
+
+.kana-guide { margin-block: 2rem; }
+.kana-guide h2 { margin-bottom: .5rem; }
+.kana-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .8rem; margin-block: 1rem; }
+.kana-photos figure { margin: 0; }
+.kana-photos img { display: block; width: 100%; height: auto; }
+.kana-photos figcaption { display: flex; justify-content: space-between; align-items: baseline; padding-block: .35rem; }
+.kana-photos strong { font-size: 1.4rem; }
+.kana-photos a { font-size: .8rem; }
+.camera-toolbar { display: flex; flex-wrap: wrap; }
+#target-photo { float: left; margin: .3rem .75rem 0 0; border-radius: .25rem; }
+.recognition-workspace [hidden] { display: none; }
+
+.handshape-research img { display: block; max-width: 100%; height: auto; }
+.handshape-research pre { max-width: 100%; overflow-x: auto; padding: 1rem; background: var(--sand); }
+.handshape-research td, .handshape-research a { overflow-wrap: anywhere; }
+.research-flow { display: block; overflow-x: auto; }
+.research-flow img { width: 936px; min-width: 740px; }

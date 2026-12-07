@@ -9,7 +9,7 @@ The browser demo uses a k-nearest-neighbours classifier trained from hand landma
 - Upstream license: the HaGRID variant of Creative Commons Attribution-ShareAlike 4.0 International
 - Classes: `fist`, `palm`, `one`, `dislike`, `like`, `peace`, `ok`, and `no_gesture`
 
-No source image pixels are distributed with this repository or the website. The generated landmark model retains the dataset attribution and license metadata.
+No HaGRID image pixels are distributed with this repository or the website. The generated landmark model retains the dataset attribution and license metadata.
 
 ## Training result
 
@@ -31,3 +31,10 @@ node tools/train-handshape-model.mjs
 ```
 
 The script downloads the deterministic sample into the system temporary directory, extracts 21 MediaPipe hand landmarks, normalizes the resulting 63-dimensional vectors, evaluates the classifier on the separate test split, and writes `handshape/hagrid-landmark-model.json`.
+
+
+## Japanese fingerspelling practice
+
+The five unchanged photographs in `photos/` are by Nesnad. The page links to each original on Wikimedia Commons. The photographs and the reference coordinates derived from them are available under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+MediaPipe Hand Landmarker 1.3.0 in IMAGE mode extracted one 21-point example for each vowel. The reference file stores x and y in units of image width. The game compares palm-length-normalized joints with each example and its mirror image. It rejects distant or ambiguous matches and requires 550 ms of consecutive matching before awarding a correct answer. The HaGRID validation score above applies only to the separate gesture mode. Accuracy on new fingerspellers has not been measured.
