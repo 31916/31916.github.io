@@ -24,10 +24,10 @@
       "description": "HaGRIDの公開画像から学習した軽量モデルで両手を同時検出し、7手形を判定するブラウザデモです。",
       "href": "/handshape/",
       "image": {
-        "src": "/assets/art/handshape.svg",
-        "width": 560,
-        "height": 300,
-        "alt": "日本手話の手形認識：手の関節を点と線で捉える概念図",
+        "src": "/handshape/figures/orientation-confusions.webp",
+        "width": 1400,
+        "height": 787,
+        "alt": "左右の手形を比較した8枚の写真。赤い点と白い線で手の骨格を示している。",
         "class": "research-image"
       }
     },
