@@ -1,40 +1,22 @@
-# HaGRID landmark classifier
+# Japanese fingerspelling recognition
 
-The browser demo uses a k-nearest-neighbours classifier trained from hand landmarks extracted from public HaGRID images.
+The camera classifies 41 static Japanese kana separately for each detected hand. The chart includes all 46 basic kana. The training data omit の, も, り, を and ん, whose movements require temporal examples. A still frame of a moving sign may resemble a supported kana.
 
-## Data and attribution
+## Training data and reproduction
 
-- Upstream dataset: [HaGRID](https://github.com/hukenovs/hagrid)
-- Download mirror used for deterministic sampling: [HaGRID Gesture Recognition Subset](https://huggingface.co/datasets/schwein69/hagrid-subset)
-- Upstream license: the HaGRID variant of Creative Commons Attribution-ShareAlike 4.0 International
-- Classes: `fist`, `palm`, `one`, `dislike`, `like`, `peace`, `ok`, and `no_gesture`
+Mizuki Koyama published 41,000 webcam landmark frames, 1,000 per class, in [JSL-Recognition](https://github.com/koyama-mizuki/JSL-Recognition/tree/359fc11d7fcd48781a68d4391edc1154833f0c23). The [MIT notice](fingerspelling-LICENSE.txt) accompanies the deployed model. The upstream label dictionary and per-axis wrist normalization are used here. The trainer fits new prototypes from the CSV.
 
-No HaGRID image pixels are distributed with this repository or the website. The generated landmark model retains the dataset attribution and license metadata.
-
-## Training result
-
-- Requested training images: 384
-- Detected training hands: 351
-- Requested independent test images: 144
-- Detected test hands: 139
-- Correct test predictions: 123
-- Top-1 accuracy on detected test hands: 88.49%
-
-The measurement applies only to the selected HaGRID subset. It is not evidence of Japanese Sign Language recognition accuracy.
-
-## Reproduction
-
-Run the following command from the repository root:
+From the repository root, using Python with NumPy installed:
 
 ```sh
-node tools/train-handshape-model.mjs
+curl -fL https://raw.githubusercontent.com/koyama-mizuki/JSL-Recognition/359fc11d7fcd48781a68d4391edc1154833f0c23/data/NormalizedData.csv -o /tmp/NormalizedData.csv
+OPENBLAS_NUM_THREADS=1 python3 tools/train-fingerspelling.py /tmp/NormalizedData.csv handshape/fingerspelling-model.json
 ```
 
-The script downloads the deterministic sample into the system temporary directory, extracts 21 MediaPipe hand landmarks, normalizes the resulting 63-dimensional vectors, evaluates the classifier on the separate test split, and writes `handshape/hagrid-landmark-model.json`.
+The trainer pins the input checksum. It allocates whole 50-frame blocks to training, calibration and testing. It fits 12 mirror-invariant cluster centers per class on 28,700 frames. The 4,100 calibration frames determine the softmax temperature and per-class distance limits. The browser rejects distant poses and scores below 75%. A result requires three consecutive agreeing frames on the same side. The displayed percentage is their average model score, not a guarantee of correctness.
 
+## Evaluation
 
-## Japanese fingerspelling practice
+Of 8,200 held-out frames, 7,154 passed the single-frame rejection gates and 6,972 of those matched the label. This split measures different blocks from the same collection, not performance on independently recruited signers.
 
-The five unchanged photographs in `photos/` are by Nesnad. The page links to each original on Wikimedia Commons. The photographs and the reference coordinates derived from them are available under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
-
-MediaPipe Hand Landmarker 1.3.0 in IMAGE mode extracted one 21-point example for each vowel. The reference file stores x and y in units of image width. Each detected hand is classified separately. The classifier compares palm-length-normalized joints with each example and its mirror image. It rejects distant or ambiguous matches. The displayed score combines normalized distance to the closest example with its separation from the runner-up. Scores are averaged over matching votes in a five-frame history. These similarity scores are uncalibrated. The HaGRID validation score above applies only to the separate gesture mode. Accuracy on new fingerspellers has not been measured.
+A separate check used 36 labeled static fingerspelling photographs from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Yubimoji), none used for training or calibration. MediaPipe detected a hand in all 36. The classifier matched 22 labels, abstained on 12, and confused は with に and ほ with ゆ. This small check covers few signers and omits five of the trained classes.

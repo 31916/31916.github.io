@@ -1,12 +1,12 @@
-import { normalizeHandResults } from "./gesture-utils.mjs";
-
+import { getHandedness } from "./gesture-utils.mjs";
+import { classifyKana } from "./fingerspelling.mjs";
 
 const MEDIAPIPE_VERSION = "1.3.0";
 const MEDIAPIPE_MODULE = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}/+esm`;
 const MEDIAPIPE_WASM = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}/wasm`;
 const HAND_MODEL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
-const CLASSIFIER_MODEL = "/handshape/hagrid-landmark-model.json";
-const HISTORY_SIZE = 5;
+const CLASSIFIER_MODEL = "/handshape/fingerspelling-model.json";
+const HISTORY_SIZE = 3;
 
 const CONNECTIONS = [
   [0, 1], [1, 2], [2, 3], [3, 4],
@@ -18,7 +18,6 @@ const CONNECTIONS = [
 
 const COPY = {
   ja: {
-    missing: "未検出",
     confidence: "信頼度",
     title: "手形認識",
     workspaceLabel: "ジェスチャー認識デモ",
@@ -26,7 +25,7 @@ const COPY = {
     startCamera: "カメラを開始",
     stopCamera: "カメラを停止",
     cameraIdle: "カメラは停止しています。",
-    cameraLoading: "手検出器とHaGRID学習モデルを読み込んでいます。",
+    cameraLoading: "手検出器と指文字モデルを読み込んでいます。",
     cameraStarting: "カメラへの接続を待っています。",
     cameraRunning: "カメラで判定しています。",
     cameraUnsupported: "このブラウザーはカメラ入力に対応していません。",
@@ -38,22 +37,10 @@ const COPY = {
     left: "左手",
     right: "右手",
     unknownHand: "検出した手",
-    notRecognized: "判定なし",
-    supportedAlt: "HaGRIDの公開画像から学習した7種類のジェスチャー一覧",
+    notRecognized: "判定不可能",
     repositoryLink: "研究の詳細をGitHubで見る",
-    gestures: {
-      Closed_Fist: "閉じた拳",
-      Open_Palm: "開いた手",
-      Pointing_Up: "上を指す",
-      Thumb_Down: "親指を下",
-      Thumb_Up: "親指を上",
-      Victory: "Vサイン",
-      OK: "OKサイン",
-      None: "判定なし",
-    },
   },
   en: {
-    missing: "Not detected",
     confidence: "Confidence",
     title: "Handshape recognition",
     workspaceLabel: "Gesture recognition demo",
@@ -61,7 +48,7 @@ const COPY = {
     startCamera: "Start camera",
     stopCamera: "Stop camera",
     cameraIdle: "The camera is stopped.",
-    cameraLoading: "Loading the hand detector and HaGRID-trained model.",
+    cameraLoading: "Loading the hand detector and fingerspelling model.",
     cameraStarting: "Waiting for the camera.",
     cameraRunning: "Camera recognition is active.",
     cameraUnsupported: "This browser does not support camera input.",
@@ -74,21 +61,9 @@ const COPY = {
     right: "Right hand",
     unknownHand: "Detected hand",
     notRecognized: "No match",
-    supportedAlt: "Seven gestures learned from public HaGRID images",
     repositoryLink: "View the research details and sources on GitHub",
-    gestures: {
-      Closed_Fist: "Closed fist",
-      Open_Palm: "Open palm",
-      Pointing_Up: "Pointing up",
-      Thumb_Down: "Thumb down",
-      Thumb_Up: "Thumb up",
-      Victory: "Victory",
-      OK: "OK sign",
-      None: "No match",
-    },
   },
   de: {
-    missing: "Nicht erkannt",
     confidence: "Konfidenz",
     title: "Handformerkennung",
     workspaceLabel: "Demo zur Gestenerkennung",
@@ -96,7 +71,7 @@ const COPY = {
     startCamera: "Kamera starten",
     stopCamera: "Kamera stoppen",
     cameraIdle: "Die Kamera ist ausgeschaltet.",
-    cameraLoading: "Handerkennung und HaGRID-Modell werden geladen.",
+    cameraLoading: "Handerkennung und Fingeralphabet-Modell werden geladen.",
     cameraStarting: "Verbindung zur Kamera wird hergestellt.",
     cameraRunning: "Die Kameraerkennung ist aktiv.",
     cameraUnsupported: "Dieser Browser unterstützt keinen Kamerazugriff.",
@@ -109,18 +84,7 @@ const COPY = {
     right: "Rechte Hand",
     unknownHand: "Erkannte Hand",
     notRecognized: "Keine Zuordnung",
-    supportedAlt: "Sieben aus öffentlichen HaGRID-Bildern gelernte Gesten",
     repositoryLink: "Forschungsdetails und Quellen auf GitHub ansehen",
-    gestures: {
-      Closed_Fist: "Geschlossene Faust",
-      Open_Palm: "Offene Hand",
-      Pointing_Up: "Nach oben zeigen",
-      Thumb_Down: "Daumen nach unten",
-      Thumb_Up: "Daumen nach oben",
-      Victory: "V-Zeichen",
-      OK: "OK-Zeichen",
-      None: "Keine Zuordnung",
-    },
   },
 };
 
@@ -175,7 +139,7 @@ async function loadClassifier() {
         return response.json();
       })
       .then((model) => {
-        if (model.schemaVersion !== 1 || !Array.isArray(model.samples) || !model.samples.length) throw new Error("Unsupported classifier model");
+        if (model.schemaVersion !== 2 || !model.centers?.length || model.centers.length !== model.labels?.length || model.labels.length !== model.radii?.length) throw new Error("Unsupported classifier model");
         classifier = model;
         return model;
       })
@@ -291,11 +255,14 @@ function stabilizeHands(hands) {
     history.push({ categoryName: hand.categoryName, score: hand.score });
     if (history.length > HISTORY_SIZE) history.shift();
     histories.set(key, history);
-    const votes = new Map();
-    history.forEach((entry) => votes.set(entry.categoryName, (votes.get(entry.categoryName) || 0) + Math.max(entry.score, 0.2)));
-    const categoryName = [...votes.entries()].sort((first, second) => second[1] - first[1])[0][0];
-    const matching = history.filter((entry) => entry.categoryName === categoryName);
-    return { ...hand, categoryName, score: matching.reduce((sum, entry) => sum + entry.score, 0) / matching.length };
+    // An uncertain frame immediately clears the result. Require consecutive
+    // agreement before showing a new kana, independently for each hand.
+    const recent = history;
+    if (hand.categoryName === "None" || recent.length < HISTORY_SIZE ||
+        recent.some(entry => entry.categoryName !== hand.categoryName)) {
+      return { ...hand, categoryName: "None", score: 0 };
+    }
+    return { ...hand, score: recent.reduce((sum, entry) => sum + entry.score, 0) / recent.length };
   });
   [...histories.keys()].forEach((key) => { if (!active.has(key)) histories.delete(key); });
   return stabilized;
@@ -318,10 +285,10 @@ function renderResults(hands) {
     const hand = hands.find(entry => entry.handedness === side);
     const name = hand?.categoryName;
     const accepted = name && name !== "None";
-    const value = accepted ? `${Math.round(hand.score * 100)}%` : "—";
     label.textContent = side === "Left" ? strings.left : strings.right;
-    shape.textContent = hand ? (strings.gestures[name] || name) : strings.missing;
-    confidence.textContent = `${strings.confidence} ${value}`;
+    shape.textContent = accepted ? name : strings.notRecognized;
+    confidence.hidden = !accepted;
+    confidence.textContent = accepted ? `${strings.confidence} ${Math.round(hand.score * 100)}%` : "";
   }
 }
 
@@ -344,14 +311,18 @@ document.querySelector(".syllabary").addEventListener("click", event => {
 });
 
 function classifyFrame(result) {
-  const hands = normalizeHandResults(result, classifier);
+  const hands = result.landmarks.map((points, index) => ({
+    index,
+    handedness: getHandedness(result, index),
+    ...(classifyKana(points, classifier) || { categoryName: "None", score: 0 }),
+  }));
   // Resolve duplicate laterality predictions before adding a frame to either history.
   const labels = result.handedness ?? result.handednesses ?? [];
   hands.sort((a, b) => (labels[b.index]?.[0]?.score ?? 0) - (labels[a.index]?.[0]?.score ?? 0));
   const sides = new Set();
   const assigned = [];
   for (const hand of hands) {
-    if (hand.handedness === "Unknown" || sides.has(hand.handedness)) continue;
+    if (hand.handedness === "Unknown" || (labels[hand.index]?.[0]?.score ?? 0) < 0.65 || sides.has(hand.handedness)) continue;
     sides.add(hand.handedness);
     assigned.push(hand);
   }
