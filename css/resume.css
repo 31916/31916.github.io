@@ -145,6 +145,8 @@ html:lang(de) .qualification-entry > a {
 .tech-group { min-width: 0; }
 .tech-group h3 {
   margin: 0 0 var(--tech-gap);
+  padding-bottom: .5rem;
+  border-bottom: 1px solid var(--muted);
   color: var(--muted);
   font-size: 0.875rem;
   font-weight: 500;
