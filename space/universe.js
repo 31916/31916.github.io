@@ -648,13 +648,14 @@ export async function createUniverse({ canvas, sections, getState, onOpen, onTop
       const { halfWidth, halfHeight } = moon;
       const insetX = Math.min(centerX, halfWidth + 6);
       const insetY = Math.min(centerY, halfHeight + 6);
-      const rangeX = [insetX, width - insetX], rangeY = [insetY, height - insetY];
+      const rangeX = [insetX, width - insetX];
+      const rangeY = [Math.min(centerY, Math.max(insetY, languageBounds.bottom + insetY)), height - insetY];
       const dx = moonX - centerX;
       let dy = moonY - centerY + (inDepth ? 34 * THREE.MathUtils.smoothstep(edgeDistance, 0, 65) : 0);
       if (!inDepth && dx === 0 && dy === 0) dy = -1;
       // Intersect the direction from the center with this label's safe rectangle.
       const stepX = dx === 0 ? Infinity : (centerX - insetX) / Math.abs(dx);
-      const stepY = dy === 0 ? Infinity : (centerY - insetY) / Math.abs(dy);
+      const stepY = dy === 0 ? Infinity : (dy < 0 ? centerY - rangeY[0] : rangeY[1] - centerY) / Math.abs(dy);
       const step = Math.min(inDepth ? 1 : Infinity, stepX, stepY);
       const pin = step < 1 || !inDepth ? (stepX < stepY ? 'x' : 'y') : null;
       const x = centerX + dx * step, y = centerY + dy * step;
