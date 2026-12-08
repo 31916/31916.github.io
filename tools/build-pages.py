@@ -62,6 +62,10 @@ PUBLIC = (
     "CNAME", "index.html", "404.html", "robots.txt", "sitemap.xml",
     "google97bf67731c686ec9.html",  # Search Console ownership verification.
     "about/index.html", "resume/index.html", "projects/index.html", "posts/index.html", "posts/discord-role-bot/index.html", "hobbies/index.html",
+    "posts/toeic-600-to-800/index.html", "posts/toeic-600-to-800/style.css", "posts/toeic-600-to-800/shuffle.gs",
+    *(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "posts/toeic-600-to-800/screenshots").glob("*.png"))),
+    *(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "posts/toeic-600-to-800/screenshots").glob("*.jpg"))),
+    "assets/art/toeic-study.png",
     "handshape/index.html", "syukei/index.html", "syukei/style.css", "syukei/app.js", "syukei/gesture-utils.mjs", "syukei/fingerspelling-model.json", "syukei/fingerspelling.mjs", "syukei/fingerspelling-LICENSE.txt", "syukei/supported-handshapes.svg",
     "syukei/figures/recognition-flow.svg", "syukei/figures/reported-overall-accuracy.svg", "syukei/figures/orientation-confusions.png", "syukei/figures/orientation-confusions.webp",
     *(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "syukei/line-guide").glob("*.webp"))),
@@ -248,6 +252,11 @@ def identity_assets(settings=None):
     return tuple(dict.fromkeys(names))
 
 
+def post_topics(project):
+    """Read multiple post topics while retaining existing single-topic entries."""
+    return project.get("topics", [project["topic"]] if "topic" in project else [])
+
+
 def load_projects(settings=None):
     """Validate the project catalog."""
     if settings is None:
@@ -267,9 +276,17 @@ def load_projects(settings=None):
         for field in ("title", "description", "type", "tech", "href"):
             if not isinstance(project.get(field), str) or not project[field].strip():
                 raise ValueError(f"Project {identifier} needs nonempty {field}")
-        if project.get("category") not in PROJECT_CATEGORIES:
+        if not post_topics(project) and project.get("category") not in PROJECT_CATEGORIES:
             raise ValueError(f"Project {identifier} category must be one of {', '.join(PROJECT_CATEGORIES)}")
-        if "topic" in project and project["topic"] not in POST_CATEGORIES:
+        if "topics" in project:
+            topics = project["topics"]
+            if "topic" in project:
+                raise ValueError(f"Post {identifier} must use topic or topics, not both")
+            if (not isinstance(topics, list) or not topics
+                    or any(not isinstance(topic, str) or topic not in POST_CATEGORIES for topic in topics)
+                    or len(topics) != len(set(topics))):
+                raise ValueError(f"Post {identifier} needs distinct, known topics")
+        elif "topic" in project and project["topic"] not in POST_CATEGORIES:
             raise ValueError(f"Post {identifier} has an unknown topic")
         href = project["href"]
         if not (href.startswith("https://") or (href.startswith("/") and not href.startswith("//"))):
@@ -311,7 +328,7 @@ def project_image(project):
 
 
 def render_project_filters(settings):
-    categories = [project["category"] for project in settings["projects"] if "topic" not in project]
+    categories = [project["category"] for project in settings["projects"] if not post_topics(project)]
     buttons = ['<button data-filter="all" type="button" aria-pressed="true">すべて</button>']
     for category, label in PROJECT_CATEGORIES.items():
         buttons.append(
@@ -323,7 +340,7 @@ def render_project_filters(settings):
 
 def render_project_card(project, category, label):
     """One card layout for every work and post: image, caption, arrow, description."""
-    target = '' if "topic" in project else ' target="_blank" rel="noopener"'
+    target = '' if post_topics(project) else ' target="_blank" rel="noopener"'
     image_class = "project-image"
     if project["image"].get("class"):
         image_class += " " + project["image"]["class"]
@@ -348,10 +365,11 @@ def render_project_catalog(settings, *, posts_only=False):
     """Choose entries and labels; visual markup always comes from the shared card."""
     cards = []
     for project in settings["projects"]:
-        if ("topic" in project) != posts_only:
+        topics = post_topics(project)
+        if bool(topics) != posts_only:
             continue
-        category = project["topic"] if posts_only else project["category"]
-        label = POST_CATEGORIES[project["topic"]] if posts_only else PROJECT_CATEGORIES[project["category"]]
+        category = " ".join(topics) if posts_only else project["category"]
+        label = " / ".join(POST_CATEGORIES[topic] for topic in topics) if posts_only else PROJECT_CATEGORIES[project["category"]]
         cards.append(render_project_card(project, category, label))
     return "\n".join(cards)
 
@@ -361,7 +379,7 @@ def render_post_list(settings):
 
 
 def render_post_filters(settings):
-    topics = [project["topic"] for project in settings["projects"] if "topic" in project]
+    topics = [topic for project in settings["projects"] for topic in post_topics(project)]
     buttons = ['<button data-filter="all" type="button" aria-pressed="true">すべて</button>']
     for category, label in POST_CATEGORIES.items():
         buttons.append(

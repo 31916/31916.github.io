@@ -45,7 +45,7 @@ document.querySelectorAll("[data-year]").forEach((node) => {
 });
 
 document.querySelectorAll(".site-header nav a").forEach((link) => {
-  const path = window.location.pathname.startsWith("/automation/") ? "/posts/" : window.location.pathname;
+  const path = window.location.pathname.startsWith("/automation/") || window.location.pathname.startsWith("/posts/") ? "/posts/" : window.location.pathname;
   if (link.getAttribute("href") === path) {
     link.setAttribute("aria-current", "page");
   }
@@ -64,7 +64,7 @@ filters.forEach((button) =>
   button.addEventListener("click", () => {
     const category = button.dataset.filter;
     document.querySelectorAll("[data-category]").forEach((card) => {
-      card.hidden = category !== "all" && card.dataset.category !== category;
+      card.hidden = category !== "all" && !card.dataset.category.split(/\s+/).includes(category);
     });
     filters.forEach((item) =>
       item.setAttribute("aria-pressed", String(item === button)),

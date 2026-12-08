@@ -3,6 +3,11 @@
     "2026年 8月": "2026年\u20078月"
   },
   "en": {
+    "言語 / 資格": "Languages / Qualifications",
+    "英語 / TOEIC": "English / TOEIC",
+    "TOEICを600点台から800点台に押し上げる単語表と勉強方法": "The vocabulary list and study routine that took my TOEIC score from the 600s to the 800s",
+    "600点台から850点までの振り返り。自作単語表、勉強時間の記録、GASで順番を変える方法を実画面とともに紹介します。": "From the 600s to 850: my vocabulary list, study-time records and a screenshot guide to shuffling words with Apps Script.",
+    "TOEICを600点台から800点台へ。自作単語表と勉強方法": "TOEIC scores from the 600s to the 800s: a homemade vocabulary list and study routine",
     "ニーズに合わせたDiscord BOTを自作する — 購入者照合とロール付与の開発事例": "Building a custom Discord bot: purchase verification and automated role assignment",
     "ニーズに合わせて自作したDiscord BOTの開発事例。購入者照合とロール付与を自動化する仕組みを紹介します。": "A Discord bot built for specific operational needs, with automated purchase verification and role assignment.",
     "ニーズに合わせた自作Discord BOT。購入者照合からロール付与までを自動化": "A custom Discord bot that automates purchase verification and role assignment",
@@ -165,6 +170,11 @@
     "履歴書作成の自動化。Google Form・スプレッドシートからDrive・ドキュメントを経由し、Gmailで送信する流れ": "Automated resume creation: Google Form and Sheets, then Drive and Docs, then email through Gmail"
   },
   "de": {
+    "言語 / 資格": "Sprachen / Qualifikationen",
+    "英語 / TOEIC": "Englisch / TOEIC",
+    "TOEICを600点台から800点台に押し上げる単語表と勉強方法": "Mit eigener Vokabelliste und Lernroutine von 600 auf über 800 TOEIC-Punkte",
+    "600点台から850点までの振り返り。自作単語表、勉強時間の記録、GASで順番を変える方法を実画面とともに紹介します。": "Von 600 auf 850 Punkte: eigene Vokabelliste, Lernzeitaufzeichnungen und eine bebilderte Anleitung zum Mischen mit Apps Script.",
+    "TOEICを600点台から800点台へ。自作単語表と勉強方法": "Von 600 auf über 800 TOEIC-Punkte: eigene Vokabelliste und Lernroutine",
     "ニーズに合わせたDiscord BOTを自作する — 購入者照合とロール付与の開発事例": "Ein Discord-Bot nach Bedarf: Kaufprüfung und automatische Rollenzuweisung",
     "ニーズに合わせて自作したDiscord BOTの開発事例。購入者照合とロール付与を自動化する仕組みを紹介します。": "Ein Discord-Bot für konkrete Anforderungen: Kaufprüfung und Rollenzuweisung automatisieren.",
     "ニーズに合わせた自作Discord BOT。購入者照合からロール付与までを自動化": "Ein individuell entwickelter Discord-Bot für automatische Kaufprüfung und Rollenzuweisung",

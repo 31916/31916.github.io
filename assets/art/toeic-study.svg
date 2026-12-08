@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">TOEICを600点台から800点台へ</title>
+  <desc id="description">自作単語表と勉強方法。平日30分、休日1時間以上の学習を続けた実体験。</desc>
+  <rect width="1200" height="630" fill="#5f1019"/>
+  <g font-family="Noto Sans CJK JP, Noto Sans JP, sans-serif">
+    <text x="52" y="77" fill="#fffdf8" font-size="40" font-weight="700">TOEICの学習記録</text>
+    <rect x="851" y="29" width="299" height="58" rx="10" fill="#fffdf8"/>
+    <text x="1000.5" y="69" text-anchor="middle" fill="#5f1019" font-size="29" font-weight="700">自作単語表を配布</text>
+    <text x="48" y="249" fill="#fffdf8" font-size="122" font-weight="900" letter-spacing="-3">600点台</text>
+    <path d="M542 196h52m-16-16 16 16-16 16" fill="none" stroke="#ffe16b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1148" y="249" text-anchor="end" fill="#ffe16b" font-size="144" font-weight="900" letter-spacing="-4">800点台</text>
+    <path d="M644 280h490" stroke="#ffe16b" stroke-width="6"/>
+    <rect x="48" y="325" width="1104" height="246" rx="18" fill="#fffdf8"/>
+    <text x="600" y="414" text-anchor="middle" fill="#5f1019" font-size="60" font-weight="700">自作単語表 × 勉強方法</text>
+    <text x="600" y="504" text-anchor="middle" fill="#30241f" font-size="42" font-weight="700">平日30分・休日1時間以上</text>
+    <text x="600" y="613" text-anchor="middle" fill="#fffdf8" font-size="29" font-weight="700">570点からの振り返りと、850点までの実体験</text>
+  </g>
+</svg>

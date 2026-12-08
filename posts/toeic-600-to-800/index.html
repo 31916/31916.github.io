@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5efe1" />
+    <title>TOEICを600点台から800点台に押し上げる単語表と勉強方法 — 31916</title>
+    <meta name="description" content="初受験570点、600点台から810点・850点へ。自作単語表、平日30分・休日1時間以上の勉強、学習時間の記録を振り返ります。単語表の配布と、GASで順番をランダムに変える手順も紹介します。" />
+    <meta name="author" content="31916" />
+    <meta property="og:title" content="TOEICを600点台から800点台に押し上げる単語表と勉強方法" />
+    <meta property="og:description" content="600点台で伸び悩んだ時期から850点までの振り返り。自作単語表と、順番をランダムに変えて覚える勉強方法を紹介します。" />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://31916.ch/assets/art/toeic-study.png?v=20261208-toeic-post" />
+    <meta property="og:image:alt" content="TOEICを600点台から800点台へ。自作単語表と勉強方法" />
+    <meta property="og:url" content="https://31916.ch/posts/toeic-600-to-800/" />
+    <link rel="canonical" href="https://31916.ch/posts/toeic-600-to-800/" />
+    <link rel="icon" href="/assets/art/favicon.svg?v=20261111-mist-dot" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400..600&amp;family=Noto+Sans+JP:wght@400..600&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/styles.css?v=20261207-composition" />
+    <link rel="stylesheet" href="/css/cursors.css?v=5" />
+    <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261208-table-labels" />
+    <link rel="stylesheet" href="/posts/toeic-600-to-800/style.css?v=20261208-toeic-post" />
+    <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
+    <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
+    <link rel="stylesheet" href="/css/layout.css?v=20261207-composition" />
+    <script src="/js/scripts.js?v=20261208-multi-topic" defer></script>
+    <script src="/js/article-navigation.js?v=20261205-reading-navigation-v2" defer></script>
+    <script src="/google-forms-profile/article.js?v=20261205-reading-navigation-v2" defer></script>
+  </head>
+  <body data-fluid-layout>
+    <a class="skip-link" href="#main">本文へ移動</a>
+    <header class="site-header shell">
+      <a class="wordmark" data-site-logo href="/" aria-label="31916 ホーム"><img src="/assets/identity/31916-transparent.png" alt="31916" width="120" height="48" loading="eager" fetchpriority="high" /></a>
+      <div class="header-tools">
+        <nav aria-label="メインナビゲーション">
+          <a href="/projects/">制作物</a><a href="/posts/">投稿</a><a href="/resume/">履歴書</a><a href="/hobbies/">趣味</a>
+        </nav>
+      </div>
+    </header>
+    <button class="guide-menu-toggle" type="button" data-article-menu aria-expanded="false" aria-label="目次・投稿一覧へのメニューを開く" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>目次</span>
+    </button>
+    <main id="main" class="shell guide-page">
+      <article aria-labelledby="article-title">
+        <header class="guide-hero">
+          <a class="guide-back-link" href="/posts/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>投稿一覧へ</span></a>
+          <h1 id="article-title">TOEICを600点台から800点台に押し上げる単語表と勉強方法</h1>
+          <p class="guide-eyebrow">言語 / 資格 / TOEIC</p>
+          <p class="guide-summary">こんにちは。留学していたのに、TOEICでは600点台しか取れなかった人間です。最終的には何とか850点を取ることができましたが、勉強方法が分からなかった当時の自分に向けて、振り返りがてらこの投稿を書いてみました。少しでも他の方の参考になれば嬉しいです。</p>
+        </header>
+        <div class="guide-layout">
+          <aside class="guide-sidebar" aria-label="記事のナビゲーション">
+            <a class="guide-back-link guide-sidebar-back" href="/posts/" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>投稿一覧へ</span></a>
+            <nav class="guide-toc" aria-label="この記事の目次">
+              <details class="guide-contents" open>
+                <summary><span>目次</span><span class="guide-contents-toggle" data-contents-label>閉じる</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <ol>
+                  <li><a href="#first-test">初受験は570点</a></li>
+                  <li><a href="#score-history">600点台で伸び悩む</a></li>
+                  <li><a href="#study-plan">勉強方法を変える</a></li>
+                  <li><a href="#results">810点、850点へ</a></li>
+                  <li><a href="#vocabulary">自作単語表を配布</a></li>
+                  <li><a href="#shuffle">順番をランダムにする</a></li>
+                  <li><a href="#gas-guide">GASの使い方</a></li>
+                </ol>
+              </details>
+            </nav>
+          </aside>
+          <div class="guide-article">
+            <section id="first-test" class="guide-section" aria-labelledby="first-test-title">
+              <h2 id="first-test-title">留学していたのに、初受験は570点。</h2>
+              <p>留学から帰国した後、「ノー勉でも700点は余裕で取れる」と聞いて、何も対策せずに初めてのTOEICに挑みました。結果は<strong>570点</strong>でした……（泣）。</p>
+              <figure class="guide-figure guide-screenshot">
+                <img src="/posts/toeic-600-to-800/screenshots/score-310.jpg" width="422" height="119" alt="初受験の結果。Listening 330点、Reading 240点、合計570点" loading="lazy" decoding="async" />
+                <figcaption>2022年12月18日・第310回。Listening 330点、Reading 240点でした。</figcaption>
+              </figure>
+            </section>
+            <section id="score-history" class="guide-section" aria-labelledby="score-history-title">
+              <h2 id="score-history-title">過去問を解いて受け続けても、600点台。</h2>
+              <p>その後は勉強して受けてみたものの、結果は600点台でした。当時の受験結果を表にすると、次のようになります。</p>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="600点台で伸び悩んでいた時期の受験結果"><table class="guide-table toeic-score-table"><thead><tr><th scope="col">試験回</th><th scope="col">試験日</th><th scope="col">Listening</th><th scope="col">Reading</th><th scope="col">合計</th></tr></thead><tbody><tr><th scope="row">第340回</th><td><time datetime="2023-12-10">2023/12/10</time></td><td>375</td><td>240</td><td>615</td></tr><tr><th scope="row">第345回</th><td><time datetime="2024-02-25">2024/02/25</time></td><td>375</td><td>300</td><td>675</td></tr><tr><th scope="row">第349回</th><td><time datetime="2024-03-17">2024/03/17</time></td><td>390</td><td>270</td><td>660</td></tr><tr><th scope="row">第352回</th><td><time datetime="2024-05-26">2024/05/26</time></td><td>400</td><td>285</td><td>685</td></tr></tbody></table></div>
+              <details class="toeic-details">
+                <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>当時の結果画面を見る（第340回〜第352回）</span></summary>
+                <div class="toeic-details-body toeic-evidence">
+                  <figure><img src="/posts/toeic-600-to-800/screenshots/score-340.jpg" width="422" height="119" alt="第340回の結果。Listening 375点、Reading 240点、合計615点" loading="lazy" decoding="async" /><figcaption>第340回・2023/12/10 午前。合計615点。</figcaption></figure>
+<figure><img src="/posts/toeic-600-to-800/screenshots/score-345.jpg" width="422" height="119" alt="第345回の結果。Listening 375点、Reading 300点、合計675点" loading="lazy" decoding="async" /><figcaption>第345回・2024/02/25 午後。合計675点。</figcaption></figure>
+<figure><img src="/posts/toeic-600-to-800/screenshots/score-349.jpg" width="422" height="119" alt="第349回の結果。Listening 390点、Reading 270点、合計660点" loading="lazy" decoding="async" /><figcaption>第349回・2024/03/17 午後。合計660点。</figcaption></figure>
+<figure><img src="/posts/toeic-600-to-800/screenshots/score-352.jpg" width="422" height="119" alt="第352回の結果。Listening 400点、Reading 285点、合計685点" loading="lazy" decoding="async" /><figcaption>第352回・2024/05/26 午前。合計685点。</figcaption></figure>
+                </div>
+              </details>
+              <p>この時期は効果的な勉強方法が分からず、「とにかく過去問をたくさん解いて、何度も挑戦すればいい点が取れるかな」と思っていました（笑）。</p>
+            </section>
+            <section id="study-plan" class="guide-section" aria-labelledby="study-plan-title">
+              <h2 id="study-plan-title">単語表と、毎日の勉強時間を決めました。</h2>
+              <p>その後、就職活動の時期が近づき、しばらく離れていたTOEICにまた挑戦することになりました。過去の反省を活かして、まずは単語力を付けようと思い、自分用の単語表を作りました。</p>
+              <p>同時に勉強時間も記録し、平日は30分、休日は1時間以上を目標にしました。勉強する内容も、平日と休日で分けました。</p>
+              <ul>
+                <li><strong>平日：</strong>自作の単語表を必ず使い、30分勉強する。</li>
+                <li><strong>休日：</strong>過去問を解き、1時間以上勉強する。</li>
+                <li><strong>学習時間を記録：</strong>どのくらい勉強できたかを、後から振り返れるようにする。</li>
+              </ul>
+              <div class="toeic-study-record">
+                <div>
+                  <p>当時の学習記録では、9月は20時間59分、10月は46時間18分勉強していました。過去問をひたすら回していた頃から、単語表を使う時間を毎日の習慣にする形へ変えました。</p>
+                  <div class="table-scroll" tabindex="0" role="region" aria-label="当時の学習時間">
+                    <table class="guide-table"><thead><tr><th scope="col">月</th><th scope="col">記録した学習時間</th></tr></thead><tbody><tr><th scope="row">9月</th><td>20時間59分</td></tr><tr><th scope="row">10月</th><td>46時間18分</td></tr></tbody></table>
+                  </div>
+                </div>
+                <figure>
+                  <img src="/posts/toeic-600-to-800/screenshots/study-time.png" width="220" height="298" alt="当時の学習時間の記録。9月20時間59分、10月46時間18分" loading="lazy" decoding="async" />
+                  <figcaption>当時の学習時間の記録。</figcaption>
+                </figure>
+              </div>
+            </section>
+            <section id="results" class="guide-section" aria-labelledby="results-title">
+              <h2 id="results-title">810点、そして850点へ。</h2>
+              <p>勉強方法を変えて挑んだ2025年10月のTOEICでは、<strong>810点</strong>を取ることができました。ただ、テスト前にプライベートでショックなことがあり、当日は集中しきれませんでした。もう一度挑戦したいと思い、12月にも受験することにしました。</p>
+              <p>12月の受験までは、大学の実験や中間試験で忙しく、TOEICの勉強ができませんでした。それでも何とか、<strong>850点</strong>を取ることができました。</p>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="2025年の受験結果"><table class="guide-table toeic-score-table"><thead><tr><th scope="col">試験回</th><th scope="col">試験日</th><th scope="col">Listening</th><th scope="col">Reading</th><th scope="col">合計</th></tr></thead><tbody><tr><th scope="row">第404回</th><td><time datetime="2025-10-19">2025/10/19</time></td><td>450</td><td>360</td><td>810</td></tr><tr><th scope="row">第409回</th><td><time datetime="2025-12-07">2025/12/07</time></td><td>460</td><td>390</td><td>850</td></tr></tbody></table></div>
+              <details class="toeic-details">
+                <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>810点と850点の結果画面を見る</span></summary>
+                <div class="toeic-details-body toeic-evidence">
+                  <figure><img src="/posts/toeic-600-to-800/screenshots/score-404.jpg" width="422" height="119" alt="第404回の結果。Listening 450点、Reading 360点、合計810点" loading="lazy" decoding="async" /><figcaption>第404回・2025/10/19 午前。合計810点。</figcaption></figure>
+<figure><img src="/posts/toeic-600-to-800/screenshots/score-409.jpg" width="422" height="119" alt="第409回の結果。Listening 460点、Reading 390点、合計850点" loading="lazy" decoding="async" /><figcaption>第409回・2025/12/07 午後。合計850点。</figcaption></figure>
+                </div>
+              </details>
+            </section>
+            <section id="vocabulary" class="guide-section" aria-labelledby="vocabulary-title">
+              <h2 id="vocabulary-title">当時使っていた、自作の単語表。</h2>
+              <p>こちらが私の当時使用していた単語表です。これから勉強する方が、自分に合った単語表を作るときの参考になれば嬉しいです。</p>
+              <div class="toeic-resources">
+                <a href="https://drive.google.com/file/d/1qJikJb3FFJ_A6wMVVsNhbVTa50TbfPnv/view?usp=sharing" target="_blank" rel="noopener">自作の単語表を開く（PDF）</a>
+              </div>
+              <p class="toeic-note">個人の学習メモのため、誤字脱字や表現の間違いが含まれている場合があります。利用に伴う結果について責任は負いかねます。</p>
+            </section>
+            <section id="shuffle" class="guide-section" aria-labelledby="shuffle-title">
+              <h2 id="shuffle-title">順番で覚えないために、ランダムに並べる。</h2>
+              <p>同じ配置の単語表を使っていると、単語そのものではなく、場所や順番で覚えてしまうことがあると思います。そこで、GASを使って順番をランダムに変える勉強方法もおすすめします。</p>
+              <div class="toeic-resources">
+                <a href="https://docs.google.com/spreadsheets/d/1nshF0-QRjsxYSsi5tSmVOSp7Bxx7JMaI_RQLiGxG93Q/edit?usp=sharing" target="_blank" rel="noopener">ランダム並べ替え用のスプレッドシートを開く</a>
+              </div>
+              <p>GASはGoogleスプレッドシート上で使うので、Excel形式でダウンロードするのではなく、自分のGoogleドライブへコピーして使ってください。英単語と意味の組み合わせを保ちながら、順番だけを変えられます。</p>
+            </section>
+            <section id="gas-guide" class="guide-section" aria-labelledby="gas-guide-title">
+              <h2 id="gas-guide-title">GASで順番をランダムに変える方法。</h2>
+              <details class="toeic-details">
+                <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>画像付きの操作手順を開く</span></summary>
+                <div class="toeic-details-body">
+                  <div class="toeic-step">
+                    <h3>1. 配布シートを自分のドライブにコピーする</h3>
+                    <p>上のスプレッドシートをGoogleアカウントで開き、<strong>［ファイル（File）→コピーを作成（Make a copy）］</strong>を選びます。以降は、自分のコピーで操作してください。</p>
+                    <figure class="guide-figure guide-screenshot">
+                      <img src="/posts/toeic-600-to-800/screenshots/01-copy-sheet.png" width="780" height="470" alt="GoogleスプレッドシートのFileメニューにあるMake a copy" loading="lazy" decoding="async" />
+                      <figcaption>「File」メニューから「Make a copy」を選びます。</figcaption>
+                    </figure>
+                    <p>下部の元データのタブ名は、配布時の<strong>「TOIEC」</strong>のまま残してください。コードはこの名前のタブを読み取ります。</p>
+                  </div>
+                  <div class="toeic-step">
+                    <h3>2. Apps Scriptを開く</h3>
+                    <p>コピーしたシートで、<strong>［拡張機能（Extensions）→Apps Script］</strong>を選びます。</p>
+                    <figure class="guide-figure guide-screenshot">
+                      <img src="/posts/toeic-600-to-800/screenshots/02-open-apps-script.png" width="780" height="330" alt="ExtensionsメニューからApps Scriptを開く実際の画面" loading="lazy" decoding="async" />
+                      <figcaption>「Extensions」から「Apps Script」を開きます。</figcaption>
+                    </figure>
+                  </div>
+                  <div class="toeic-step">
+                    <h3>3. コードを貼り付けて保存する</h3>
+                    <p>左側の<strong>「Code.gs」</strong>を開き、コード右上のコピーアイコンで下のコードをコピーします。エディター内をクリックし、<kbd>Ctrl</kbd>＋<kbd>A</kbd>で全選択して貼り付けてください。Macでは<kbd>⌘</kbd>＋<kbd>A</kbd>を使います。付属のコードが入っていても、全体を置き換えます。</p>
+                    <div class="guide-code-panel">
+                      <div class="guide-code-tools">
+                        <span>Code.gs</span>
+                        <button class="guide-code-copy" type="button" data-copy-code="toeic-shuffle-source" aria-label="並べ替えコードをコピー" title="並べ替えコードをコピー"><svg viewBox="0 0 24 24" aria-hidden="true" data-code-copy-icon><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" data-code-copied-icon hidden><path d="m5 12 4 4L19 6"/></svg></button>
+                      </div>
+                      <pre tabindex="0" aria-label="コピーして使う単語表の並べ替えコード"><code id="toeic-shuffle-source">/** @OnlyCurrentDoc */
+
+function shuffleAllWordPairs() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(&#x27;TOIEC&#x27;);
+  if (!sheet) {
+    throw new Error(&#x27;元データの「TOIEC」タブが見つかりません。配布用シートをコピーして使ってください。&#x27;);
+  }
+  const lastRow = sheet.getLastRow();
+
+  // ペアの入る列セット（B–C, E–F, H–I, K–L, N–O, Q–R）
+  const pairCols = [2, 5, 8, 11, 14, 17];
+  const pageSize = 36; // 1ブロック = 36行
+
+  // ---- 1. 全データを収集 ----
+  let allPairs = [];
+  let allStyles = [];
+
+  pairCols.forEach(col =&gt; {
+    const range = sheet.getRange(1, col, lastRow, 2);
+    allPairs = allPairs.concat(range.getValues());
+    allStyles = allStyles.concat(range.getTextStyles());
+  });
+
+  // ---- 2. 空白を除いてシャッフル ----
+  let filledPairs = [], filledStyles = [];
+  let emptyPairs = [], emptyStyles = [];
+
+  allPairs.forEach((pair, i) =&gt; {
+    const isEmpty = !pair[0] &amp;&amp; !pair[1];
+    if (isEmpty) {
+      emptyPairs.push(pair);
+      emptyStyles.push(allStyles[i]);
+    } else {
+      filledPairs.push(pair);
+      filledStyles.push(allStyles[i]);
+    }
+  });
+
+  // シャッフル関数
+  function shuffle(array, styles) {
+    for (let i = array.length - 1; i &gt; 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+      [styles[i], styles[j]] = [styles[j], styles[i]];
+    }
+  }
+  shuffle(filledPairs, filledStyles);
+
+  // シャッフル後に空白を最後に追加
+  const shuffledPairs = filledPairs.concat(emptyPairs);
+  const shuffledStyles = filledStyles.concat(emptyStyles);
+
+  // ---- 3. 再配置 ----
+  let index = 0;
+  for (let block = 0; block &lt; Math.ceil(shuffledPairs.length / pageSize); block++) {
+    const colIndex = block % pairCols.length;
+    const col = pairCols[colIndex];
+    const rowStart = Math.floor(block / pairCols.length) * pageSize + 1;
+
+    const chunkPairs = shuffledPairs.slice(index, index + pageSize);
+    const chunkStyles = shuffledStyles.slice(index, index + pageSize);
+    index += pageSize;
+
+    const range = sheet.getRange(rowStart, col, pageSize, 2);
+
+    // 空白埋め調整（不足分は空白にする）
+    let values = Array(pageSize).fill([&quot;&quot;, &quot;&quot;]);
+    let styles = Array(pageSize).fill([SpreadsheetApp.newTextStyle().build(), SpreadsheetApp.newTextStyle().build()]);
+    for (let i = 0; i &lt; chunkPairs.length; i++) {
+      values[i] = chunkPairs[i];
+      styles[i] = chunkStyles[i];
+    }
+
+    range.setValues(values);
+    range.setTextStyles(styles);
+    range.setWrap(true);
+  }
+
+  sheet.autoResizeRows(1, sheet.getLastRow());
+  SpreadsheetApp.flush();
+}
+</code></pre>
+                    </div>
+                    <p class="guide-copy-status" role="status" data-code-copy-status></p>
+                    <p>貼り付けたら、上部の保存アイコン（Save project to Drive）を押します。</p>
+                    <figure class="guide-figure guide-screenshot">
+                      <img src="/posts/toeic-600-to-800/screenshots/03-save-code.png" width="1060" height="480" alt="Code.gsに並べ替えコードを貼り付けたApps Scriptの編集画面" loading="lazy" decoding="async" />
+                      <figcaption>Code.gsの中身を置き換えて保存します。</figcaption>
+                    </figure>
+                  </div>
+                  <div class="toeic-step">
+                    <h3>4. 関数を選んで実行する</h3>
+                    <p>上部の関数選択で<strong>「shuffleAllWordPairs」</strong>を選び、<strong>［実行（Run）］</strong>を押します。</p>
+                    <figure class="guide-figure guide-screenshot">
+                      <img src="/posts/toeic-600-to-800/screenshots/04-run-function.png" width="900" height="230" alt="shuffleAllWordPairsを選択しRunを押すApps Scriptのツールバー" loading="lazy" decoding="async" />
+                      <figcaption>実行する関数は「shuffleAllWordPairs」です。</figcaption>
+                    </figure>
+                  </div>
+                  <div class="toeic-step">
+                    <h3>5. 初回だけ、Googleの認証を行う</h3>
+                    <p>「Authorisation required」と表示されたら、<strong>［Review permissions］</strong>から作業しているGoogleアカウントを選びます。対象のスプレッドシートを読み書きする権限を確認して承認します。</p>
+                    <figure class="guide-figure guide-screenshot">
+                      <img src="/posts/toeic-600-to-800/screenshots/05-authorisation.png" width="530" height="250" alt="Apps Scriptの初回実行時に表示されるReview permissionsの確認画面" loading="lazy" decoding="async" />
+                      <figcaption>初回は、この確認画面からGoogleの認証に進みます。</figcaption>
+                    </figure>
+                  </div>
+                  <div class="toeic-step">
+                    <h3>6. シートに戻って、並べ替え結果を確認する</h3>
+                    <p>実行ログに<strong>「Execution completed」</strong>と表示されたら、処理は終了です。</p>
+                    <figure class="guide-figure guide-screenshot">
+                      <img src="/posts/toeic-600-to-800/screenshots/07-execution-completed.png" width="430" height="128" alt="Apps Scriptの実行ログにExecution completedと表示された画面" loading="lazy" decoding="async" />
+                      <figcaption>この表示が出たら、単語表のタブへ戻ります。</figcaption>
+                    </figure>
+                    <p>コピーしたスプレッドシートに戻り、番号や罫線はそのままで、英単語と意味がセットで並べ替わっていることを確認してください。長い語句はセル内で折り返して表示します。</p>
+                    <figure class="guide-figure guide-screenshot">
+                      <img src="/posts/toeic-600-to-800/screenshots/06-shuffled-sheet.png" width="313" height="450" alt="GASを実行し、英単語と意味の順番が変わった単語表" loading="lazy" decoding="async" />
+                      <figcaption>実際に並べ替えた単語表の先頭部分。</figcaption>
+                    </figure>
+                    <p>もう一度順番を変えたいときは、同じ関数を再び実行します。トリガーの追加やデプロイは必要ありません。</p>
+                  </div>
+                </div>
+              </details>
+            </section>
+          </div>
+        </div>
+      </article>
+    </main>
+    <!-- site-footer -->
+  </body>
+</html>

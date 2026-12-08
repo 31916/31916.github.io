@@ -19,8 +19,8 @@
     <link rel="stylesheet" href="/css/styles.css?v=20261208-filter-hover" />
     <link rel="stylesheet" href="/css/projects.css?v=20261124-cleanup" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
-    <script src="/js/scripts.js?v=20261207-layout-scope" defer></script>
-    <script src="/js/i18n.js?v=20261208-custom-bot" defer></script>
+    <script src="/js/scripts.js?v=20261208-multi-topic" defer></script>
+    <script src="/js/i18n.js?v=20261208-toeic-post" defer></script>
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
     <link rel="stylesheet" href="/css/layout.css?v=20261207-composition" />
@@ -64,16 +64,29 @@
         <!-- post-filters:start -->
 <button data-filter="all" type="button" aria-pressed="true">すべて</button>
 <button data-filter="technology" type="button" aria-pressed="false"><span>IT・技術</span><span>（2）</span></button>
-<button data-filter="languages" type="button" aria-pressed="false"><span>言語</span><span>（0）</span></button>
-<button data-filter="qualifications" type="button" aria-pressed="false"><span>資格</span><span>（0）</span></button>
+<button data-filter="languages" type="button" aria-pressed="false"><span>言語</span><span>（1）</span></button>
+<button data-filter="qualifications" type="button" aria-pressed="false"><span>資格</span><span>（1）</span></button>
 <!-- post-filters:end -->
       </div>
       </div>
-      <p class="sr-only" role="status" aria-live="polite" id="filter-result" data-i18n-dynamic>1件の投稿を表示</p>
+      <p class="sr-only" role="status" aria-live="polite" id="filter-result" data-i18n-dynamic>3件の投稿を表示</p>
       <section class="page-content" aria-label="投稿の一覧">
         <h2 class="sr-only">投稿の一覧</h2>
         <div class="project-grid" data-post-catalog>
           <!-- post-list:start -->
+<article class="project-card" data-category="languages qualifications">
+  <a class="project-link" href="/posts/toeic-600-to-800/">
+    <div class="project-image"><img src="/assets/art/toeic-study.svg?v=20261208-toeic-post" width="1200" height="630" loading="lazy" alt="TOEICを600点台から800点台へ。自作単語表と勉強方法" /></div>
+    <div class="project-caption">
+      <div>
+        <p class="project-type">言語 / 資格 <span>英語 / TOEIC</span></p>
+        <h2>TOEICを600点台から800点台に押し上げる単語表と勉強方法</h2>
+      </div>
+      <svg class="link-arrow project-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg>
+    </div>
+    <p class="project-description">600点台から850点までの振り返り。自作単語表、勉強時間の記録、GASで順番を変える方法を実画面とともに紹介します。</p>
+  </a>
+</article>
 <article class="project-card" data-category="technology">
   <a class="project-link" href="/posts/discord-role-bot/">
     <div class="project-image"><img src="/assets/art/discord-role-verification.svg?v=20261208-custom-bot" width="1200" height="630" loading="lazy" alt="ニーズに合わせた自作Discord BOT。購入者照合からロール付与までを自動化" /></div>
