@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="/css/styles.css?v=20261207-composition" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
     <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261208-table-labels" />
-    <link rel="stylesheet" href="/posts/toeic-600-to-800/style.css?v=20261208-phrases-evidence" />
+    <link rel="stylesheet" href="/posts/toeic-600-to-800/style.css?v=20261208-open-gas-guide" />
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
     <link rel="stylesheet" href="/css/layout.css?v=20261207-composition" />
@@ -213,9 +213,6 @@
             </section>
             <section id="gas-guide" class="guide-section" aria-labelledby="gas-guide-title">
               <h2 id="gas-guide-title"><span class="toeic-phrase">GASで順番を</span><span class="toeic-phrase">ランダムに変える方法。</span></h2>
-              <details class="toeic-details">
-                <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>画像付きの操作手順を開く</span></summary>
-                <div class="toeic-details-body">
                   <div class="toeic-step">
                     <h3>1. 配布シートを自分のドライブにコピーする</h3>
                     <p>上のスプレッドシートをGoogleアカウントで開き、<strong>［ファイル（File）→コピーを作成（Make a copy）］</strong>を選びます。以降は、自分のコピーで操作してください。</p>
@@ -234,9 +231,8 @@
                   <div class="toeic-step">
                     <h3>3. コピーされたGASを確認する</h3>
                     <p>スプレッドシート全体をコピーすると、紐づいているGASも一緒にコピーされます。左側の<strong>「Code.gs」</strong>を開き、<strong>「shuffleAllWordPairs」</strong>という関数が入っていれば、そのまま次の手順へ進んでください。通常、コードの貼り直しは不要です。</p>
-                    <details class="toeic-details">
-                      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>コードがない場合・掲載版に差し替える場合</span></summary>
-                      <div class="toeic-details-body">
+                    <div class="toeic-code-supplement">
+                      <h4>コードがない場合・掲載版に差し替える場合</h4>
                     <p>掲載版のコードには、元データのタブを指定する処理と、長い語句の折り返し表示も含めています。必要な場合は、コード右上のコピーアイコンで下のコードをコピーします。エディター内をクリックし、<kbd>Ctrl</kbd>＋<kbd>A</kbd>で全選択して貼り付けてください。Macでは<kbd>⌘</kbd>＋<kbd>A</kbd>を使います。</p>
                     <div class="guide-code-panel">
                       <div class="guide-code-tools">
@@ -331,8 +327,7 @@ function shuffleAllWordPairs() {
                     <figure class="guide-figure guide-screenshot">
                       <img src="/posts/toeic-600-to-800/screenshots/03-save-code.png?v=20261208-original-sheet" width="1060" height="480" alt="Code.gsに並べ替えコードを貼り付けたApps Scriptの編集画面" loading="lazy" decoding="async" />
                     </figure>
-                      </div>
-                    </details>
+                    </div>
                   </div>
                   <div class="toeic-step">
                     <h3>4. 関数を選んで実行する</h3>
@@ -360,8 +355,6 @@ function shuffleAllWordPairs() {
                     </figure>
                     <p>もう一度順番を変えたいときは、同じ関数を再び実行します。トリガーの追加やデプロイは必要ありません。</p>
                   </div>
-                </div>
-              </details>
             </section>
           </div>
         </div>

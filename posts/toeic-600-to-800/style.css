@@ -54,6 +54,8 @@
 .toeic-step + .toeic-step { margin-top: 2.5rem; }
 .toeic-step h3 { margin-top: 1.25rem; }
 .toeic-step .guide-figure { margin-block: 1rem; }
+.toeic-code-supplement { margin-top: 1.5rem; }
+.toeic-code-supplement h4 { margin-bottom: .75rem; font-size: 1rem; font-weight: 600; line-height: 1.8; word-break: auto-phrase; text-wrap: pretty; }
 .toeic-note { margin-top: 1rem; color: var(--muted); font-size: .875rem; }
 @media (max-width: 600px) {
   .toeic-score-table { font-size: .75rem; line-height: 1.7; }
