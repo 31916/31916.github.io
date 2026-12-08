@@ -98,6 +98,7 @@
 }
 @media (max-width: 600px) {
   .toeic-mobile-break { display: initial; }
+  .guide-drawer .guide-toc a { gap: .5rem; white-space: nowrap; }
   .guide-section .toeic-part-tips { padding-inline-start: 1rem; }
   .toeic-part-row { grid-template-columns: minmax(0, 1fr); row-gap: .375rem; }
   .toeic-part-content { padding-inline-start: .25rem; }
