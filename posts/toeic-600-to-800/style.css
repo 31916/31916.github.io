@@ -18,6 +18,7 @@
 .toeic-score-evidence > summary:hover { color: var(--ink); }
 .toeic-score-evidence > .toeic-details-body { padding: .5rem 0 0; }
 .toeic-evidence { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 20rem)); gap: 1rem; }
+.toeic-original-score img { display: block; max-width: 100%; height: auto; }
 .toeic-evidence figure { width: 100%; max-width: 20rem; margin: 0; }
 .toeic-evidence img { display: block; width: 100%; height: auto; }
 .toeic-pdf-preview { margin-top: 1.5rem; border: 1px solid var(--line); background: #fff; }
