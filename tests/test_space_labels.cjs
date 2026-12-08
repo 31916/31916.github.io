@@ -52,7 +52,7 @@ for (const [width, height] of [[1440, 900], [390, 844], [844, 390], [320, 568]])
     for (const [x, y] of directions) {
       const { moons, place, boxes, languageBounds, at } = await scene(width, height, 4);
       moons.forEach((moon, i) => {
-        moon.halfWidth = [62, 58, 70, 57][i];
+        moon.halfWidth = [62.2265625, 58.5546875, 70.9375, 57.828125][i];
         at(moon, x + i * .001, y + i * .001);
       });
       for (let frame = 0; frame < 120; frame++) {

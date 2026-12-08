@@ -505,8 +505,9 @@ export async function createUniverse({ canvas, sections, getState, onOpen, onTop
   for (const moon of moons) moon.labelNudge = new THREE.Vector2();
   function measureLabels() {
     for (const moon of moons) {
-      moon.halfWidth = moon.button.offsetWidth / 2;
-      moon.halfHeight = moon.button.offsetHeight / 2;
+      const bounds = moon.button.getBoundingClientRect();
+      moon.halfWidth = bounds.width / 2;
+      moon.halfHeight = bounds.height / 2;
     }
     languageBounds = languagePicker.getBoundingClientRect();
   }
