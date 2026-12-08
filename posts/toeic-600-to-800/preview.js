@@ -5,7 +5,6 @@ document.querySelectorAll("[data-pdf-preview]").forEach((preview) => {
   const previous = preview.querySelector("[data-pdf-previous]");
   const next = preview.querySelector("[data-pdf-next]");
   const selection = preview.querySelector("[data-pdf-selection]");
-  const viewport = preview.querySelector("[data-pdf-viewport]");
   let current = 0;
 
   function showPage(index) {
@@ -14,7 +13,6 @@ document.querySelectorAll("[data-pdf-preview]").forEach((preview) => {
     previous.disabled = current === 0;
     next.disabled = current === pages.length - 1;
     selection.value = String(current + 1);
-    viewport.scrollTop = 0;
   }
 
   previous.addEventListener("click", () => showPage(current - 1));
