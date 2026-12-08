@@ -9,7 +9,7 @@ import {
   sortHandResults,
   standardizeFeature,
   SUPPORTED_GESTURES,
-} from "../handshape/gesture-utils.mjs";
+} from "../syukei/gesture-utils.mjs";
 
 function landmarks(offset = 0) {
   return Array.from({ length: 21 }, (_, index) => ({

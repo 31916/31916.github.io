@@ -39,7 +39,7 @@
       "tech": "JavaScript / MediaPipe",
       "title": "日本手話の手形認識",
       "description": "公開データから学習したモデルで、左右の手の静止指文字41種類と信頼度を判定します。",
-      "href": "/handshape/",
+      "href": "/syukei/",
       "image": {
         "src": "/assets/art/handshape-comparison.webp",
         "width": 1120,

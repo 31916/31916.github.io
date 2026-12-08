@@ -1,15 +1,15 @@
 "use strict";
 
-const CACHE = "handshape-shell-v17";
+const CACHE = "syukei-shell-v17";
 const SHELL = [
-  "/handshape/",
-  "/handshape/style.css?v=20261208-responsive",
-  "/handshape/app.js?v=20261208-credit",
-  "/handshape/gesture-utils.mjs",
-  "/handshape/fingerspelling-model.json?v=50",
-  "/handshape/fingerspelling.mjs?v=50",
-  "/handshape/supported-handshapes.svg",
-  "/handshape/manifest.webmanifest",
+  "/syukei/",
+  "/syukei/style.css?v=20261208-responsive",
+  "/syukei/app.js?v=20261208-credit",
+  "/syukei/gesture-utils.mjs",
+  "/syukei/fingerspelling-model.json?v=50",
+  "/syukei/fingerspelling.mjs?v=50",
+  "/syukei/supported-handshapes.svg",
+  "/syukei/manifest.webmanifest",
   "/assets/art/favicon.svg?v=20261111-mist-dot",
   "/css/styles.css?v=20261207-fluid-layout",
   "/google-forms-profile/style.css?v=20261205-title-category",
@@ -30,7 +30,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key.startsWith("handshape-shell-") && key !== CACHE).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith("syukei-shell-") && key !== CACHE).map((key) => caches.delete(key))))
       .then(() => self.clients.claim()),
   );
 });
@@ -43,16 +43,16 @@ self.addEventListener("fetch", (event) => {
       fetch(event.request)
         .then((response) => {
           const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put("/handshape/", copy));
+          caches.open(CACHE).then((cache) => cache.put("/syukei/", copy));
           return response;
         })
-        .catch(() => caches.match("/handshape/")),
+        .catch(() => caches.match("/syukei/")),
     );
     return;
   }
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request).then((response) => {
-      if (response.ok && url.pathname.startsWith("/handshape/")) {
+      if (response.ok && url.pathname.startsWith("/syukei/")) {
         const copy = response.clone();
         caches.open(CACHE).then((cache) => cache.put(event.request, copy));
       }

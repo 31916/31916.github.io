@@ -59,7 +59,7 @@
     "/resume/",
     "/about/",
     "/hobbies/",
-    "/handshape/",
+    "/syukei/",
     "/404.html",
   ]);
   const socialImages = [

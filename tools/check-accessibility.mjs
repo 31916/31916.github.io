@@ -15,7 +15,7 @@ const ROUTES = [
   "/posts/",
   "/posts/discord-role-bot/",
   "/hobbies/",
-  "/handshape/",
+  "/syukei/",
   "/google-forms-profile/",
   "/IMELayoutRouter/",
   "/IMELayoutRouter/en.html",

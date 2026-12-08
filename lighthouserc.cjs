@@ -15,7 +15,7 @@ module.exports = {
       url: [
         "http://localhost/",
         "http://localhost/projects/",
-        "http://localhost/handshape/"
+        "http://localhost/syukei/"
       ],
       numberOfRuns: 2,
       settings: {

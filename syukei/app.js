@@ -5,7 +5,7 @@ const MEDIAPIPE_VERSION = "1.3.0";
 const MEDIAPIPE_MODULE = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}/+esm`;
 const MEDIAPIPE_WASM = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}/wasm`;
 const HAND_MODEL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
-const CLASSIFIER_MODEL = "/handshape/fingerspelling-model.json?v=50";
+const CLASSIFIER_MODEL = "/syukei/fingerspelling-model.json?v=50";
 
 const CONNECTIONS = [
   [0, 1], [1, 2], [2, 3], [3, 4],
@@ -406,5 +406,5 @@ applyCopy();
 loadClassifier().catch(() => {});
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-  navigator.serviceWorker.register("/handshape/service-worker.js").catch(() => {});
+  navigator.serviceWorker.register("/syukei/service-worker.js").catch(() => {});
 }
