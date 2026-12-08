@@ -638,7 +638,7 @@ export async function createUniverse({ canvas, sections, getState, onOpen, onTop
     const clamp = THREE.MathUtils.clamp;
     const centerX = width / 2, centerY = height / 2;
     const projection = camera.projectionMatrix.elements;
-    const decay = reduced ? 0 : Math.exp(-16 * dt);
+    const decay = reduced ? 0 : Math.exp(-8 * dt);
     const layout = moons.map((moon, order) => {
       projected.copy(moon.world).applyMatrix4(camera.matrixWorldInverse);
       // Keep the projected direction on the same side when a moon passes the near plane.
@@ -666,6 +666,33 @@ export async function createUniverse({ canvas, sections, getState, onOpen, onTop
       const y = clamp(baseY + moon.labelNudge.y * decay, ...rangeY);
       return { moon, order, x, y, baseX, baseY, halfWidth, halfHeight, rangeX, rangeY, pin };
     });
+    function moveApart(a, b, axis, amount, direction) {
+      const range = axis === 'x' ? 'rangeX' : 'rangeY';
+      const roomA = direction < 0 ? a[axis] - a[range][0] : a[range][1] - a[axis];
+      const roomB = direction < 0 ? b[range][1] - b[axis] : b[axis] - b[range][0];
+      if (roomA + roomB < amount) return false;
+      let moveA = Math.min(amount / 2, roomA);
+      const moveB = Math.min(amount - moveA, roomB);
+      moveA = Math.min(amount - moveB, roomA);
+      a[axis] += direction * moveA;
+      b[axis] -= direction * moveB;
+      return true;
+    }
+    for (let i = 0; i < layout.length; i++) {
+      for (let j = i + 1; j < layout.length; j++) {
+        const a = layout[i], b = layout[j];
+        const crossY = (a.y - b.y) * (a.baseY - b.baseY) < 0;
+        const crossX = (a.x - b.x) * (a.baseX - b.baseX) < 0;
+        const axis = crossY ? 'x' : crossX ? 'y' : null;
+        if (!axis) continue;
+        const gap = axis === 'x' ? a.halfWidth + b.halfWidth + 12 : a.halfHeight + b.halfHeight + 12;
+        if (Math.abs(a[axis] - b[axis]) >= gap) continue;
+        const base = axis === 'x' ? 'baseX' : 'baseY';
+        const direction = a[axis] === b[axis] ? (a.order < b.order ? -1 : 1) : a[axis] < b[axis] ? -1 : 1;
+        const amount = Math.max(0, gap - direction * (a[base] - b[base])) * (1 - decay);
+        moveApart(a, b, axis, amount, direction);
+      }
+    }
     function separate(a, b, relaxEdge) {
       const gapX = a.halfWidth + b.halfWidth + 4;
       const gapY = a.halfHeight + b.halfHeight + 4;
@@ -676,18 +703,10 @@ export async function createUniverse({ canvas, sections, getState, onOpen, onTop
       const horizontal = sameEdge ? a.pin === 'y' : gapX - Math.abs(a.x - b.x) < gapY - Math.abs(a.y - b.y);
       const axes = horizontal ? ['x', 'y'] : ['y', 'x'];
       for (const axis of axes) {
-        const [range, gap] = axis === 'x' ? ['rangeX', gapX] : ['rangeY', gapY];
+        const gap = axis === 'x' ? gapX : gapY;
         const direction = a[axis] === b[axis] ? (a.order < b.order ? -1 : 1) : a[axis] < b[axis] ? -1 : 1;
         const overlap = gap - direction * (a[axis] - b[axis]);
-        const roomA = direction < 0 ? a[axis] - a[range][0] : a[range][1] - a[axis];
-        const roomB = direction < 0 ? b[range][1] - b[axis] : b[axis] - b[range][0];
-        if (roomA + roomB < overlap) continue;
-        let moveA = Math.min(overlap / 2, roomA);
-        const moveB = Math.min(overlap - moveA, roomB);
-        moveA = Math.min(overlap - moveB, roomA);
-        a[axis] += direction * moveA;
-        b[axis] -= direction * moveB;
-        return true;
+        if (moveApart(a, b, axis, overlap, direction)) return true;
       }
     }
     for (let pass = 0; pass < 24; pass++) {
@@ -699,8 +718,115 @@ export async function createUniverse({ canvas, sections, getState, onOpen, onTop
       }
       if (!moved) break;
     }
+    let crowded = false;
+    for (let i = 0; i < layout.length; i++) {
+      for (let j = i + 1; j < layout.length; j++) {
+        const a = layout[i], b = layout[j];
+        if (Math.abs(a.x - b.x) < a.halfWidth + b.halfWidth + .1 &&
+            Math.abs(a.y - b.y) < a.halfHeight + b.halfHeight + .1) crowded = true;
+      }
+    }
+    if (crowded) {
+      const placed = [];
+      for (const item of layout) {
+        const xs = [item.x, ...item.rangeX], ys = [item.y, ...item.rangeY];
+        for (const other of placed) {
+          for (const direction of [-1, 1]) {
+            xs.push(clamp(other.x + direction * (other.halfWidth + item.halfWidth + 4), ...item.rangeX));
+            ys.push(clamp(other.y + direction * (other.halfHeight + item.halfHeight + 4), ...item.rangeY));
+          }
+        }
+        let bestX = item.x, bestY = item.y, bestCost = Infinity;
+        for (const x of xs) for (const y of ys) {
+          if (placed.some(other => Math.abs(x - other.x) < item.halfWidth + other.halfWidth + 3.99 &&
+              Math.abs(y - other.y) < item.halfHeight + other.halfHeight + 3.99)) continue;
+          const cost = (x - item.x) ** 2 + (y - item.y) ** 2;
+          if (cost < bestCost) { bestX = x; bestY = y; bestCost = cost; }
+        }
+        item.x = bestX; item.y = bestY;
+        placed.push(item);
+      }
+    }
+    let previousSafe = !reduced && layout.every(item => item.moon.labelX >= item.rangeX[0] && item.moon.labelX <= item.rangeX[1] &&
+      item.moon.labelY >= item.rangeY[0] && item.moon.labelY <= item.rangeY[1]);
+    for (let i = 0; previousSafe && i < layout.length; i++) for (let j = i + 1; j < layout.length; j++) {
+      const a = layout[i], b = layout[j];
+      if (Math.abs(a.moon.labelX - b.moon.labelX) < a.halfWidth + b.halfWidth + .01 &&
+          Math.abs(a.moon.labelY - b.moon.labelY) < a.halfHeight + b.halfHeight + .01) previousSafe = false;
+    }
+    if (previousSafe) {
+      let goalsClear = true;
+      for (let i = 0; i < layout.length; i++) for (let j = i + 1; j < layout.length; j++) {
+        const a = layout[i], b = layout[j];
+        if (Math.abs(a.baseX - b.baseX) < a.halfWidth + b.halfWidth + 4 &&
+            Math.abs(a.baseY - b.baseY) < a.halfHeight + b.halfHeight + 4) goalsClear = false;
+      }
+      if (!goalsClear) for (const { moon } of layout) delete moon.labelDetour;
+      const limit = Math.max(width, height) * 2 * dt;
+      const moving = layout.map(item => ({ ...item,
+        targetX: clamp(item.moon.labelDetour?.x ?? item.x, ...item.rangeX),
+        targetY: clamp(item.moon.labelDetour?.y ?? item.y, ...item.rangeY),
+        x: item.moon.labelX, y: item.moon.labelY, remainingX: limit, remainingY: limit }));
+      function allowedStep(item, axis, step) {
+        const cross = axis === 'x' ? 'y' : 'x';
+        const size = axis === 'x' ? 'halfWidth' : 'halfHeight';
+        const crossSize = axis === 'x' ? 'halfHeight' : 'halfWidth';
+        for (const other of moving) {
+          if (other === item || Math.abs(item[cross] - other[cross]) >= item[crossSize] + other[crossSize] + 3.98) continue;
+          const gap = item[size] + other[size] + 3.98;
+          if (step > 0 && item[axis] <= other[axis]) step = Math.min(step, Math.max(0, other[axis] - gap - item[axis]));
+          if (step < 0 && item[axis] >= other[axis]) step = Math.max(step, Math.min(0, other[axis] + gap - item[axis]));
+        }
+        return step;
+      }
+      for (let pass = 0; pass < 3; pass++) {
+        let moved = false;
+        for (const item of moving) for (const axis of ['x', 'y']) {
+          const horizontal = axis === 'x';
+          const target = horizontal ? 'targetX' : 'targetY';
+          const remaining = horizontal ? 'remainingX' : 'remainingY';
+          const step = allowedStep(item, axis, clamp(item[target] - item[axis], -item[remaining], item[remaining]));
+          if (Math.abs(step) > .0001) {
+            item[axis] += step;
+            item[remaining] -= Math.abs(step);
+            moved = true;
+          }
+        }
+        if (!moved) break;
+      }
+      for (const item of moving) {
+        const { moon } = item;
+        if (moon.labelDetour && Math.hypot(item.x - item.targetX, item.y - item.targetY) < .1) delete moon.labelDetour;
+        const stuck = goalsClear && Math.hypot(item.x - moon.labelX, item.y - moon.labelY) < .05 &&
+          Math.hypot(item.x - item.baseX, item.y - item.baseY) > 1;
+        moon.labelStuckFrames = stuck ? (moon.labelStuckFrames ?? 0) + 1 : 0;
+        if (moon.labelStuckFrames < 3) continue;
+        let best, bestCost = Infinity;
+        for (const axis of ['x', 'y']) {
+          const range = axis === 'x' ? item.rangeX : item.rangeY;
+          const size = axis === 'x' ? 'halfWidth' : 'halfHeight';
+          const options = [...range];
+          for (const other of moving) if (other !== item) {
+            options.push(clamp(other[axis] - other[size] - item[size] - 4, ...range));
+            options.push(clamp(other[axis] + other[size] + item[size] + 4, ...range));
+          }
+          for (const value of options) {
+            const distance = value - item[axis];
+            if (Math.abs(distance) < 1 || Math.abs(allowedStep(item, axis, distance) - distance) > .01) continue;
+            const x = axis === 'x' ? value : item.x, y = axis === 'y' ? value : item.y;
+            const cost = Math.hypot(x - item.baseX, y - item.baseY) + .05 * Math.abs(distance);
+            if (cost < bestCost) { best = { x, y }; bestCost = cost; }
+          }
+        }
+        if (best) { moon.labelDetour = best; moon.labelStuckFrames = 0; }
+      }
+      layout.forEach((item, i) => { item.x = moving[i].x; item.y = moving[i].y; });
+    } else {
+      for (const { moon } of layout) { delete moon.labelDetour; moon.labelStuckFrames = 0; }
+    }
     for (const { moon, x, y, baseX, baseY } of layout) {
       moon.labelNudge.set(x - baseX, y - baseY);
+      moon.labelX = x; moon.labelY = y;
       moon.button.style.left = `${x.toFixed(2)}px`;
       moon.button.style.top = `${y.toFixed(2)}px`;
     }

@@ -110,6 +110,66 @@ test('labels stay visible when scattered moons cross the camera near plane', asy
   }
 });
 
+test('longer labels are separated immediately after a language change', async () => {
+  const { moons, place, boxes, languageBounds } = await scene(320, 568, 4);
+  for (let frame = 0; frame < 120; frame++) place(1 / 60, false);
+  moons.forEach(moon => { moon.halfWidth = 70.9375; });
+  place(1 / 60, false);
+  visibleAndSeparated(boxes(), 320, 568, languageBounds.bottom, 'longer translated labels');
+});
+
+test('varied edge placements keep all four labels visible and separated', async () => {
+  let seed = 31916;
+  const random = () => ((seed = seed * 16807 % 2147483647) - 1) / 2147483646;
+  for (const [width, height] of [[1440, 900], [390, 844], [844, 390], [320, 568]]) {
+    const { moons, place, boxes, languageBounds, at } = await scene(width, height, 4);
+    moons.forEach((moon, i) => { moon.halfWidth = [50.2265625, 50.5546875, 58.9375, 47.828125][i]; });
+    for (let sample = 0; sample < 3000; sample++) {
+      moons.forEach(moon => {
+        at(moon, (random() - .5) * 12, (random() - .5) * 12);
+        moon.labelNudge.set(0, 0);
+      });
+      place(1 / 60, false);
+      visibleAndSeparated(boxes(), width, height, languageBounds.bottom, `${width}x${height}, sample ${sample}`);
+    }
+  }
+});
+
+test('varied return paths stay separated and settle within one pixel', async () => {
+  let seed = 31916;
+  const random = () => ((seed = seed * 16807 % 2147483647) - 1) / 2147483646;
+  for (const [width, height] of [[1440, 900], [390, 844], [844, 390], [320, 568]]) {
+    for (let sample = 0; sample < 16; sample++) {
+      const { moons, place, boxes, languageBounds, at } = await scene(width, height, 4);
+      const start = [[-.65, .25], [.65, .25], [-.65, -.45], [.65, -.45]];
+      const target = moons.map(() => [(random() - .5) * 10, (random() - .5) * 10]);
+      moons.forEach((moon, i) => at(moon, ...start[i]));
+      for (let frame = 0; frame < 120; frame++) place(1 / 60, false);
+      const resting = boxes();
+      let previous = resting;
+      for (let frame = 0; frame <= 540; frame++) {
+        const amount = frame <= 360 ? Math.sin(Math.PI * frame / 360) ** 2 : 0;
+        moons.forEach((moon, i) => at(moon,
+          start[i][0] + (target[i][0] - start[i][0]) * amount,
+          start[i][1] + (target[i][1] - start[i][1]) * amount));
+        place(1 / 60, false);
+        const current = boxes();
+        visibleAndSeparated(current, width, height, languageBounds.bottom, `${width}x${height}, path ${sample}, frame ${frame}`);
+        if (frame >= 180) current.forEach((box, i) => {
+          const movement = Math.hypot(box.left - previous[i].left, box.top - previous[i].top);
+          assert.ok(movement < Math.max(width, height) * .05,
+            JSON.stringify({width,height,sample,frame,i,movement,current,previous,target}));
+        });
+        previous = current;
+      }
+      boxes().forEach((box, i) => {
+        assert.ok(Math.hypot(box.left - resting[i].left, box.top - resting[i].top) < 1,
+          JSON.stringify({ width, height, sample, i, box, resting: resting[i] }));
+      });
+    }
+  }
+});
+
 for (const [width, height] of [[1440, 900], [390, 844], [844, 390], [320, 568]]) {
   test(`labels above the viewport stay below the header at ${width}x${height}`, async () => {
     const { place, boxes, languageBounds } = await scene(width, height);
