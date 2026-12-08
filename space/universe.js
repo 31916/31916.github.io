@@ -637,66 +637,69 @@ export async function createUniverse({ canvas, sections, getState, onOpen, onTop
     const clamp = THREE.MathUtils.clamp;
     const centerX = width / 2, centerY = height / 2;
     const projection = camera.projectionMatrix.elements;
-    const layout = moons.map(moon => {
+    const decay = reduced ? 0 : Math.exp(-16 * dt);
+    const layout = moons.map((moon, order) => {
       projected.copy(moon.world).applyMatrix4(camera.matrixWorldInverse);
       // Keep the projected direction on the same side when a moon passes the near plane.
       const depth = Math.max(-projected.z, camera.near);
-      const moonX = centerX * (1 + projected.x * projection[0] / depth);
-      const moonY = centerY * (1 - projected.y * projection[5] / depth);
+      const moonX = centerX * (1 + projected.x * projection[0] / depth - projection[8]);
+      const moonY = centerY * (1 - projected.y * projection[5] / depth + projection[9]);
       const inDepth = -projected.z >= camera.near && -projected.z <= camera.far;
       const edgeDistance = Math.min(moonX, width - moonX, moonY, height - moonY);
       const { halfWidth, halfHeight } = moon;
       const insetX = Math.min(centerX, halfWidth + 6);
       const insetY = Math.min(centerY, halfHeight + 6);
       const rangeX = [insetX, width - insetX];
-      const rangeY = [Math.min(centerY, Math.max(insetY, languageBounds.bottom + insetY)), height - insetY];
+      const rangeY = [Math.min(height - insetY, Math.max(insetY, languageBounds.bottom + insetY)), height - insetY];
+      const originY = clamp(centerY, ...rangeY);
       const dx = moonX - centerX;
-      let dy = moonY - centerY + (inDepth ? 34 * THREE.MathUtils.smoothstep(edgeDistance, 0, 65) : 0);
+      let dy = moonY - originY + (inDepth ? 34 * THREE.MathUtils.smoothstep(edgeDistance, 0, 65) : 0);
       if (!inDepth && dx === 0 && dy === 0) dy = -1;
       // Intersect the direction from the center with this label's safe rectangle.
       const stepX = dx === 0 ? Infinity : (centerX - insetX) / Math.abs(dx);
-      const stepY = dy === 0 ? Infinity : (dy < 0 ? centerY - rangeY[0] : rangeY[1] - centerY) / Math.abs(dy);
+      const stepY = dy === 0 ? Infinity : (dy < 0 ? originY - rangeY[0] : rangeY[1] - originY) / Math.abs(dy);
       const step = Math.min(inDepth ? 1 : Infinity, stepX, stepY);
       const pin = step < 1 || !inDepth ? (stepX < stepY ? 'x' : 'y') : null;
-      const x = centerX + dx * step, y = centerY + dy * step;
-      return { moon, x, y, baseX: x, baseY: y, halfWidth, halfHeight, rangeX, rangeY, pin };
+      const baseX = centerX + dx * step, baseY = originY + dy * step;
+      const x = clamp(baseX + moon.labelNudge.x * decay, ...rangeX);
+      const y = clamp(baseY + moon.labelNudge.y * decay, ...rangeY);
+      return { moon, order, x, y, baseX, baseY, halfWidth, halfHeight, rangeX, rangeY, pin };
     });
-    const menu = {
-      x: languageBounds.x + languageBounds.width / 2,
-      y: languageBounds.y + languageBounds.height / 2,
-      halfWidth: languageBounds.width / 2,
-      halfHeight: languageBounds.height / 2,
-    };
-    function separate(a, b) {
+    function separate(a, b, relaxEdge) {
       const gapX = a.halfWidth + b.halfWidth + 4;
       const gapY = a.halfHeight + b.halfHeight + 4;
       if (Math.abs(a.x - b.x) >= gapX || Math.abs(a.y - b.y) >= gapY) return;
-      const axes = a.pin === 'y' || b.pin === 'y' ? ['x', 'y'] : ['y', 'x'];
+      const sameEdge = !relaxEdge && a.pin && a.pin === b.pin &&
+        Math.abs(a[a.pin] - a[a.pin === 'x' ? 'baseX' : 'baseY']) < .1 &&
+        Math.abs(b[b.pin] - b[b.pin === 'x' ? 'baseX' : 'baseY']) < .1;
+      const horizontal = sameEdge ? a.pin === 'y' : gapX - Math.abs(a.x - b.x) < gapY - Math.abs(a.y - b.y);
+      const axes = horizontal ? ['x', 'y'] : ['y', 'x'];
       for (const axis of axes) {
-        const moveA = a.pin !== axis, moveB = b !== menu && b.pin !== axis;
-        if (!moveA && !moveB) continue;
         const [range, gap] = axis === 'x' ? ['rangeX', gapX] : ['rangeY', gapY];
-        const direction = b === menu ? (axis === 'x' ? -1 : 1) : a[axis] < b[axis] ? -1 : 1;
+        const direction = a[axis] === b[axis] ? (a.order < b.order ? -1 : 1) : a[axis] < b[axis] ? -1 : 1;
         const overlap = gap - direction * (a[axis] - b[axis]);
-        const shift = overlap / (Number(moveA) + Number(moveB));
-        const start = a[axis] - b[axis];
-        if (moveA) a[axis] = clamp(a[axis] + direction * shift, ...a[range]);
-        if (moveB) b[axis] = clamp(b[axis] - direction * shift, ...b[range]);
-        if (Math.abs(a[axis] - b[axis] - start) > .01) break;
+        const roomA = direction < 0 ? a[axis] - a[range][0] : a[range][1] - a[axis];
+        const roomB = direction < 0 ? b[range][1] - b[axis] : b[axis] - b[range][0];
+        if (roomA + roomB < overlap) continue;
+        let moveA = Math.min(overlap / 2, roomA);
+        const moveB = Math.min(overlap - moveA, roomB);
+        moveA = Math.min(overlap - moveB, roomA);
+        a[axis] += direction * moveA;
+        b[axis] -= direction * moveB;
+        return true;
       }
     }
-    for (let pass = 0; pass < 8; pass++) {
+    for (let pass = 0; pass < 24; pass++) {
+      let moved = false;
       for (let i = 0; i < layout.length; i++) {
-        for (let j = i + 1; j < layout.length; j++) separate(layout[i], layout[j]);
-        separate(layout[i], menu);
+        for (let j = i + 1; j < layout.length; j++) {
+          if (separate(layout[i], layout[j], pass >= 8)) moved = true;
+        }
       }
+      if (!moved) break;
     }
-    const easing = reduced ? 1 : 1 - Math.exp(-16 * dt);
-    for (const { moon, x: targetX, y: targetY, baseX, baseY, rangeX, rangeY, pin } of layout) {
-      const nudge = moon.labelNudge;
-      nudge.x = pin === 'x' ? 0 : THREE.MathUtils.lerp(nudge.x, targetX - baseX, easing);
-      nudge.y = pin === 'y' ? 0 : THREE.MathUtils.lerp(nudge.y, targetY - baseY, easing);
-      const x = clamp(baseX + nudge.x, ...rangeX), y = clamp(baseY + nudge.y, ...rangeY);
+    for (const { moon, x, y, baseX, baseY } of layout) {
+      moon.labelNudge.set(x - baseX, y - baseY);
       moon.button.style.left = `${x.toFixed(2)}px`;
       moon.button.style.top = `${y.toFixed(2)}px`;
     }
