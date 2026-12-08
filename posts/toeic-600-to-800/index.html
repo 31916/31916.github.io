@@ -21,11 +21,12 @@
     <link rel="stylesheet" href="/css/styles.css?v=20261207-composition" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
     <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261208-table-labels" />
-    <link rel="stylesheet" href="/posts/toeic-600-to-800/style.css?v=20261208-document-previews" />
+    <link rel="stylesheet" href="/posts/toeic-600-to-800/style.css?v=20261208-readable-previews" />
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
     <link rel="stylesheet" href="/css/layout.css?v=20261207-composition" />
     <script src="/js/scripts.js?v=20261208-multi-topic" defer></script>
+    <script src="/posts/toeic-600-to-800/preview.js?v=20261208-readable-previews" defer></script>
     <script src="/js/article-navigation.js?v=20261205-reading-navigation-v2" defer></script>
     <script src="/google-forms-profile/article.js?v=20261205-reading-navigation-v2" defer></script>
   </head>
@@ -128,7 +129,27 @@
             <section id="vocabulary" class="guide-section" aria-labelledby="vocabulary-title">
               <h2 id="vocabulary-title">当時使っていた、自作の単語表。</h2>
               <p>こちらが私の当時使用していた単語表です。これから勉強する方が、自分に合った単語表を作るときの参考になれば嬉しいです。</p>
-              <iframe class="toeic-document-preview" src="https://drive.google.com/file/d/1qJikJb3FFJ_A6wMVVsNhbVTa50TbfPnv/preview" title="自作単語表のPDFプレビュー" loading="lazy" allowfullscreen></iframe>
+              <div class="toeic-pdf-preview" data-pdf-preview>
+                <div class="toeic-pdf-controls" data-pdf-controls hidden>
+                  <button type="button" data-pdf-previous aria-label="PDFの前のページ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+                  <label>ページ<select data-pdf-selection><option value="1">1 / 12</option><option value="2">2 / 12</option><option value="3">3 / 12</option><option value="4">4 / 12</option><option value="5">5 / 12</option><option value="6">6 / 12</option><option value="7">7 / 12</option><option value="8">8 / 12</option><option value="9">9 / 12</option><option value="10">10 / 12</option><option value="11">11 / 12</option><option value="12">12 / 12</option></select></label>
+                  <button type="button" data-pdf-next aria-label="PDFの次のページ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+                </div>
+                <div class="toeic-pdf-viewport" data-pdf-viewport tabindex="0" role="region" aria-label="単語表PDFのプレビュー">
+                  <figure class="toeic-pdf-page" data-pdf-page="1"><img src="/posts/toeic-600-to-800/pdf-pages/page-01.webp" width="1685" height="2548" alt="自作単語表PDFの1ページ目（全12ページ）" loading="lazy" decoding="async" /></figure>
+                  <figure class="toeic-pdf-page" data-pdf-page="2" hidden><img src="/posts/toeic-600-to-800/pdf-pages/page-02.webp" width="1685" height="2548" alt="自作単語表PDFの2ページ目（全12ページ）" loading="lazy" decoding="async" /></figure>
+                  <figure class="toeic-pdf-page" data-pdf-page="3" hidden><img src="/posts/toeic-600-to-800/pdf-pages/page-03.webp" width="1685" height="2548" alt="自作単語表PDFの3ページ目（全12ページ）" loading="lazy" decoding="async" /></figure>
+                  <figure class="toeic-pdf-page" data-pdf-page="4" hidden><img src="/posts/toeic-600-to-800/pdf-pages/page-04.webp" width="1685" height="2548" alt="自作単語表PDFの4ページ目（全12ページ）" loading="lazy" decoding="async" /></figure>
+                  <figure class="toeic-pdf-page" data-pdf-page="5" hidden><img src="/posts/toeic-600-to-800/pdf-pages/page-05.webp" width="1685" height="2548" alt="自作単語表PDFの5ページ目（全12ページ）" loading="lazy" decoding="async" /></figure>
+                  <figure class="toeic-pdf-page" data-pdf-page="6" hidden><img src="/posts/toeic-600-to-800/pdf-pages/page-06.webp" width="1685" height="2548" alt="自作単語表PDFの6ページ目（全12ページ）" loading="lazy" decoding="async" /></figure>
+                  <figure class="toeic-pdf-page" data-pdf-page="7" hidden><img src="/posts/toeic-600-to-800/pdf-pages/page-07.webp" width="1685" height="2548" alt="自作単語表PDFの7ページ目（全12ページ）" loading="lazy" decoding="async" /></figure>
+                  <figure class="toeic-pdf-page" data-pdf-page="8" hidden><img src="/posts/toeic-600-to-800/pdf-pages/page-08.webp" width="1685" height="2548" alt="自作単語表PDFの8ページ目（全12ページ）" loading="lazy" decoding="async" /></figure>
+                  <figure class="toeic-pdf-page" data-pdf-page="9" hidden><img src="/posts/toeic-600-to-800/pdf-pages/page-09.webp" width="1685" height="2548" alt="自作単語表PDFの9ページ目（全12ページ）" loading="lazy" decoding="async" /></figure>
+                  <figure class="toeic-pdf-page" data-pdf-page="10" hidden><img src="/posts/toeic-600-to-800/pdf-pages/page-10.webp" width="1685" height="2548" alt="自作単語表PDFの10ページ目（全12ページ）" loading="lazy" decoding="async" /></figure>
+                  <figure class="toeic-pdf-page" data-pdf-page="11" hidden><img src="/posts/toeic-600-to-800/pdf-pages/page-11.webp" width="1685" height="2548" alt="自作単語表PDFの11ページ目（全12ページ）" loading="lazy" decoding="async" /></figure>
+                  <figure class="toeic-pdf-page" data-pdf-page="12" hidden><img src="/posts/toeic-600-to-800/pdf-pages/page-12.webp" width="1685" height="2548" alt="自作単語表PDFの12ページ目（全12ページ）" loading="lazy" decoding="async" /></figure>
+                </div>
+              </div>
               <div class="toeic-resources">
                 <a href="https://drive.google.com/file/d/1qJikJb3FFJ_A6wMVVsNhbVTa50TbfPnv/view?usp=sharing" target="_blank" rel="noopener">自作の単語表を開く（PDF）</a>
               </div>
@@ -137,7 +158,9 @@
             <section id="shuffle" class="guide-section" aria-labelledby="shuffle-title">
               <h2 id="shuffle-title">順番で覚えないために、ランダムに並べる。</h2>
               <p>同じ配置の単語表を使っていると、単語そのものではなく、場所や順番で覚えてしまうことがあると思います。そこで、GASを使って順番をランダムに変える勉強方法もおすすめします。</p>
-              <iframe class="toeic-document-preview toeic-sheet-preview" src="https://docs.google.com/spreadsheets/d/1nshF0-QRjsxYSsi5tSmVOSp7Bxx7JMaI_RQLiGxG93Q/preview?gid=0" title="単語表のGoogleスプレッドシートプレビュー" loading="lazy"></iframe>
+              <div class="toeic-sheet-frame">
+                <iframe class="toeic-document-preview toeic-sheet-preview" src="https://docs.google.com/spreadsheets/d/1nshF0-QRjsxYSsi5tSmVOSp7Bxx7JMaI_RQLiGxG93Q/preview?gid=0" title="単語表のGoogleスプレッドシートプレビュー" loading="lazy"></iframe>
+              </div>
               <div class="toeic-resources">
                 <a href="https://docs.google.com/spreadsheets/d/1nshF0-QRjsxYSsi5tSmVOSp7Bxx7JMaI_RQLiGxG93Q/edit?usp=sharing" target="_blank" rel="noopener">ランダム並べ替え用のスプレッドシートを開く</a>
               </div>
@@ -164,8 +187,12 @@
                     </figure>
                   </div>
                   <div class="toeic-step">
-                    <h3>3. コードを貼り付けて保存する</h3>
-                    <p>左側の<strong>「Code.gs」</strong>を開き、コード右上のコピーアイコンで下のコードをコピーします。エディター内をクリックし、<kbd>Ctrl</kbd>＋<kbd>A</kbd>で全選択して貼り付けてください。Macでは<kbd>⌘</kbd>＋<kbd>A</kbd>を使います。付属のコードが入っていても、全体を置き換えます。</p>
+                    <h3>3. コピーされたGASを確認する</h3>
+                    <p>スプレッドシート全体をコピーすると、紐づいているGASも一緒にコピーされます。左側の<strong>「Code.gs」</strong>を開き、<strong>「shuffleAllWordPairs」</strong>という関数が入っていれば、そのまま次の手順へ進んでください。通常、コードの貼り直しは不要です。</p>
+                    <details class="toeic-details">
+                      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>コードがない場合・掲載版に差し替える場合</span></summary>
+                      <div class="toeic-details-body">
+                    <p>掲載版のコードには、元データのタブを指定する処理と、長い語句の折り返し表示も含めています。必要な場合は、コード右上のコピーアイコンで下のコードをコピーします。エディター内をクリックし、<kbd>Ctrl</kbd>＋<kbd>A</kbd>で全選択して貼り付けてください。Macでは<kbd>⌘</kbd>＋<kbd>A</kbd>を使います。</p>
                     <div class="guide-code-panel">
                       <div class="guide-code-tools">
                         <span>Code.gs</span>
@@ -259,6 +286,8 @@ function shuffleAllWordPairs() {
                     <figure class="guide-figure guide-screenshot">
                       <img src="/posts/toeic-600-to-800/screenshots/03-save-code.png" width="1060" height="480" alt="Code.gsに並べ替えコードを貼り付けたApps Scriptの編集画面" loading="lazy" decoding="async" />
                     </figure>
+                      </div>
+                    </details>
                   </div>
                   <div class="toeic-step">
                     <h3>4. 関数を選んで実行する</h3>
@@ -269,7 +298,7 @@ function shuffleAllWordPairs() {
                   </div>
                   <div class="toeic-step">
                     <h3>5. 初回だけ、Googleの認証を行う</h3>
-                    <p>「Authorisation required」と表示されたら、<strong>［Review permissions］</strong>から作業しているGoogleアカウントを選びます。対象のスプレッドシートを読み書きする権限を確認して承認します。</p>
+                    <p>「Authorisation required」と表示されたら、<strong>［Review permissions］</strong>から作業しているGoogleアカウントを選びます。表示されるアクセス権限を確認して承認します。</p>
                     <figure class="guide-figure guide-screenshot">
                       <img src="/posts/toeic-600-to-800/screenshots/05-authorisation.png" width="530" height="250" alt="Apps Scriptの初回実行時に表示されるReview permissionsの確認画面" loading="lazy" decoding="async" />
                     </figure>
@@ -280,7 +309,7 @@ function shuffleAllWordPairs() {
                     <figure class="guide-figure guide-screenshot">
                       <img src="/posts/toeic-600-to-800/screenshots/07-execution-completed.png" width="430" height="128" alt="Apps Scriptの実行ログにExecution completedと表示された画面" loading="lazy" decoding="async" />
                     </figure>
-                    <p>コピーしたスプレッドシートに戻り、番号や罫線はそのままで、英単語と意味がセットで並べ替わっていることを確認してください。長い語句はセル内で折り返して表示します。</p>
+                    <p>コピーしたスプレッドシートに戻り、番号や罫線はそのままで、英単語と意味がセットで並べ替わっていることを確認してください。</p>
                     <figure class="guide-figure guide-screenshot">
                       <img src="/posts/toeic-600-to-800/screenshots/06-shuffled-sheet.png" width="313" height="450" alt="GASを実行し、英単語と意味の順番が変わった単語表" loading="lazy" decoding="async" />
                     </figure>

@@ -129,7 +129,6 @@ async function main() {
       await page.waitForTimeout(200);
       const audit = new AxeBuilder({ page });
       // Keep testing the iframe containers; Google's viewer DOM is maintained externally.
-      audit.exclude({ fromFrames: ['iframe.toeic-document-preview[src^="https://drive.google.com/file/d/"]', "body"] });
       audit.exclude({ fromFrames: ['iframe.toeic-document-preview[src^="https://docs.google.com/spreadsheets/d/"]', "body"] });
       const results = await audit.analyze();
       for (const violation of results.violations) {
