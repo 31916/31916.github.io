@@ -64,6 +64,7 @@ PUBLIC = (
     "about/index.html", "resume/index.html", "projects/index.html", "posts/index.html", "posts/discord-role-bot/index.html", "hobbies/index.html",
     "posts/toeic-600-to-800/index.html", "posts/toeic-600-to-800/style.css", "posts/toeic-600-to-800/shuffle.gs", "posts/toeic-600-to-800/preview.js",
     *(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "posts/toeic-600-to-800/pdf-pages").glob("*.webp"))),
+    *(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "posts/toeic-600-to-800/materials").glob("*.jpg"))),
     *(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "posts/toeic-600-to-800/screenshots").glob("*.png"))),
     *(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "posts/toeic-600-to-800/screenshots").glob("*.jpg"))),
     "assets/art/toeic-study.png",

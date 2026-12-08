@@ -35,6 +35,12 @@
 .toeic-study-record figure { margin: 0; }
 .toeic-study-record img { display: block; max-width: 100%; height: auto; }
 .toeic-study-record .table-scroll { margin-top: 0; }
+.guide-section .toeic-materials { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem; padding: 0; margin-block: 1.5rem 0; list-style: none; }
+.toeic-materials .toeic-material { min-width: 0; margin: 0; padding: 1.25rem; border: 1px solid var(--line); }
+.toeic-material-cover { display: flex; align-items: center; justify-content: center; height: 180px; }
+.toeic-material-cover img { display: block; width: auto; height: auto; max-width: 100%; max-height: 180px; }
+.toeic-material h3 { margin-block: 1.25rem .5rem; font-size: 1rem; line-height: 1.8; overflow-wrap: anywhere; }
+.toeic-material p { margin: 0; font-size: .875rem; }
 .toeic-step + .toeic-step { margin-top: 2.5rem; }
 .toeic-step h3 { margin-top: 1.25rem; }
 .toeic-step .guide-figure { margin-block: 1rem; }
