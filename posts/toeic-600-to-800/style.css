@@ -50,7 +50,7 @@
 .toeic-resources a { display: inline-flex; align-items: baseline; gap: .5rem; width: fit-content; max-width: 100%; font-weight: 600; text-decoration-line: underline; text-underline-offset: .2em; }
 .toeic-resource-label { min-width: 0; }
 .toeic-resources a :is(.toeic-resource-label, .toeic-phrase) { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.toeic-study-record { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: start; width: min(100%, 48rem); margin: 1.5rem auto; }
+.toeic-study-record { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: center; width: min(100%, 48rem); margin: 1.5rem auto; }
 .toeic-study-record > div { min-width: 0; }
 .toeic-study-record figure { margin: 0; }
 .toeic-study-record img { display: block; max-width: 100%; height: auto; }
