@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="/css/styles.css?v=20261207-composition" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
     <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261208-table-labels" />
-    <link rel="stylesheet" href="/posts/toeic-600-to-800/style.css?v=20261209-first-score-visible" />
+    <link rel="stylesheet" href="/posts/toeic-600-to-800/style.css?v=20261209-cursor-annotations" />
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
     <link rel="stylesheet" href="/css/layout.css?v=20261207-composition" />
@@ -319,7 +319,7 @@
                   <div class="toeic-step">
                     <h3>1. 配布シートを自分のドライブにコピーする</h3>
                     <p>上のスプレッドシートをGoogleアカウントで開き、<strong>［ファイル（File）→コピーを作成（Make a copy）］</strong>を選びます。以降は、自分のコピーで操作してください。</p>
-                    <figure class="guide-figure guide-screenshot">
+                    <figure class="guide-figure guide-screenshot toeic-pointed-screenshot toeic-pointer-copy">
                       <img src="/posts/toeic-600-to-800/screenshots/01-copy-sheet.png?v=20261209-fixed-rows" width="780" height="470" alt="GoogleスプレッドシートのFileメニューにあるMake a copy" loading="lazy" decoding="async" />
                     </figure>
                     <p>下部の元データのタブ名は、配布時の<strong>「TOIEC」</strong>のまま残してください。コードはこの名前のタブを読み取ります。</p>
@@ -327,7 +327,7 @@
                   <div class="toeic-step">
                     <h3>2. Apps Scriptを開く</h3>
                     <p>コピーしたシートで、<strong>［拡張機能（Extensions）→Apps Script］</strong>を選びます。</p>
-                    <figure class="guide-figure guide-screenshot">
+                    <figure class="guide-figure guide-screenshot toeic-pointed-screenshot toeic-pointer-apps-script">
                       <img src="/posts/toeic-600-to-800/screenshots/02-open-apps-script.png?v=20261209-fixed-rows" width="780" height="330" alt="ExtensionsメニューからApps Scriptを開く実際の画面" loading="lazy" decoding="async" />
                     </figure>
                   </div>
@@ -429,7 +429,7 @@ function shuffleAllWordPairs() {
                     </div>
                     <p class="guide-copy-status" role="status" data-code-copy-status></p>
                     <p>貼り付けたら、上部の保存アイコン（Save project to Drive）を押します。</p>
-                    <figure class="guide-figure guide-screenshot">
+                    <figure class="guide-figure guide-screenshot toeic-pointed-screenshot toeic-pointer-save">
                       <img src="/posts/toeic-600-to-800/screenshots/03-save-code.png?v=20261209-fixed-rows" width="1060" height="480" alt="Code.gsに行高固定の並べ替えコードを貼り付けたApps Scriptの編集画面" loading="lazy" decoding="async" />
                     </figure>
                     </div>
@@ -437,25 +437,25 @@ function shuffleAllWordPairs() {
                   <div class="toeic-step">
                     <h3>4. 関数を選んで実行する</h3>
                     <p>上部の関数選択で<strong>「shuffleAllWordPairs」</strong>を選び、<strong>［実行（Run）］</strong>を押します。</p>
-                    <figure class="guide-figure guide-screenshot">
+                    <figure class="guide-figure guide-screenshot toeic-pointed-screenshot toeic-pointer-run">
                       <img src="/posts/toeic-600-to-800/screenshots/04-run-function.png?v=20261209-fixed-rows" width="900" height="230" alt="shuffleAllWordPairsを選択しRunを押すApps Scriptのツールバー" loading="lazy" decoding="async" />
                     </figure>
                   </div>
                   <div class="toeic-step">
                     <h3>5. 初回だけ、Googleの認証を行う</h3>
                     <p>「Authorisation required」と表示されたら、<strong>［Review permissions］</strong>から作業しているGoogleアカウントを選びます。表示されるアクセス権限を確認して承認します。</p>
-                    <figure class="guide-figure guide-screenshot">
+                    <figure class="guide-figure guide-screenshot toeic-pointed-screenshot toeic-pointer-authorisation">
                       <img src="/posts/toeic-600-to-800/screenshots/05-authorisation.png?v=20261209-fixed-rows" width="530" height="250" alt="Apps Scriptの初回実行時に表示されるReview permissionsの確認画面" loading="lazy" decoding="async" />
                     </figure>
                   </div>
                   <div class="toeic-step">
                     <h3>6. シートに戻って、並べ替え結果を確認する</h3>
                     <p>実行ログに<strong>「Execution completed」</strong>と表示されたら、処理は終了です。</p>
-                    <figure class="guide-figure guide-screenshot">
+                    <figure class="guide-figure guide-screenshot toeic-pointed-screenshot toeic-pointer-completed">
                       <img src="/posts/toeic-600-to-800/screenshots/07-execution-completed.png?v=20261209-fixed-rows" width="430" height="128" alt="Apps Scriptの実行ログにExecution completedと表示された画面" loading="lazy" decoding="async" />
                     </figure>
                     <p>コピーしたスプレッドシートに戻り、番号や罫線はそのままで、英単語と意味がセットで並べ替わっていることを確認してください。行高は元の32pxに揃い、繰り返し実行しても表の縦幅は変わりません。</p>
-                    <figure class="guide-figure guide-screenshot">
+                    <figure class="guide-figure guide-screenshot toeic-pointed-screenshot toeic-pointer-result">
                       <img src="/posts/toeic-600-to-800/screenshots/06-shuffled-sheet.png?v=20261209-fixed-rows" width="313" height="450" alt="元の行高32pxに固定したまま、英単語と意味の順番が変わった単語表" loading="lazy" decoding="async" />
                     </figure>
                     <p>もう一度順番を変えたいときは、同じ関数を再び実行します。トリガーの追加やデプロイは必要ありません。</p>
