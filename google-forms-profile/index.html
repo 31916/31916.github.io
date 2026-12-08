@@ -5,12 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5efe1" />
     <meta name="robots" content="noindex, follow" />
-    <title>Google Formの応募情報を資料に自動整理する方法 — 31916</title>
+    <title>Google Formから履歴書を自動作成し、メールで送る方法 — 31916</title>
     <meta name="description" content="Google Formの応募情報を、GASで履歴書風のGoogleドキュメントへ自動整理する仕組み。開発背景、無料テンプレートの導入手順、Gmailで履歴書のコピーを送る方法を実画面付きで紹介します。" />
     <meta name="author" content="31916" />
-    <meta property="og:title" content="Google Formの応募情報を、履歴書風の資料に自動整理する方法" />
+    <meta property="og:title" content="Google Formから履歴書を自動作成し、メールで送る方法" />
     <meta property="og:description" content="GASを使った応募者プロフィール資料の自動作成。無料テンプレートで、履歴書・PDFの自動作成とGmail送信を設定する手順を実画面付きで公開しています。" />
     <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://31916.ch/assets/art/google-forms-profile.png?v=20261209-it-blue" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="履歴書作成の自動化。Google Form・スプレッドシートからDrive・ドキュメントを経由し、Gmailで送信する流れ" />
+    <meta property="og:site_name" content="31916" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Google Formから履歴書を自動作成し、メールで送る方法" />
+    <meta name="twitter:description" content="GASを使った応募者プロフィール資料の自動作成。無料テンプレートで、履歴書・PDFの自動作成とGmail送信を設定する手順を実画面付きで公開しています。" />
+    <meta name="twitter:image" content="https://31916.ch/assets/art/google-forms-profile.png?v=20261209-it-blue" />
+    <meta name="twitter:image:alt" content="履歴書作成の自動化。Google Form・スプレッドシートからDrive・ドキュメントを経由し、Gmailで送信する流れ" />
     <meta property="og:url" content="https://31916.ch/automation/" />
     <link rel="canonical" href="https://31916.ch/automation/" />
     <link rel="icon" href="/assets/art/favicon.svg?v=20261111-mist-dot" type="image/svg+xml" />
@@ -20,6 +32,8 @@
     <link rel="stylesheet" href="/css/styles.css?v=20261207-composition" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
     <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261208-table-labels" />
+    <link rel="stylesheet" href="/css/article-share.css?v=20261209-v1" />
+    <script type="module" src="/js/article-share.mjs?v=20261209-v1"></script>
     <script src="/js/scripts.js?v=20261207-layout-scope" defer></script>
     <script src="/js/article-navigation.js?v=20261205-reading-navigation-v2" defer></script>
     <script src="/google-forms-profile/article.js?v=20261205-reading-navigation-v2" defer></script>
@@ -43,7 +57,9 @@
       <article aria-labelledby="article-title">
         <header class="guide-hero">
           <a class="guide-back-link" href="/posts/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>投稿一覧へ</span></a>
-          <h1 id="article-title">Google Formから履歴書を自動作成し、メールで送る方法</h1>
+          <div class="article-title-row">
+            <h1 id="article-title">Google Formから履歴書を自動作成し、メールで送る方法</h1><button class="article-share-button" type="button" data-article-share aria-label="この記事を共有" title="この記事を共有"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg></button>
+          </div>
           <p class="guide-eyebrow">IT・技術 / Google Apps Script</p>
           <p class="guide-summary">設定用スプレッドシートをコピーし、サンプルコードを貼り付けます。初期設定を1回実行して、フォームから履歴書とPDFを自動作成します。Gmailでコピーを送る設定は、作成を確認してから追加できます。</p>
         </header>

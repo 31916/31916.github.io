@@ -32,7 +32,7 @@
         "width": 1200,
         "height": 630,
         "alt": "ニーズに合わせた自作Discord BOT。購入者照合からロール付与までを自動化",
-        "version": "20261208-custom-bot"
+        "version": "20261209-it-blue"
       },
       "topic": "technology"
     },
@@ -112,7 +112,7 @@
         "width": 1200,
         "height": 630,
         "alt": "履歴書作成の自動化。Google Form・スプレッドシートからDrive・ドキュメントを経由し、Gmailで送信する流れ",
-        "version": "20261208-google-form"
+        "version": "20261209-it-blue"
       },
       "topic": "technology"
     }
