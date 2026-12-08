@@ -1,3 +1,6 @@
+.toeic-phrase { display: inline-block; white-space: nowrap; }
+.guide-hero h1, .guide-article :is(h2, h3, p, li, summary) { line-break: strict; word-break: normal; overflow-wrap: break-word; text-wrap: pretty; }
+.guide-summary, .guide-article :is(p, li, summary) { word-break: auto-phrase; }
 .toeic-score-table { font-variant-numeric: tabular-nums; }
 .toeic-score-table :is(th, td) { text-align: center; white-space: nowrap; }
 .toeic-score-table th:first-child { width: auto; min-width: 0; }
@@ -9,10 +12,14 @@
 .toeic-details[open] > summary svg { transform: rotate(180deg); }
 .toeic-details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .toeic-details-body { min-width: 0; padding: .25rem 1rem 1rem; }
-.toeic-evidence { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 441px), 1fr)); gap: 1rem 1.5rem; }
-.toeic-original-score img { display: block; max-width: 100%; height: auto; }
-.toeic-evidence figure { margin: 1rem 0 0; }
-.toeic-evidence img { display: block; max-width: 100%; height: auto; }
+.toeic-score-evidence { margin-block: .75rem 0; border: 0; }
+.toeic-score-evidence > summary { width: fit-content; max-width: 100%; min-height: 2.5rem; gap: .375rem; padding: .375rem 0; color: var(--muted); font-size: .8125rem; font-weight: 400; }
+.toeic-score-evidence > summary svg { width: .875rem; height: .875rem; stroke-width: 1.5; }
+.toeic-score-evidence > summary:hover { color: var(--ink); }
+.toeic-score-evidence > .toeic-details-body { padding: .5rem 0 0; }
+.toeic-evidence { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 20rem)); gap: 1rem; }
+.toeic-evidence figure { width: 100%; max-width: 20rem; margin: 0; }
+.toeic-evidence img { display: block; width: 100%; height: auto; }
 .toeic-pdf-preview { margin-top: 1.5rem; border: 1px solid var(--line); background: #fff; }
 .toeic-pdf-controls { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 1rem; border-bottom: 1px solid var(--line); background: var(--paper); }
 .toeic-pdf-controls[hidden], .toeic-pdf-page[hidden] { display: none; }
@@ -35,12 +42,15 @@
 .toeic-study-record figure { margin: 0; }
 .toeic-study-record img { display: block; max-width: 100%; height: auto; }
 .toeic-study-record .table-scroll { margin-top: 0; }
-.guide-section .toeic-materials { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem; padding: 0; margin-block: 1.5rem 0; list-style: none; }
-.toeic-materials .toeic-material { min-width: 0; margin: 0; padding: 1.25rem; border: 1px solid var(--line); }
-.toeic-material-cover { display: flex; align-items: center; justify-content: center; height: 180px; }
-.toeic-material-cover img { display: block; width: auto; height: auto; max-width: 100%; max-height: 180px; }
-.toeic-material h3 { margin-block: 1.25rem .5rem; font-size: 1rem; line-height: 1.8; overflow-wrap: anywhere; }
-.toeic-material p { margin: 0; font-size: .875rem; }
+.guide-section .toeic-materials { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1rem 1.5rem; padding: 0; margin-block: 1.5rem 0; list-style: none; }
+.toeic-materials .toeic-material { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: center; gap: 1rem; min-width: 0; margin: 0; padding: 1rem; border: 1px solid var(--line); }
+.toeic-material-cover { display: flex; align-items: center; justify-content: center; height: 8rem; }
+.toeic-material-cover img { display: block; width: auto; height: auto; max-width: 100%; max-height: 8rem; }
+.toeic-material-text { min-width: 0; }
+.toeic-material h3 { margin: 0; font-size: 1rem; line-height: 1.8; }
+.toeic-material-series { display: block; font-size: .875rem; font-weight: 400; }
+.toeic-material-edition { display: block; font-size: .8125rem; font-weight: 400; }
+.toeic-material p { margin: .5rem 0 0; font-size: .8125rem; }
 .toeic-step + .toeic-step { margin-top: 2.5rem; }
 .toeic-step h3 { margin-top: 1.25rem; }
 .toeic-step .guide-figure { margin-block: 1rem; }
@@ -55,8 +65,14 @@
   .toeic-evidence { grid-template-columns: minmax(0, 1fr); }
   .toeic-study-record { grid-template-columns: minmax(0, 1fr); }
   .toeic-details > summary { padding: .875rem .75rem; }
+  .toeic-score-evidence > summary { padding: .375rem 0; }
   .toeic-details-body { padding-inline: .75rem; }
   .toeic-pdf-controls { padding: .625rem .75rem; }
   .toeic-sheet-preview { height: clamp(32rem, 75svh, 44rem); }
+}
+@media (max-width: 400px) {
+  .toeic-materials .toeic-material { grid-template-columns: 4rem minmax(0, 1fr); gap: .75rem; padding: .875rem; }
+  .toeic-material-cover { height: 6rem; }
+  .toeic-material-cover img { max-height: 6rem; }
 }
 @media (prefers-reduced-motion: reduce) { .toeic-details > summary svg { transition: none; } }
