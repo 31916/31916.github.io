@@ -63,14 +63,15 @@
 .toeic-step h3 { margin-top: 1.25rem; }
 .toeic-step .guide-figure { margin-block: 1rem; }
 .toeic-pointed-screenshot { position: relative; width: fit-content; max-width: 100%; }
-.toeic-pointed-screenshot::after { content: ""; position: absolute; left: var(--pointer-x); top: var(--pointer-y); width: var(--pointer-size); aspect-ratio: 1; background: url("/assets/cursors/hand-64.png") center / contain no-repeat; transform: translate(-50%, -9.375%) rotate(var(--pointer-rotation, 0deg)); transform-origin: 50% 9.375%; pointer-events: none; }
+/* The original 64px outlined cursor has its hotspot at (32, 6). */
+.toeic-pointed-screenshot::after { content: ""; position: absolute; left: var(--pointer-x); top: var(--pointer-y); width: var(--pointer-size); aspect-ratio: 1; background: url("/assets/cursors/hand-64.png?v=20261209-outlined") center / contain no-repeat; transform: translate(-50%, -9.375%); pointer-events: none; }
 .toeic-pointer-copy { --pointer-x: 19.230769%; --pointer-y: 40%; --pointer-size: 6.153846%; }
 .toeic-pointer-apps-script { --pointer-x: 61.538462%; --pointer-y: 48.181818%; --pointer-size: 6.153846%; }
 .toeic-pointer-save { --pointer-x: 35.849057%; --pointer-y: 19.791667%; --pointer-size: 4.528302%; }
 .toeic-pointer-run { --pointer-x: 17.777778%; --pointer-y: 14.782609%; --pointer-size: 5.333333%; }
-.toeic-pointer-authorisation { --pointer-x: 88.490566%; --pointer-y: 73.2%; --pointer-size: 9.056604%; --pointer-rotation: -90deg; }
-.toeic-pointer-completed { --pointer-x: 76.046512%; --pointer-y: 76.5625%; --pointer-size: 11.162791%; --pointer-rotation: -90deg; }
-.toeic-pointer-result { --pointer-x: 23.322684%; --pointer-y: 10%; --pointer-size: 15.335463%; --pointer-rotation: 90deg; }
+.toeic-pointer-authorisation { --pointer-x: 74.150943%; --pointer-y: 79.2%; --pointer-size: 9.056604%; }
+.toeic-pointer-completed { --pointer-x: 75.813953%; --pointer-y: 75.78125%; --pointer-size: 7.44186%; }
+.toeic-pointer-result { --pointer-x: 47.284345%; --pointer-y: 11.777778%; --pointer-size: 10.223642%; }
 .toeic-code-supplement { margin-top: 1.5rem; }
 .toeic-code-supplement h4 { margin-bottom: .75rem; font-size: 1rem; font-weight: 600; line-height: 1.8; word-break: auto-phrase; text-wrap: pretty; }
 .toeic-note { margin-top: 1rem; color: var(--muted); font-size: .875rem; }
