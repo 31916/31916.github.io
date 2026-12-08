@@ -59,7 +59,7 @@
 .toeic-study-table :is(th, td) { width: 50%; padding: .875rem .75rem; text-align: center; vertical-align: middle; white-space: nowrap; }
 .toeic-study-table th:first-child { width: 50%; min-width: 0; }
 .toeic-study-table tbody th { font-weight: 400; }
-.guide-section .toeic-part-tips > li + li { margin-top: 2rem; }
+.guide-section .toeic-part-tips > li + li { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .toeic-part-row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 1.25rem; align-items: baseline; }
 .toeic-part-label { font-weight: 600; white-space: nowrap; }
 .toeic-part-content { min-width: 0; }
