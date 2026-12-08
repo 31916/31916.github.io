@@ -6,6 +6,8 @@ function shuffleAllWordPairs() {
     throw new Error('元データの「TOIEC」タブが見つかりません。配布用シートをコピーして使ってください。');
   }
   const lastRow = sheet.getLastRow();
+  if (lastRow === 0) return;
+  const rowHeight = 32; // 元の単語表の行高（px）
 
   // ペアの入る列セット（B–C, E–F, H–I, K–L, N–O, Q–R）
   const pairCols = [2, 5, 8, 11, 14, 17];
@@ -76,6 +78,6 @@ function shuffleAllWordPairs() {
     range.setWrap(true);
   }
 
-  sheet.autoResizeRows(1, sheet.getLastRow());
+  sheet.setRowHeightsForced(1, sheet.getLastRow(), rowHeight);
   SpreadsheetApp.flush();
 }

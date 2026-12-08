@@ -323,7 +323,7 @@
                     <h3>1. 配布シートを自分のドライブにコピーする</h3>
                     <p>上のスプレッドシートをGoogleアカウントで開き、<strong>［ファイル（File）→コピーを作成（Make a copy）］</strong>を選びます。以降は、自分のコピーで操作してください。</p>
                     <figure class="guide-figure guide-screenshot">
-                      <img src="/posts/toeic-600-to-800/screenshots/01-copy-sheet.png?v=20261208-original-sheet" width="780" height="470" alt="GoogleスプレッドシートのFileメニューにあるMake a copy" loading="lazy" decoding="async" />
+                      <img src="/posts/toeic-600-to-800/screenshots/01-copy-sheet.png?v=20261209-fixed-rows" width="780" height="470" alt="GoogleスプレッドシートのFileメニューにあるMake a copy" loading="lazy" decoding="async" />
                     </figure>
                     <p>下部の元データのタブ名は、配布時の<strong>「TOIEC」</strong>のまま残してください。コードはこの名前のタブを読み取ります。</p>
                   </div>
@@ -331,15 +331,15 @@
                     <h3>2. Apps Scriptを開く</h3>
                     <p>コピーしたシートで、<strong>［拡張機能（Extensions）→Apps Script］</strong>を選びます。</p>
                     <figure class="guide-figure guide-screenshot">
-                      <img src="/posts/toeic-600-to-800/screenshots/02-open-apps-script.png?v=20261208-original-sheet" width="780" height="330" alt="ExtensionsメニューからApps Scriptを開く実際の画面" loading="lazy" decoding="async" />
+                      <img src="/posts/toeic-600-to-800/screenshots/02-open-apps-script.png?v=20261209-fixed-rows" width="780" height="330" alt="ExtensionsメニューからApps Scriptを開く実際の画面" loading="lazy" decoding="async" />
                     </figure>
                   </div>
                   <div class="toeic-step">
                     <h3>3. コピーされたGASを確認する</h3>
-                    <p>スプレッドシート全体をコピーすると、紐づいているGASも一緒にコピーされます。左側の<strong>「Code.gs」</strong>を開き、<strong>「shuffleAllWordPairs」</strong>という関数が入っていれば、そのまま次の手順へ進んでください。通常、コードの貼り直しは不要です。</p>
+                    <p>スプレッドシート全体をコピーすると、紐づいているGASも一緒にコピーされます。左側の<strong>「Code.gs」</strong>を開き、<strong>「shuffleAllWordPairs」</strong>という関数が入っていれば、そのまま次の手順へ進んでください。通常、コードの貼り直しは不要です。以前の版をコピー済みの場合は、下のコードへ差し替えてください。</p>
                     <div class="toeic-code-supplement">
                       <h4>コードがない場合・掲載版に差し替える場合</h4>
-                    <p>掲載版のコードには、元データのタブを指定する処理と、長い語句の折り返し表示も含めています。必要な場合は、コード右上のコピーアイコンで下のコードをコピーします。エディター内をクリックし、<kbd>Ctrl</kbd>＋<kbd>A</kbd>で全選択して貼り付けてください。Macでは<kbd>⌘</kbd>＋<kbd>A</kbd>を使います。</p>
+                    <p>掲載版のコードは、英単語と意味をセットで並べ替え、元の単語表と同じ行高32pxに固定します。必要な場合は、コード右上のコピーアイコンで下のコードをコピーします。エディター内をクリックし、<kbd>Ctrl</kbd>＋<kbd>A</kbd>で全選択して貼り付けてください。Macでは<kbd>⌘</kbd>＋<kbd>A</kbd>を使います。</p>
                     <div class="guide-code-panel">
                       <div class="guide-code-tools">
                         <span>Code.gs</span>
@@ -353,6 +353,8 @@ function shuffleAllWordPairs() {
     throw new Error(&#x27;元データの「TOIEC」タブが見つかりません。配布用シートをコピーして使ってください。&#x27;);
   }
   const lastRow = sheet.getLastRow();
+  if (lastRow === 0) return;
+  const rowHeight = 32; // 元の単語表の行高（px）
 
   // ペアの入る列セット（B–C, E–F, H–I, K–L, N–O, Q–R）
   const pairCols = [2, 5, 8, 11, 14, 17];
@@ -423,7 +425,7 @@ function shuffleAllWordPairs() {
     range.setWrap(true);
   }
 
-  sheet.autoResizeRows(1, sheet.getLastRow());
+  sheet.setRowHeightsForced(1, sheet.getLastRow(), rowHeight);
   SpreadsheetApp.flush();
 }
 </code></pre>
@@ -431,7 +433,7 @@ function shuffleAllWordPairs() {
                     <p class="guide-copy-status" role="status" data-code-copy-status></p>
                     <p>貼り付けたら、上部の保存アイコン（Save project to Drive）を押します。</p>
                     <figure class="guide-figure guide-screenshot">
-                      <img src="/posts/toeic-600-to-800/screenshots/03-save-code.png?v=20261208-original-sheet" width="1060" height="480" alt="Code.gsに並べ替えコードを貼り付けたApps Scriptの編集画面" loading="lazy" decoding="async" />
+                      <img src="/posts/toeic-600-to-800/screenshots/03-save-code.png?v=20261209-fixed-rows" width="1060" height="480" alt="Code.gsに行高固定の並べ替えコードを貼り付けたApps Scriptの編集画面" loading="lazy" decoding="async" />
                     </figure>
                     </div>
                   </div>
@@ -439,25 +441,25 @@ function shuffleAllWordPairs() {
                     <h3>4. 関数を選んで実行する</h3>
                     <p>上部の関数選択で<strong>「shuffleAllWordPairs」</strong>を選び、<strong>［実行（Run）］</strong>を押します。</p>
                     <figure class="guide-figure guide-screenshot">
-                      <img src="/posts/toeic-600-to-800/screenshots/04-run-function.png?v=20261208-original-sheet" width="900" height="230" alt="shuffleAllWordPairsを選択しRunを押すApps Scriptのツールバー" loading="lazy" decoding="async" />
+                      <img src="/posts/toeic-600-to-800/screenshots/04-run-function.png?v=20261209-fixed-rows" width="900" height="230" alt="shuffleAllWordPairsを選択しRunを押すApps Scriptのツールバー" loading="lazy" decoding="async" />
                     </figure>
                   </div>
                   <div class="toeic-step">
                     <h3>5. 初回だけ、Googleの認証を行う</h3>
                     <p>「Authorisation required」と表示されたら、<strong>［Review permissions］</strong>から作業しているGoogleアカウントを選びます。表示されるアクセス権限を確認して承認します。</p>
                     <figure class="guide-figure guide-screenshot">
-                      <img src="/posts/toeic-600-to-800/screenshots/05-authorisation.png?v=20261208-original-sheet" width="530" height="250" alt="Apps Scriptの初回実行時に表示されるReview permissionsの確認画面" loading="lazy" decoding="async" />
+                      <img src="/posts/toeic-600-to-800/screenshots/05-authorisation.png?v=20261209-fixed-rows" width="530" height="250" alt="Apps Scriptの初回実行時に表示されるReview permissionsの確認画面" loading="lazy" decoding="async" />
                     </figure>
                   </div>
                   <div class="toeic-step">
                     <h3>6. シートに戻って、並べ替え結果を確認する</h3>
                     <p>実行ログに<strong>「Execution completed」</strong>と表示されたら、処理は終了です。</p>
                     <figure class="guide-figure guide-screenshot">
-                      <img src="/posts/toeic-600-to-800/screenshots/07-execution-completed.png?v=20261208-original-sheet" width="430" height="128" alt="Apps Scriptの実行ログにExecution completedと表示された画面" loading="lazy" decoding="async" />
+                      <img src="/posts/toeic-600-to-800/screenshots/07-execution-completed.png?v=20261209-fixed-rows" width="430" height="128" alt="Apps Scriptの実行ログにExecution completedと表示された画面" loading="lazy" decoding="async" />
                     </figure>
-                    <p>コピーしたスプレッドシートに戻り、番号や罫線はそのままで、英単語と意味がセットで並べ替わっていることを確認してください。</p>
+                    <p>コピーしたスプレッドシートに戻り、番号や罫線はそのままで、英単語と意味がセットで並べ替わっていることを確認してください。行高は元の32pxに揃い、繰り返し実行しても表の縦幅は変わりません。</p>
                     <figure class="guide-figure guide-screenshot">
-                      <img src="/posts/toeic-600-to-800/screenshots/06-shuffled-sheet.png?v=20261208-original-sheet" width="313" height="450" alt="GASを実行し、英単語と意味の順番が変わった単語表" loading="lazy" decoding="async" />
+                      <img src="/posts/toeic-600-to-800/screenshots/06-shuffled-sheet.png?v=20261209-fixed-rows" width="313" height="450" alt="元の行高32pxに固定したまま、英単語と意味の順番が変わった単語表" loading="lazy" decoding="async" />
                     </figure>
                     <p>もう一度順番を変えたいときは、同じ関数を再び実行します。トリガーの追加やデプロイは必要ありません。</p>
                   </div>
