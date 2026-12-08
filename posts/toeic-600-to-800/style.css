@@ -3,6 +3,12 @@
 .guide-hero h1, .guide-article :is(h2, h3) { text-wrap: balance; }
 /* Optional breaks in the prose keep Japanese phrases intact at every width. */
 .guide-summary.toeic-prose, .guide-article .toeic-prose { word-break: keep-all; overflow-wrap: anywhere; }
+.guide-toc .toeic-toc-subitems { display: grid; gap: .125rem; margin: 0 0 .5rem 2rem; padding: 0; list-style: none; }
+.guide-toc .toeic-toc-subitems li + li { border-top: 0; }
+.guide-toc .toeic-toc-subitems a { min-height: 2.5rem; padding: .5rem .25rem; font-size: .8125rem; }
+.guide-toc .toeic-toc-subitems a::before { content: none; counter-increment: none; }
+.toeic-resource-section { min-width: 0; scroll-margin-top: 1rem; }
+.toeic-resource-section + .toeic-resource-section { margin-top: 2.5rem; }
 .guide-article .table-scroll { width: 100%; max-width: 40rem; }
 .toeic-score-table { font-variant-numeric: tabular-nums; }
 .toeic-score-table :is(th, td) { text-align: center; white-space: nowrap; }
