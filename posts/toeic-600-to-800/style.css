@@ -13,6 +13,8 @@
 .toeic-original-score img { display: block; max-width: 100%; height: auto; }
 .toeic-evidence figure { margin: 1rem 0 0; }
 .toeic-evidence img { display: block; max-width: 100%; height: auto; }
+.toeic-document-preview { display: block; width: 100%; height: min(75vh, 48rem); min-height: 28rem; margin-top: 1.5rem; border: 1px solid var(--line); background: #fff; }
+.toeic-sheet-preview { height: 32rem; }
 .toeic-resources { display: grid; gap: 1rem; margin-block: 1.5rem; }
 .toeic-resources a { width: fit-content; font-weight: 600; text-underline-offset: .2em; }
 .toeic-study-record { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: start; margin-block: 1.5rem; }
@@ -34,5 +36,6 @@
   .toeic-study-record { grid-template-columns: minmax(0, 1fr); }
   .toeic-details > summary { padding: .875rem .75rem; }
   .toeic-details-body { padding-inline: .75rem; }
+  .toeic-document-preview { height: 30rem; min-height: 24rem; }
 }
 @media (prefers-reduced-motion: reduce) { .toeic-details > summary svg { transition: none; } }
