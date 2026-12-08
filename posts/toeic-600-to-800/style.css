@@ -90,8 +90,10 @@
   .toeic-study-record figure { justify-self: center; }
 }
 @media (max-width: 600px) {
+  .guide-section .toeic-part-tips { padding-inline-start: 1rem; }
   .toeic-part-row { grid-template-columns: minmax(0, 1fr); row-gap: .375rem; }
-  .toeic-part-content { padding-inline-start: .75rem; }
+  .toeic-part-content { padding-inline-start: .25rem; }
+  .toeic-part-comment { column-gap: .25em; }
   .toeic-score-table { font-size: .75rem; line-height: 1.7; }
   .toeic-score-table thead { display: table-header-group; }
   .toeic-score-table tbody { display: table-row-group; }
