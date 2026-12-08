@@ -40,10 +40,6 @@ if (siteHeader) {
   new ResizeObserver(updateHeaderHeight).observe(siteHeader);
 }
 
-document.querySelectorAll("[data-year]").forEach((node) => {
-  node.textContent = String(new Date().getFullYear());
-});
-
 document.querySelectorAll(".site-header nav a").forEach((link) => {
   const path = window.location.pathname.startsWith("/automation/") || window.location.pathname.startsWith("/posts/") ? "/posts/" : window.location.pathname;
   if (link.getAttribute("href") === path) {

@@ -12,7 +12,7 @@
     const node = walker.currentNode;
     if (
       node.parentElement.closest(
-        "script, style, noscript, [data-no-translate], [data-i18n-dynamic], [data-year]",
+        "script, style, noscript, [data-no-translate], [data-i18n-dynamic]",
       )
     )
       continue;

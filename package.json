@@ -8,6 +8,7 @@
     "node": ">=24 <25"
   },
   "scripts": {
+    "build:minify": "node tools/minify-site.mjs",
     "test": "npm run test:node && npm run test:python",
     "test:node": "node --test tests/*.mjs tests/*.cjs",
     "test:python": "python3 -m unittest discover -s tests -p 'test_*.py'",
@@ -19,6 +20,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@lhci/cli": "0.16.1",
+    "esbuild": "0.28.2",
     "html-validate": "11.25.0",
     "playwright": "1.65.2"
   }

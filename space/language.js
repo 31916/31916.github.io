@@ -43,7 +43,7 @@ export async function initializeLanguage() {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const node = walker.currentNode;
-    if (node.parentElement.closest('script, style, select, [data-no-translate], [data-i18n-dynamic], [data-year]')) continue;
+    if (node.parentElement.closest('script, style, select, [data-no-translate], [data-i18n-dynamic]')) continue;
     const source = normalize(node.textContent);
     if (source) records.push({ node, source, prefix: node.textContent.match(/^\s*/)[0], suffix: node.textContent.match(/\s*$/)[0] });
   }
