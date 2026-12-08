@@ -13,13 +13,11 @@
 .toeic-original-score img { display: block; max-width: 100%; height: auto; }
 .toeic-evidence figure { margin: 1rem 0 0; }
 .toeic-evidence img { display: block; max-width: 100%; height: auto; }
-.toeic-evidence figcaption { margin-top: .5rem; color: var(--muted); font-size: .875rem; line-height: 1.7; }
 .toeic-resources { display: grid; gap: 1rem; margin-block: 1.5rem; }
 .toeic-resources a { width: fit-content; font-weight: 600; text-underline-offset: .2em; }
 .toeic-study-record { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: start; margin-block: 1.5rem; }
 .toeic-study-record figure { margin: 0; }
 .toeic-study-record img { display: block; max-width: 100%; height: auto; }
-.toeic-study-record figcaption { max-width: 16rem; margin-top: .5rem; color: var(--muted); font-size: .875rem; line-height: 1.7; }
 .toeic-study-record .table-scroll { margin-top: 0; }
 .toeic-step + .toeic-step { margin-top: 2.5rem; }
 .toeic-step h3 { margin-top: 1.25rem; }
