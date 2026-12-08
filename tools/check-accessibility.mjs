@@ -127,7 +127,11 @@ async function main() {
       }
       await page.evaluate(() => document.fonts?.ready);
       await page.waitForTimeout(200);
-      const results = await new AxeBuilder({ page }).analyze();
+      const audit = new AxeBuilder({ page });
+      // Keep testing the iframe containers; Google's viewer DOM is maintained externally.
+      audit.exclude({ fromFrames: ['iframe.toeic-document-preview[src^="https://drive.google.com/file/d/"]', "html"] });
+      audit.exclude({ fromFrames: ['iframe.toeic-document-preview[src^="https://docs.google.com/spreadsheets/d/"]', "html"] });
+      const results = await audit.analyze();
       for (const violation of results.violations) {
         violations.push(formatViolation(route, violation));
       }
