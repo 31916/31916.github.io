@@ -113,7 +113,7 @@ PUBLIC = (
     "css/cursors.css", "assets/cursors/arrow.png", "assets/cursors/hand.png", "assets/cursors/hand-64.png", "assets/cursors/text.png",
     "assets/identity.json",
     "assets/fonts/quicksand-404.woff2", "assets/fonts/OFL-Quicksand.txt",
-    "assets/translations.json", "js/i18n.js",
+    "assets/translations.json", "js/i18n.js", "js/sport-duration.mjs",
     "assets/art/favicon.svg", "assets/art/social-icon.png", "assets/art/handshape.svg", "assets/art/link-arrow.svg", "assets/art/share.svg", "assets/art/chevron-right.svg",
     "assets/art/home-uranus.svg",
     "assets/tech/c.svg", "assets/tech/csharp.svg", "assets/tech/python.svg", "assets/tech/matlab.svg",
