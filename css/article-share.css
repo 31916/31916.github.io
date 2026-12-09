@@ -2,7 +2,7 @@
 .guide-hero .article-title-row h1 { display: inline; margin: 0; font: inherit; letter-spacing: inherit; }
 .article-share-button, .article-share-close { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .article-share-close { width: 2.75rem; height: 2.75rem; padding: .625rem; border: 1px solid var(--line); background: transparent; color: var(--accent); }
-.article-share-button { flex: none; width: 36px; height: 36px; margin-inline-start: .5rem; padding: 0; border: 1px solid #d8d8d8; border-radius: 0; background: #fff; color: #111; vertical-align: middle; }
+.article-share-button { flex: none; width: 36px; height: 36px; margin-inline-start: .5rem; padding: 0; border: 0; border-radius: 0; background: transparent; color: #111; vertical-align: middle; }
 .post-card { position: relative; }
 .project-caption .post-title-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .5rem; }
 .project-caption .post-title-row h2 { min-width: 0; }
@@ -11,7 +11,6 @@
 .post-title-link:focus-visible { outline: 0; }
 .post-title-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 4px; }
 .post-title-row .article-share-button { position: relative; z-index: 1; margin: .5rem 0 0; }
-.article-share-button:hover { background: #eee; }
 .article-share-button:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
 .article-share-close:hover { background: var(--sand); }
 .article-share-button:disabled { opacity: .6; cursor: default; }
