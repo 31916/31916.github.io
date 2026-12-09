@@ -87,6 +87,19 @@ function setupArticleShare() {
   }
 
   buttons.forEach((button) => {
+    const sizeReference = button.closest(".post-card")?.querySelector(".project-image")
+      || button.closest(".article-title-row") || button.parentElement;
+    const updateSize = () => {
+      const width = sizeReference.getBoundingClientRect().width;
+      const size = Math.round(Math.min(32, Math.max(24, width * .075)));
+      button.parentElement.style.setProperty("--share-icon-size", `${size}px`);
+      const heading = button.parentElement.querySelector("h1, h2");
+      if (heading) {
+        button.parentElement.style.setProperty("--share-title-line-height", getComputedStyle(heading).lineHeight);
+      }
+    };
+    new ResizeObserver(() => requestAnimationFrame(updateSize)).observe(sizeReference);
+    updateSize();
     button.title = typeof navigator.share === "function"
       ? "端末の共有メニューを開く" : "共有URLを表示";
     button.addEventListener("click", async () => {

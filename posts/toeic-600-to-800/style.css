@@ -97,6 +97,7 @@
   .toeic-study-record figure { justify-self: center; }
 }
 @media (max-width: 600px) {
+  .article-title-row { font-size: clamp(1.25rem, 6.7vw, 1.75rem); }
   .toeic-mobile-break { display: initial; }
   .guide-drawer .guide-toc a { gap: .5rem; white-space: nowrap; }
   .guide-section .toeic-part-tips { padding-inline-start: 1rem; }
