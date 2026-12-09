@@ -10,21 +10,30 @@ export async function shareArticle(data, platform, openDialog) {
   openDialog();
 }
 
+export function shareDataForButton(button, defaults) {
+  return {
+    title: button.dataset.shareTitle || defaults.title,
+    url: button.dataset.shareUrl || defaults.url,
+    image: button.dataset.shareImage || defaults.image,
+    imageAlt: button.dataset.shareImageAlt || defaults.imageAlt,
+  };
+}
+
 function setupArticleShare() {
-  const button = document.querySelector("[data-article-share]");
-  if (!button) return;
-  button.title = typeof navigator.share === "function"
-    ? "端末の共有メニューを開く" : "共有URLを表示";
+  const buttons = [...document.querySelectorAll("[data-article-share]")];
+  if (!buttons.length) return;
   const meta = (name) => document.querySelector(`meta[property="${name}"]`)?.content || "";
-  const data = {
+  const defaults = {
     title: meta("og:title") || document.querySelector("h1").textContent.trim(),
     url: document.querySelector('link[rel="canonical"]').href,
     image: meta("og:image"),
     imageAlt: meta("og:image:alt"),
   };
   let dialog;
+  let selectedData;
 
-  function openDialog() {
+  function openDialog(data) {
+    selectedData = data;
     if (!dialog) {
       dialog = document.createElement("dialog");
       dialog.className = "article-share-dialog";
@@ -45,19 +54,12 @@ function setupArticleShare() {
           <span>URLをコピー</span>
         </button>
         <p class="article-share-status" role="status" aria-live="polite"></p>`;
-      const image = dialog.querySelector("img");
-      const imageURL = new URL(data.image, data.url);
-      image.src = imageURL.origin === new URL(data.url).origin
-        ? imageURL.pathname + imageURL.search : imageURL.href;
-      image.alt = data.imageAlt;
-      dialog.querySelector("h2").textContent = data.title;
       const input = dialog.querySelector("input");
-      input.value = data.url;
       dialog.querySelector(".article-share-close").addEventListener("click", () => dialog.close());
       dialog.querySelector(".article-share-copy").addEventListener("click", async () => {
         const status = dialog.querySelector(".article-share-status");
         try {
-          await navigator.clipboard.writeText(data.url);
+          await navigator.clipboard.writeText(selectedData.url);
           status.textContent = "URLをコピーしました。";
         } catch {
           input.focus();
@@ -73,17 +75,29 @@ function setupArticleShare() {
       });
       document.body.append(dialog);
     }
+    const image = dialog.querySelector("img");
+    const imageURL = new URL(data.image, data.url);
+    image.src = imageURL.origin === new URL(data.url).origin
+      ? imageURL.pathname + imageURL.search : imageURL.href;
+    image.alt = data.imageAlt;
+    dialog.querySelector("h2").textContent = data.title;
+    dialog.querySelector("input").value = data.url;
     dialog.querySelector(".article-share-status").textContent = "";
     dialog.showModal();
   }
 
-  button.addEventListener("click", async () => {
-    button.disabled = true;
-    try {
-      await shareArticle(data, navigator, openDialog);
-    } finally {
-      button.disabled = false;
-    }
+  buttons.forEach((button) => {
+    button.title = typeof navigator.share === "function"
+      ? "端末の共有メニューを開く" : "共有URLを表示";
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      try {
+        const data = shareDataForButton(button, defaults);
+        await shareArticle(data, navigator, () => openDialog(data));
+      } finally {
+        button.disabled = false;
+      }
+    });
   });
 }
 

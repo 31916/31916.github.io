@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { shareArticle } from '../js/article-share.mjs';
+import { shareArticle, shareDataForButton } from '../js/article-share.mjs';
 
 const article = {
   title: 'Google Formから履歴書を自動作成し、メールで送る方法',
@@ -26,4 +26,26 @@ test('an unavailable or failed native share opens the URL-copy dialog once', asy
     await shareArticle(article, platform, () => { opened++; });
     assert.equal(opened, 1);
   }
+});
+
+test('sharing different cards sends each article instead of the listing page', async () => {
+  const listing = { title: '投稿', url: 'https://31916.ch/posts/', image: '', imageAlt: '' };
+  const sent = [];
+  for (const [title, path] of [['TOEICの勉強方法', 'posts/toeic-600-to-800/'], ['Google Formの自動化', 'automation/']]) {
+    const data = shareDataForButton({ dataset: {
+      shareTitle: title,
+      shareUrl: `https://31916.ch/${path}`,
+      shareImage: `https://31916.ch/assets/${path.split('/')[0]}.png`,
+      shareImageAlt: title,
+    } }, listing);
+    assert.equal(data.title, title);
+    assert.equal(data.imageAlt, title);
+    assert.ok(data.image.endsWith('.png'));
+    await shareArticle(data, { share: async (payload) => { sent.push(payload); } }, () => assert.fail('Unexpected fallback'));
+  }
+  assert.deepEqual(sent, [
+    { title: 'TOEICの勉強方法', url: 'https://31916.ch/posts/toeic-600-to-800/' },
+    { title: 'Google Formの自動化', url: 'https://31916.ch/automation/' },
+  ]);
+  assert.deepEqual(shareDataForButton({ dataset: {} }, article), { ...article, imageAlt: undefined });
 });

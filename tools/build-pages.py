@@ -114,7 +114,7 @@ PUBLIC = (
     "assets/identity.json",
     "assets/fonts/quicksand-404.woff2", "assets/fonts/OFL-Quicksand.txt",
     "assets/translations.json", "js/i18n.js",
-    "assets/art/favicon.svg", "assets/art/social-icon.png", "assets/art/handshape.svg", "assets/art/link-arrow.svg", "assets/art/chevron-right.svg",
+    "assets/art/favicon.svg", "assets/art/social-icon.png", "assets/art/handshape.svg", "assets/art/link-arrow.svg", "assets/art/share.svg", "assets/art/chevron-right.svg",
     "assets/art/home-uranus.svg",
     "assets/tech/c.svg", "assets/tech/csharp.svg", "assets/tech/python.svg", "assets/tech/matlab.svg",
     "assets/tech/java.svg", "assets/tech/javascript.svg", "assets/tech/html.svg", "assets/tech/css.svg",
@@ -342,23 +342,53 @@ def render_project_filters(settings):
 
 def render_project_card(project, category, label):
     """One card layout for every work and post: image, caption, arrow, description."""
-    target = '' if post_topics(project) else ' target="_blank" rel="noopener"'
+    is_post = bool(post_topics(project))
+    target = '' if is_post else ' target="_blank" rel="noopener"'
     image_class = "project-image"
     if project["image"].get("class"):
         image_class += " " + project["image"]["class"]
+    title = f'<h2>{escape(project["title"])}</h2>'
+    opening = f'<a class="project-link" href="{escape(project["href"], quote=True)}"{target}>'
+    closing = '</a>'
+    card_class = 'project-card'
+    if is_post:
+        card_class += ' post-card'
+        opening, closing = '<div class="project-link">', '</div>'
+        image = project['image']
+        image_source = image['src']
+        raster = Path(image_source).with_suffix('.png').as_posix()
+        if image_source.endswith('.svg') and (ROOT / raster.lstrip('/')).is_file():
+            image_source = raster
+        if image.get('version'):
+            image_source += '?v=' + image['version']
+        sharing = {
+            'data-share-title': project['title'],
+            'data-share-url': urljoin('https://31916.ch/', project['href']),
+            'data-share-image': urljoin('https://31916.ch/', image_source),
+            'data-share-image-alt': image['alt'],
+        }
+        attributes = ' '.join(f'{key}="{escape(value, quote=True)}"' for key, value in sharing.items())
+        title = (
+            '<div class="post-title-row">'
+            f'<h2><a class="post-title-link" href="{escape(project["href"], quote=True)}">{escape(project["title"])}</a></h2>'
+            f'<button class="article-share-button" type="button" data-article-share {attributes} '
+            f'aria-label="{escape(project["title"], quote=True)}を共有" title="この記事を共有">'
+            '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+            '<use href="/assets/art/share.svg#share"></use></svg></button></div>'
+        )
     return (
-        f'<article class="project-card" data-category="{category}">\n'
-        f'  <a class="project-link" href="{escape(project["href"], quote=True)}"{target}>\n'
+        f'<article class="{card_class}" data-category="{category}">\n'
+        f'  {opening}\n'
         f'    <div class="{image_class}">{project_image(project)}</div>\n'
         '    <div class="project-caption">\n'
         '      <div>\n'
         f'        <p class="project-type">{escape(label)} <span>{escape(project["tech"])}</span></p>\n'
-        f'        <h2>{escape(project["title"])}</h2>\n'
+        f'        {title}\n'
         '      </div>\n'
         '      <svg class="link-arrow project-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg>\n'
         '    </div>\n'
         f'    <p class="project-description">{escape(project["description"])}</p>\n'
-        '  </a>\n'
+        f'  {closing}\n'
         '</article>'
     )
 

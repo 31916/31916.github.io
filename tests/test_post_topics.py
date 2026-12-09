@@ -16,12 +16,22 @@ class Cards(HTMLParser):
     def __init__(self, markup):
         super().__init__()
         self.categories = []
+        self.shares = []
+        self.link_depth = 0
         self.feed(markup)
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
         if tag == "article" and "data-category" in attributes:
             self.categories.append(attributes["data-category"].split())
+        if tag == "a":
+            self.link_depth += 1
+        if tag == "button" and "data-article-share" in attributes:
+            self.shares.append((attributes, self.link_depth))
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.link_depth -= 1
 
 
 class PostTopicsTest(unittest.TestCase):
@@ -56,6 +66,19 @@ class PostTopicsTest(unittest.TestCase):
         post["topic"] = "languages"
         with self.assertRaises(ValueError):
             BUILDER["load_projects"]({"projects": [post]})
+
+    def test_each_post_has_its_own_share_button_outside_navigation_links(self):
+        settings = BUILDER["load_projects"]()
+        posts = [item for item in settings["projects"] if BUILDER["post_topics"](item)]
+        cards = Cards(BUILDER["render_post_list"](settings))
+        self.assertEqual(len(cards.shares), len(posts))
+        for (button, link_depth), post in zip(cards.shares, posts):
+            self.assertEqual(link_depth, 0)
+            self.assertEqual(button["data-share-title"], post["title"])
+            self.assertEqual(button["data-share-url"], "https://31916.ch" + post["href"])
+            self.assertIn(".png?v=", button["data-share-image"])
+            self.assertEqual(button["type"], "button")
+        self.assertEqual(Cards(BUILDER["render_project_catalog"](settings)).shares, [])
 
 
 if __name__ == "__main__":
