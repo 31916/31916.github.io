@@ -1,9 +1,11 @@
 /** @OnlyCurrentDoc */
 
 function shuffleAllWordPairs() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('TOIEC');
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = spreadsheet.getSheetByName('TOEIC')
+    || spreadsheet.getSheetByName('TOIEC'); // 以前のコピーにも対応
   if (!sheet) {
-    throw new Error('元データの「TOIEC」タブが見つかりません。配布用シートをコピーして使ってください。');
+    throw new Error('元データの「TOEIC」タブが見つかりません。配布用シートをコピーして使ってください。');
   }
   const lastRow = sheet.getLastRow();
   if (lastRow === 0) return;

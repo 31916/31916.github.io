@@ -383,15 +383,15 @@
                     <h3 class="toeic-step-heading"><span>1.</span> <span><span class="toeic-phrase">配布シートを</span><span class="toeic-phrase">自分の</span><span class="toeic-phrase">ドライブに</span><span class="toeic-phrase">コピーする</span></span></h3>
                     <p>上のスプレッドシートをGoogleアカウントで開き、<strong>［ファイル（File）→コピーを作成<span class="toeic-phrase">（Make a copy）］</span></strong>を選びます。以降は、自分のコピーで操作してください。</p>
                     <figure class="guide-figure guide-screenshot toeic-pointed-screenshot toeic-pointer-copy">
-                      <img src="/posts/toeic-600-to-800/screenshots/01-copy-sheet.png?v=20261209-fixed-rows" width="780" height="470" alt="GoogleスプレッドシートのFileメニューにあるMake a copy" loading="lazy" decoding="async" />
+                      <img src="/posts/toeic-600-to-800/screenshots/01-copy-sheet.png?v=20261209-toeic-tab" width="780" height="470" alt="GoogleスプレッドシートのFileメニューにあるMake a copy" loading="lazy" decoding="async" />
                     </figure>
-                    <p>下部の元データのタブ名は、配布時の<strong><br class="toeic-mobile-break">「TOIEC」<br class="toeic-mobile-break"></strong>のまま残してください。コードはこの名前のタブを読み取ります。</p>
+                    <p>下部の元データのタブ名は、配布時の<strong><br class="toeic-mobile-break">「TOEIC」<br class="toeic-mobile-break"></strong>のまま残してください。以前のコピーでタブ名が「TOIEC」になっている場合も、下のコードで実行できます。</p>
                   </div>
                   <div class="toeic-step">
                     <h3 class="toeic-step-heading"><span>2.</span> <span><span class="toeic-phrase">Apps Scriptを開く</span></span></h3>
                     <p>コピーしたシートで、<strong>［拡張機能（Extensions）→<span class="toeic-phrase">Apps Script］</span></strong>を選びます。</p>
                     <figure class="guide-figure guide-screenshot toeic-pointed-screenshot toeic-pointer-apps-script">
-                      <img src="/posts/toeic-600-to-800/screenshots/02-open-apps-script.png?v=20261209-fixed-rows" width="780" height="330" alt="ExtensionsメニューからApps Scriptを開く実際の画面" loading="lazy" decoding="async" />
+                      <img src="/posts/toeic-600-to-800/screenshots/02-open-apps-script.png?v=20261209-toeic-tab" width="780" height="330" alt="ExtensionsメニューからApps Scriptを開く実際の画面" loading="lazy" decoding="async" />
                     </figure>
                   </div>
                   <div class="toeic-step">
@@ -408,9 +408,11 @@
                       <pre tabindex="0" aria-label="コピーして使う単語表の並べ替えコード"><code id="toeic-shuffle-source">/** @OnlyCurrentDoc */
 
 function shuffleAllWordPairs() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(&#x27;TOIEC&#x27;);
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = spreadsheet.getSheetByName(&#x27;TOEIC&#x27;)
+    || spreadsheet.getSheetByName(&#x27;TOIEC&#x27;); // 以前のコピーにも対応
   if (!sheet) {
-    throw new Error(&#x27;元データの「TOIEC」タブが見つかりません。配布用シートをコピーして使ってください。&#x27;);
+    throw new Error(&#x27;元データの「TOEIC」タブが見つかりません。配布用シートをコピーして使ってください。&#x27;);
   }
   const lastRow = sheet.getLastRow();
   if (lastRow === 0) return;
@@ -493,7 +495,7 @@ function shuffleAllWordPairs() {
                     <p class="guide-copy-status" role="status" data-code-copy-status></p>
                     <p>貼り付けたら、上部の保存アイコン<span class="toeic-phrase">（Save project to Drive）</span>を押します。</p>
                     <figure class="guide-figure guide-screenshot toeic-pointed-screenshot toeic-pointer-save">
-                      <img src="/posts/toeic-600-to-800/screenshots/03-save-code.png?v=20261209-fixed-rows" width="1060" height="480" alt="Code.gsに行高固定の並べ替えコードを貼り付けたApps Scriptの編集画面" loading="lazy" decoding="async" />
+                      <img src="/posts/toeic-600-to-800/screenshots/03-save-code.png?v=20261209-toeic-tab" width="1060" height="480" alt="Code.gsに行高固定の並べ替えコードを貼り付けたApps Scriptの編集画面" loading="lazy" decoding="async" />
                     </figure>
                     </div>
                   </div>
@@ -515,11 +517,11 @@ function shuffleAllWordPairs() {
                     <h3 class="toeic-step-heading"><span>6.</span> <span><span class="toeic-phrase">シートに戻って、</span><span class="toeic-phrase">並べ替え結果を</span><span class="toeic-phrase">確認する</span></span></h3>
                     <p>実行ログに<strong><span class="toeic-phrase"><br class="toeic-mobile-break">「Execution completed」<br class="toeic-mobile-break"></span></strong>と表示されたら、処理は終了です。</p>
                     <figure class="guide-figure guide-screenshot toeic-pointed-screenshot toeic-pointer-completed">
-                      <img src="/posts/toeic-600-to-800/screenshots/07-execution-completed.png?v=20261209-fixed-rows" width="430" height="128" alt="Apps Scriptの実行ログにExecution completedと表示された画面" loading="lazy" decoding="async" />
+                      <img src="/posts/toeic-600-to-800/screenshots/07-execution-completed.png?v=20261209-toeic-tab" width="430" height="128" alt="Apps Scriptの実行ログにExecution completedと表示された画面" loading="lazy" decoding="async" />
                     </figure>
                     <p>コピーしたスプレッドシートに戻り、番号や罫線はそのままで、英単語と意味がセットで並べ替わっていることを確認してください。行高は元の32pxに揃い、繰り返し実行しても表の縦幅は変わりません。</p>
                     <figure class="guide-figure guide-screenshot toeic-pointed-screenshot toeic-pointer-result">
-                      <img src="/posts/toeic-600-to-800/screenshots/06-shuffled-sheet.png?v=20261209-fixed-rows" width="313" height="450" alt="元の行高32pxに固定したまま、英単語と意味の順番が変わった単語表" loading="lazy" decoding="async" />
+                      <img src="/posts/toeic-600-to-800/screenshots/06-shuffled-sheet.png?v=20261209-toeic-tab" width="313" height="450" alt="元の行高32pxに固定したまま、英単語と意味の順番が変わった単語表" loading="lazy" decoding="async" />
                     </figure>
                     <p>もう一度順番を変えたいときは、同じ関数を再び実行します。トリガーの追加やデプロイは必要ありません。</p>
                   </div>
