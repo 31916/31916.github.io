@@ -1,9 +1,13 @@
+.article-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.article-toolbar .guide-back-link { margin-bottom: 0; }
+.article-toolbar .article-share-button { margin: 0; }
 .article-title-row { margin-block: 1rem .75rem; font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 600; line-height: 1.55; letter-spacing: -.025em; }
-.guide-hero .article-title-row h1 { display: inline; margin: 0; font: inherit; letter-spacing: inherit; }
+.guide-hero .article-title-row h1 { display: block; margin: 0; font: inherit; letter-spacing: inherit; }
 .article-share-button, .article-share-close { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .article-share-close { width: 2.75rem; height: 2.75rem; padding: .625rem; border: 1px solid var(--line); background: transparent; color: var(--accent); }
 .article-share-button { flex: none; width: 36px; height: 36px; margin-inline-start: .5rem; padding: 0; border: 0; border-radius: 0; background: transparent; color: #111; vertical-align: middle; }
 .post-card { position: relative; }
+.post-card .project-caption > div { flex: 1; }
 .project-caption .post-title-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .5rem; }
 .project-caption .post-title-row h2 { min-width: 0; }
 .post-title-link { text-decoration: none; }

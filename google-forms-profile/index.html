@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="/css/styles.css?v=20261207-composition" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
     <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261208-table-labels" />
-    <link rel="stylesheet" href="/css/article-share.css?v=20261209-v3" />
+    <link rel="stylesheet" href="/css/article-share.css?v=20261209-v4" />
     <script type="module" src="/js/article-share.mjs?v=20261209-v2"></script>
     <script src="/js/scripts.js?v=20261207-layout-scope" defer></script>
     <script src="/js/article-navigation.js?v=20261205-reading-navigation-v2" defer></script>
@@ -56,9 +56,12 @@
     <main id="main" class="shell guide-page">
       <article aria-labelledby="article-title">
         <header class="guide-hero">
-          <a class="guide-back-link" href="/posts/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>投稿一覧へ</span></a>
+          <div class="article-toolbar">
+            <a class="guide-back-link" href="/posts/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>投稿一覧へ</span></a>
+            <button class="article-share-button" type="button" data-article-share aria-label="この記事を共有" title="この記事を共有"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/art/share.svg#share"></use></svg></button>
+          </div>
           <div class="article-title-row">
-            <h1 id="article-title">Google Formから履歴書を自動作成し、メールで送る方法</h1><button class="article-share-button" type="button" data-article-share aria-label="この記事を共有" title="この記事を共有"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/art/share.svg#share"></use></svg></button>
+            <h1 id="article-title">Google Formから履歴書を自動作成し、メールで送る方法</h1>
           </div>
           <p class="guide-eyebrow">IT・技術 / Google Apps Script</p>
           <p class="guide-summary">設定用スプレッドシートをコピーし、サンプルコードを貼り付けます。初期設定を1回実行して、フォームから履歴書とPDFを自動作成します。Gmailでコピーを送る設定は、作成を確認してから追加できます。</p>
