@@ -90,7 +90,12 @@
 .toeic-pointer-completed { --pointer-x: 75.813953%; --pointer-y: 75.78125%; --pointer-size: 7.44186%; }
 .toeic-pointer-result { --pointer-x: 47.284345%; --pointer-y: 11.777778%; --pointer-size: 10.223642%; }
 .toeic-code-supplement { margin-top: 1.5rem; }
-.toeic-code-supplement h4 { margin-bottom: .75rem; font-size: 1rem; font-weight: 600; line-height: 1.8; }
+.toeic-code-supplement > summary { display: flex; align-items: center; gap: .5rem; width: fit-content; max-width: 100%; min-height: 2.75rem; font-size: 1rem; font-weight: 600; line-height: 1.8; cursor: pointer; list-style: none; }
+.toeic-code-supplement > summary::-webkit-details-marker { display: none; }
+.toeic-code-supplement > summary svg { width: 1rem; height: 1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.toeic-code-supplement[open] > summary { margin-bottom: .75rem; }
+.toeic-code-supplement[open] > summary svg { transform: rotate(180deg); }
+.toeic-code-supplement > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .toeic-note { margin-top: 1rem; color: var(--muted); font-size: .875rem; }
 @media (max-width: 640px) {
   .toeic-study-record { grid-template-columns: minmax(0, 1fr); }

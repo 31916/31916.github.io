@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261208-table-labels" />
     <link rel="stylesheet" href="/css/article-share.css?v=20261209-v6" />
     <script type="module" src="/js/article-share.mjs?v=20261209-v4"></script>
-    <link rel="stylesheet" href="/posts/toeic-600-to-800/style.css?v=20261209-lr-share-title-v2" />
+    <link rel="stylesheet" href="/posts/toeic-600-to-800/style.css?v=20261210-code-details" />
     <link rel="stylesheet" href="/css/footer.css?v=20261124-footer-desktop" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
     <link rel="stylesheet" href="/css/layout.css?v=20261207-composition" />
@@ -397,9 +397,9 @@
                   <div class="toeic-step">
                     <h3 class="toeic-step-heading"><span>3.</span> <span><span class="toeic-phrase">コピーされた</span><span class="toeic-phrase">GASを確認する</span></span></h3>
                     <p>スプレッドシート全体をコピーすると、紐づいているGASも一緒にコピーされます。左側の<strong><br class="toeic-mobile-break">「Code.gs」<br class="toeic-mobile-break"></strong>を開き、<strong><br class="toeic-mobile-break">「shuffleAllWordPairs」<br class="toeic-mobile-break"></strong>という関数が入っていれば、そのまま次の手順へ進んでください。通常、コードの貼り直しは不要です。以前の版をコピー済みの場合は、下のコードへ差し替えてください。</p>
-                    <div class="toeic-code-supplement">
-                      <h4><span class="toeic-phrase">コードがない場合・</span><span class="toeic-phrase">掲載版に差し替える場合</span></h4>
-                    <p>掲載版のコードは、英単語と意味をセットで並べ替え、元の単語表と同じ行高32pxに固定します。必要な場合は、コード右上のコピーアイコンで下のコードをコピーします。エディター内をクリックし、<span class="toeic-phrase"><kbd>Ctrl</kbd>＋<kbd>A</kbd></span>で全選択して貼り付けてください。Macでは<span class="toeic-phrase"><kbd>⌘</kbd>＋<kbd>A</kbd></span>を使います。</p>
+                    <details class="toeic-code-supplement">
+                      <summary><span>コードがない場合・掲載版に差し替える場合</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 8 7 9 7-9Z"/></svg></summary>
+                    <p>黒いコード欄の右上にあるコピーアイコンを押し、Apps Scriptの「Code.gs」に貼り付けてください。</p>
                     <div class="guide-code-panel">
                       <div class="guide-code-tools">
                         <span>Code.gs</span>
@@ -497,7 +497,7 @@ function shuffleAllWordPairs() {
                     <figure class="guide-figure guide-screenshot toeic-pointed-screenshot toeic-pointer-save">
                       <img src="/posts/toeic-600-to-800/screenshots/03-save-code.png?v=20261209-toeic-tab" width="1060" height="480" alt="Code.gsに行高固定の並べ替えコードを貼り付けたApps Scriptの編集画面" loading="lazy" decoding="async" />
                     </figure>
-                    </div>
+                    </details>
                   </div>
                   <div class="toeic-step">
                     <h3 class="toeic-step-heading"><span>4.</span> <span><span class="toeic-phrase">関数を選んで</span><span class="toeic-phrase">実行する</span></span></h3>
