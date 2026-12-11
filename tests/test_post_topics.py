@@ -101,6 +101,7 @@ class PostTopicsTest(unittest.TestCase):
                 post["language"] = language
             markup = BUILDER["render_post_list"]({"projects": [post]})
             self.assertNotIn('post-language-note', markup)
+            self.assertNotIn('data-no-translate', markup)
 
     def test_invalid_article_languages_are_rejected(self):
         for language in ("", "unknown", ["ja"], None):

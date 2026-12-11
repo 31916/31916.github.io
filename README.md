@@ -48,7 +48,7 @@ To add a project to `site/assets/projects.json`, copy a catalog entry, assign a 
 
 The checked-in HTML includes the current cards for direct preview. After editing the catalog, preview the generated `tools/build-pages.py` output to see the new selection; deployment always uses the catalog. On Windows, extract current paths only for preview, excluding the case-sensitive `IMELayOutRouter/` aliases to avoid overwriting the current product directory.
 
-Set `language` to `ja` for posts available only in Japanese. Their cards show diagonal shading and a translated language notice when English or German is selected; Japanese visitors see the normal card. The article and share links stay usable.
+Set `language` to `ja` for posts available only in Japanese. Their titles, tags, descriptions and image alt text stay in Japanese when the site language changes. Their cards show diagonal shading and a translated language notice when English or German is selected; Japanese visitors see the normal card. The article and share links stay usable. This translation exclusion applies only to Japanese-only posts, so future posts in other languages can use the normal translation system.
 
 The IMELayoutRouter project card uses the existing, uncropped `site/IMELayoutRouter/social-ja-v2.png` social image and links to `/ime/`. Product files and downloads remain maintained separately.
 

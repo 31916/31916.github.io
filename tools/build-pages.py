@@ -359,11 +359,11 @@ def load_projects(settings=None):
     return settings
 
 
-def project_image(project):
+def project_image(project, *, language_attributes=''):
     image = project["image"]
     source = image["src"] + ("?v=" + image["version"] if image.get("version") else "")
     return (
-        f'<img src="{escape(source, quote=True)}" '
+        f'<img{language_attributes} src="{escape(source, quote=True)}" '
         f'width="{image["width"]}" height="{image["height"]}" '
         f'loading="lazy" alt="{escape(image["alt"], quote=True)}" />'
     )
@@ -392,12 +392,14 @@ def render_project_card(project, category, label):
     closing = '</a>'
     card_class = 'project-card'
     language_attribute = ''
+    content_attributes = ''
     language_note = ''
     if is_post:
         card_class += ' post-card'
         if project.get('language'):
             language_attribute = f' data-article-language="{project["language"]}"'
         if project.get('language') == 'ja':
+            content_attributes = ' data-no-translate lang="ja"'
             language_note = '<p class="post-language-note">日本語のみの記事です</p>'
         opening, closing = '<div class="project-link">', '</div>'
         image = project['image']
@@ -425,15 +427,15 @@ def render_project_card(project, category, label):
     return (
         f'<article class="{card_class}" data-category="{category}"{language_attribute}>\n'
         f'  {opening}\n'
-        f'    <div class="{image_class}">{project_image(project)}{language_note}</div>\n'
-        '    <div class="project-caption">\n'
+        f'    <div class="{image_class}">{project_image(project, language_attributes=content_attributes)}{language_note}</div>\n'
+        f'    <div class="project-caption"{content_attributes}>\n'
         '      <div>\n'
         f'        <p class="project-type">{escape(label)} <span>{escape(project["tech"])}</span></p>\n'
         f'        {title}\n'
         '      </div>\n'
         '      <svg class="link-arrow project-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg>\n'
         '    </div>\n'
-        f'    <p class="project-description">{escape(project["description"])}</p>\n'
+        f'    <p class="project-description"{content_attributes}>{escape(project["description"])}</p>\n'
         f'  {closing}\n'
         '</article>'
     )
