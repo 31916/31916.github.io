@@ -12,6 +12,15 @@ html:not(:lang(ja)) .post-card[data-article-language="ja"]::after {
   background: repeating-linear-gradient(-45deg, rgb(0 0 0 / 10%) 0 1px, transparent 1px 12px), linear-gradient(rgb(0 0 0 / 12%), rgb(0 0 0 / 12%));
   pointer-events: none;
 }
+html:not(:lang(ja)) .post-card[data-article-language="ja"] .project-image { z-index: 3; }
+html:not(:lang(ja)) .post-card[data-article-language="ja"] .project-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgb(0 0 0 / 12%);
+  pointer-events: none;
+}
 html:not(:lang(ja)) .post-card[data-article-language="ja"] .post-language-note {
   display: block;
   position: absolute;
