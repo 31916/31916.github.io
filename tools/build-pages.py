@@ -319,6 +319,8 @@ def load_projects(settings=None):
                 raise ValueError(f"Post {identifier} needs distinct, known topics")
         elif "topic" in project and project["topic"] not in POST_CATEGORIES:
             raise ValueError(f"Post {identifier} has an unknown topic")
+        if "language" in project and (not post_topics(project) or project["language"] not in ("ja", "en", "de")):
+            raise ValueError(f"Post {identifier} language must be ja, en, or de")
         href = project["href"]
         if not (href.startswith("https://") or (href.startswith("/") and not href.startswith("//"))):
             raise ValueError(f"Project {identifier} href must be HTTPS or a site-relative path")
@@ -380,8 +382,14 @@ def render_project_card(project, category, label):
     opening = f'<a class="project-link" href="{escape(project["href"], quote=True)}"{target}>'
     closing = '</a>'
     card_class = 'project-card'
+    language_attribute = ''
+    language_note = ''
     if is_post:
         card_class += ' post-card'
+        if project.get('language'):
+            language_attribute = f' data-article-language="{project["language"]}"'
+        if project.get('language') == 'ja':
+            language_note = '<p class="post-language-note">日本語のみの記事です</p>'
         opening, closing = '<div class="project-link">', '</div>'
         image = project['image']
         image_source = image['src']
@@ -406,9 +414,9 @@ def render_project_card(project, category, label):
             '<use href="/assets/art/share.svg#share"></use></svg></button></div>'
         )
     return (
-        f'<article class="{card_class}" data-category="{category}">\n'
+        f'<article class="{card_class}" data-category="{category}"{language_attribute}>\n'
         f'  {opening}\n'
-        f'    <div class="{image_class}">{project_image(project)}</div>\n'
+        f'    <div class="{image_class}">{project_image(project)}{language_note}</div>\n'
         '    <div class="project-caption">\n'
         '      <div>\n'
         f'        <p class="project-type">{escape(label)} <span>{escape(project["tech"])}</span></p>\n'

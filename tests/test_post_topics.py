@@ -81,6 +81,34 @@ class PostTopicsTest(unittest.TestCase):
             self.assertEqual(button["type"], "button")
         self.assertEqual(Cards(BUILDER["render_project_catalog"](settings)).shares, [])
 
+    def test_japanese_only_posts_include_a_notice_without_changing_their_links(self):
+        settings = BUILDER["load_projects"]()
+        posts = [item for item in settings["projects"] if BUILDER["post_topics"](item)]
+        for post in posts:
+            with self.subTest(post=post["id"]):
+                self.assertEqual(post["language"], "ja")
+                markup = BUILDER["render_post_list"]({"projects": [post]})
+                self.assertIn('data-article-language="ja"', markup)
+                self.assertIn('<p class="post-language-note">日本語のみの記事です</p>', markup)
+                self.assertIn(f'href="{post["href"]}"', markup)
+        self.assertNotIn('post-language-note', BUILDER["render_project_catalog"](settings))
+
+    def test_notice_is_not_added_to_translated_or_unspecified_posts(self):
+        for language in ("en", "de", None):
+            post = deepcopy(self.legacy)
+            post.pop("language", None)
+            if language:
+                post["language"] = language
+            markup = BUILDER["render_post_list"]({"projects": [post]})
+            self.assertNotIn('post-language-note', markup)
+
+    def test_invalid_article_languages_are_rejected(self):
+        for language in ("", "unknown", ["ja"], None):
+            post = deepcopy(self.legacy)
+            post["language"] = language
+            with self.subTest(language=language), self.assertRaises(ValueError):
+                BUILDER["load_projects"]({"projects": [post]})
+
 
 if __name__ == "__main__":
     unittest.main()

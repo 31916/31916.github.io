@@ -137,7 +137,7 @@
       translate(posts ? "{count}件の投稿を表示" : "{count}件の制作物を表示").replace("{count}", String(count)),
   };
 
-  fetch("/assets/translations.json?v=20261211-webpage")
+  fetch("/assets/translations.json?v=20261212-post-language")
     .then((response) => {
       if (!response.ok) throw new Error("Translations unavailable");
       return response.json();

@@ -2,6 +2,7 @@
   "projects": [
     {
       "id": "toeic-600-to-800",
+      "language": "ja",
       "type": "投稿",
       "tech": "英語 / TOEIC L&R",
       "title": "TOEIC L&Rを600点台から800点台に押し上げる単語表と勉強方法",
@@ -21,6 +22,7 @@
     },
     {
       "id": "discord-role-bot",
+      "language": "ja",
       "category": "software",
       "type": "ソフトウェア",
       "tech": "TypeScript / Cloudflare Workers",
@@ -116,6 +118,7 @@
     },
     {
       "id": "google-forms-profile",
+      "language": "ja",
       "category": "software",
       "type": "ソフトウェア",
       "tech": "Google Apps Script",

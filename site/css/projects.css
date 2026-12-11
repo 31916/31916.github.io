@@ -1,6 +1,37 @@
 .posts-page { padding-block: 2.5rem 0; }
 .posts-page > .page-content { padding-top: 0; }
 .posts-empty { padding-block: 3rem; color: var(--muted); border-block: 1px solid var(--line); }
+.post-language-note { display: none; }
+.post-card .project-image { position: relative; }
+html:not(:lang(ja)) .post-card[data-article-language="ja"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: .125rem;
+  background: repeating-linear-gradient(-45deg, rgb(0 0 0 / 10%) 0 1px, transparent 1px 12px), linear-gradient(rgb(0 0 0 / 12%), rgb(0 0 0 / 12%));
+  pointer-events: none;
+}
+html:not(:lang(ja)) .post-card[data-article-language="ja"] .post-language-note {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: .625rem 1rem;
+  border: 1px solid var(--muted);
+  border-radius: .125rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
 @media (max-width: 600px) {
   .posts-page { padding-top: 1.5rem; }
   .posts-page .filter-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
