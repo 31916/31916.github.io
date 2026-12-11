@@ -29,6 +29,8 @@ test('published minification preserves globals, modules, shader strings and non-
     `);
     const translations = { en: { '項目名': 'Section label' }, de: { '項目名': 'Bereich' } };
     await writeFile(path.join(root, 'assets/translations.json'), JSON.stringify(translations, null, 2));
+    const model = { labels: ['あ', 'い'], weights: [[0.125, -1.2345678901234567], [1e-10, 9007199254740991]] };
+    await writeFile(path.join(root, 'model.json'), JSON.stringify(model, null, 2));
     await writeFile(path.join(root, 'style.css'), 'body { --gap: .5rem; padding: calc(var(--gap) + 1px); }\n');
     await writeFile(path.join(root, 'vendor/library.js'), 'Vendor library kept byte-for-byte.');
     const binary = Buffer.from([0, 255, 31, 128, 65]);
@@ -46,6 +48,8 @@ test('published minification preserves globals, modules, shader strings and non-
     assert.equal(module.readShader.name, 'readShader');
     assert.equal(module.value, 10);
     assert.deepEqual(JSON.parse(await readFile(path.join(root, 'assets/translations.json'), 'utf8')), translations);
+    assert.deepEqual(JSON.parse(await readFile(path.join(root, 'model.json'), 'utf8')), model);
+    assert.ok((await readFile(path.join(root, 'model.json'), 'utf8')).length < JSON.stringify(model, null, 2).length);
     assert.match(await readFile(path.join(root, 'style.css'), 'utf8'), /calc\(var\(--gap\) \+ 1px\)/);
     assert.equal(await readFile(path.join(root, 'vendor/library.js'), 'utf8'), 'Vendor library kept byte-for-byte.');
     assert.deepEqual(await readFile(path.join(root, 'download.zip')), binary);

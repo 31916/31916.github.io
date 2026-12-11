@@ -48,18 +48,21 @@ document.querySelectorAll(".site-header nav a").forEach((link) => {
 });
 
 const filters = document.querySelectorAll("[data-filter]");
+const filterCards = document.querySelectorAll("[data-category]");
+const filterResult = document.getElementById("filter-result");
+const filterEmptyMessages = document.querySelectorAll("[data-filter-empty]");
+const isPostCatalog = Boolean(document.querySelector("[data-post-catalog]"));
 function updateFilterResult() {
-  const result = document.getElementById("filter-result");
-  if (!result) return;
-  const count = document.querySelectorAll("[data-category]:not([hidden])").length;
-  const posts = Boolean(document.querySelector("[data-post-catalog]"));
-  result.textContent = window.portfolioI18n?.formatCount(count, posts) ?? `${count}件の${posts ? "投稿" : "制作物"}を表示`;
-  document.querySelectorAll("[data-filter-empty]").forEach((message) => { message.hidden = count > 0; });
+  if (!filterResult) return;
+  let count = 0;
+  filterCards.forEach((card) => { if (!card.hidden) count++; });
+  filterResult.textContent = window.portfolioI18n?.formatCount(count, isPostCatalog) ?? `${count}件の${isPostCatalog ? "投稿" : "制作物"}を表示`;
+  filterEmptyMessages.forEach((message) => { message.hidden = count > 0; });
 }
 filters.forEach((button) =>
   button.addEventListener("click", () => {
     const category = button.dataset.filter;
-    document.querySelectorAll("[data-category]").forEach((card) => {
+    filterCards.forEach((card) => {
       card.hidden = category !== "all" && !card.dataset.category.split(/\s+/).includes(category);
     });
     filters.forEach((item) =>

@@ -170,7 +170,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     position: absolute;
     inset: 0;
     background: var(--accent);
-    mask: url("/assets/identity/31916-transparent.png") center / contain no-repeat;
+    mask: url("/assets/identity/31916-mask.png") center / contain no-repeat;
     clip-path: inset(0 0 0 87.5%);
     pointer-events: none;
   }

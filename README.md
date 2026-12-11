@@ -24,7 +24,7 @@ Personal portfolio at **https://31916.ch/**. Plain HTML, CSS, JavaScript and ori
 - `site/index.html`: a home with an introduction, email and GitHub, X and Mastodon contact links.
 - `site/projects/index.html` lists projects with Software, Research, Idea Designs and Websites filters. Posts have their own page.
 - `site/posts/index.html` is the independent Posts navigation page, with IT & technology, Languages and Qualifications filters. It uses the same linked cards and arrows as Projects, without a visible introduction block.
-- `site/google-forms-profile/` publishes at `/automation/` and explains applicant-profile automation with Google Apps Script, links to copyable native Google templates, and provides `setup.gs`. Actual screenshots cover setup, generated documents, PDF output and Gmail delivery. Its search indexing remains disabled.
+- `site/google-forms-profile/` publishes at `/automation/` and explains applicant-profile automation with Google Apps Script, links to copyable native Google templates, and provides `setup.gs`. Actual screenshots cover setup, generated documents, PDF output and Gmail delivery.
 - `site/resume/index.html`: separate education and work timelines, a qualifications list, and a technology stack with icons.
 - `site/about/index.html`: compatibility redirect to Resume.
 - `site/hobbies/index.html`: sports with experience, clubs and results, games, anime and manga. Styles are in `site/css/hobbies.css`.
@@ -59,6 +59,8 @@ The header uses `site/assets/identity/31916-transparent.png`, a transparent cuto
 3. Keep `logo.src` empty to use the text mark. The build automatically includes the configured image file; no build-manifest edit is needed.
 
 The HTML contains the logo image on first render, with reserved dimensions and eager loading; JavaScript never swaps the header logo after loading. After changing logo settings, preview the extracted output of `tools/build-pages.py` to check the configured header. The checked-in HTML also contains the current logo for direct local preview.
+
+The dot-color overlay uses `site/assets/identity/31916-mask.png`, a grayscale-and-alpha copy of the configured `31916-transparent.png`. Its dimensions and alpha channel match the logo exactly; the unused color channels are omitted to reduce the separate CSS mask request. Regenerate the mask when replacing that logo file.
 
 The site uses the configured logo; personal portrait images are not included in the public package.
 
@@ -101,7 +103,9 @@ The separate IMELayoutRouter product site keeps its existing Japanese/English pa
 
 Pushes to `main` deploy through `.github/workflows/pages.yml`. `tools/build-pages.py` builds the public archive, including the case-sensitive `IMELayOutRouter` legacy aliases. Add any new public page/directory inside `site/` to `PUBLIC` in that script. Existing installer checksum checks run during deployment.
 
-Before publication, `npm run build:minify -- BUILT_SITE_DIRECTORY` removes unnecessary whitespace and local identifier length from published JavaScript and CSS, and compacts translations. Editable source files retain their formatting. The minifier preserves function names, legal notices and JavaScript string contents; vendor libraries, images and downloads are unchanged. Browser checks run against this optimized output.
+Before publication, `npm run build:minify -- BUILT_SITE_DIRECTORY` removes unnecessary whitespace and local identifier length from published JavaScript and CSS, and compacts JSON data. Editable source files retain their formatting. The minifier preserves function names, legal notices and JavaScript string contents; vendor libraries, images and downloads are unchanged. Browser checks run against this optimized output.
+
+The build generates `sitemap.xml` from canonical, indexable public pages and the project/post catalog, including the separately deployed `/himoparty/` project. Redirects and local `noindex` pages are excluded. Page and article structured data use existing metadata and catalog text; they add no visible content. Submit the root sitemap in Search Console after publication. Sitemap submission and indexing requests do not guarantee inclusion in search results.
 
 The unoutlined Number Cursors 4 download is `site/NumberCursors/downloads/Number_Cursors_4.zip`; the outlined variant is `site/NumberCursors/downloads/Number_Cursors_4_Outlined.zip`. Rebuild them with `python3 tools/build-number-cursors.py site/NumberCursors/windows-source.zip` and `python3 tools/build-number-cursors.py --outlined site/NumberCursors/windows-outlined-source.zip`. Each ZIP packages Windows, macOS, and Linux themes, with separate scheme names and installation paths for the two variants. The builder includes `site/NumberCursors/README.txt` as `Windows/README.txt`, adapting it for the outlined variant. Refresh both entries in `site/NumberCursors/downloads/SHA256SUMS.txt`.
 

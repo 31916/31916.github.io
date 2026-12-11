@@ -112,7 +112,7 @@ PUBLIC = (
     "css/styles.css", "css/footer.css", "js/scripts.js", "js/article-navigation.js", "css/article-share.css", "js/article-share.mjs", "css/resume.css", "css/projects.css",
     "css/home.css", "css/hobbies.css", "css/mobile-typography.css", "css/layout.css", "assets/projects.json",
     "css/cursors.css", "assets/cursors/arrow.png", "assets/cursors/hand.png", "assets/cursors/hand-64.png", "assets/cursors/text.png",
-    "assets/identity.json",
+    "assets/identity.json", "assets/identity/31916-mask.png",
     "assets/fonts/quicksand-404.woff2", "assets/fonts/OFL-Quicksand.txt",
     "assets/translations.json", "js/i18n.js", "js/sport-duration.mjs",
     "assets/art/favicon.svg", "assets/art/social-icon.png", "assets/art/handshape.svg", "assets/art/link-arrow.svg", "assets/art/share.svg", "assets/art/chevron-right.svg",
@@ -157,19 +157,47 @@ PUBLIC = (
 )
 
 
-class ShareMetadata(HTMLParser):
-    """Keep legacy shares in sync without duplicating translated metadata."""
+class PageMetadata(HTMLParser):
 
     def __init__(self):
         super().__init__()
         self.tags = []
+        self.meta = {}
+        self.canonical = None
+        self.language = "ja"
+        self.title = ""
+        self.in_title = False
+        self.redirect = False
+        self.has_schema = False
 
     def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
         if tag == "meta":
-            attributes = dict(attrs)
             key = attributes.get("property", attributes.get("name", ""))
+            self.meta[key] = attributes.get("content", "")
+            self.redirect |= attributes.get("http-equiv", "").lower() == "refresh"
             if key.startswith(("og:", "twitter:")):
                 self.tags.append(self.get_starttag_text())
+        elif tag == "link" and attributes.get("rel") == "canonical":
+            self.canonical = attributes.get("href")
+        elif tag == "html":
+            self.language = attributes.get("lang", "ja")
+        elif tag == "title":
+            self.in_title = True
+        elif tag == "script" and attributes.get("type") == "application/ld+json":
+            self.has_schema = True
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+
+    def handle_data(self, text):
+        if self.in_title:
+            self.title += text
+
+    @property
+    def indexable(self):
+        return self.canonical and not self.redirect and "noindex" not in self.meta.get("robots", "").lower()
 
 
 class LogoSlots(HTMLParser):
@@ -206,7 +234,7 @@ class LogoSlots(HTMLParser):
 
 
 def share_metadata(page):
-    metadata = ShareMetadata()
+    metadata = PageMetadata()
     metadata.feed((ROOT / page).read_text(encoding="utf-8"))
     return "\n  ".join(metadata.tags)
 
@@ -457,6 +485,67 @@ def inline_cursor_styles(source):
     return source[:charset.end()] + f'\n<style id="site-cursors">\n{css}</style>' + source[charset.end():]
 
 
+def search_metadata(source, projects):
+    metadata = PageMetadata()
+    metadata.feed(source)
+    if not metadata.indexable or metadata.has_schema:
+        return source
+    url = metadata.canonical
+    entries = projects["projects"]
+    article = next((item for item in entries if urljoin("https://31916.ch/", item["href"]) == url and post_topics(item)), None)
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting" if article else "WebPage",
+        "url": url,
+        "name": metadata.title,
+        "description": metadata.meta.get("description", ""),
+        "inLanguage": metadata.language,
+    }
+    if article:
+        data.update({
+            "headline": metadata.meta.get("og:title", article["title"]),
+            "mainEntityOfPage": url,
+            "author": {"@type": "Person", "name": "Harry / 31916", "url": "https://31916.ch/"},
+            "image": metadata.meta.get("og:image", urljoin(url, article["image"]["src"])),
+        })
+    elif url in ("https://31916.ch/projects/", "https://31916.ch/posts/"):
+        posts_only = url.endswith("/posts/")
+        selected = [item for item in entries if bool(post_topics(item)) == posts_only]
+        data["@type"] = "CollectionPage"
+        data["mainEntity"] = {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": index, "name": item["title"],
+             "url": urljoin(url, item["href"]), "description": item["description"]}
+            for index, item in enumerate(selected, 1)
+        ]}
+    content = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return source.replace("</head>", f'<script type="application/ld+json">{content}</script>\n  </head>', 1)
+
+
+def sitemap(projects=None):
+    projects = load_projects(projects)
+    urls = set()
+    for name in dict.fromkeys(PUBLIC + tuple(PAGE_ALIASES.values())):
+        if not name.endswith(".html"):
+            continue
+        metadata = PageMetadata()
+        metadata.feed((ROOT / name).read_text(encoding="utf-8"))
+        if metadata.indexable:
+            urls.add(metadata.canonical)
+    for item in projects["projects"]:
+        url = urljoin("https://31916.ch/", item["href"])
+        path = urlsplit(url).path.lstrip("/")
+        if not Path(path).suffix:
+            path = path.rstrip("/") + "/index.html"
+        if not (ROOT / PAGE_ALIASES.get(path, path)).is_file():
+            urls.add(url)
+    urls = sorted({url.split("#", 1)[0] for url in urls
+                   if urlsplit(url).scheme == "https" and urlsplit(url).netloc == "31916.ch"})
+    entries = "\n".join(f"  <url><loc>{escape(url)}</loc></url>" for url in urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f'{entries}\n</urlset>\n').encode("utf-8")
+
+
 def render_public_html(content, settings=None, projects=None):
     """Render configured logos, project cards and metadata for legacy shares."""
     if settings is None:
@@ -508,7 +597,7 @@ def render_public_html(content, settings=None, projects=None):
         source = re.sub(r'<footer class="site-footer shell" id="contact">.*?</footer>', lambda _: footer, source, flags=re.S)
     if "<!-- idea-designs-share -->" in source:
         source = source.replace("<!-- idea-designs-share -->", share_metadata(f"{IDEA_DESIGNS}/index.html"))
-    return inline_cursor_styles(source).encode("utf-8")
+    return inline_cursor_styles(search_metadata(source, projects if projects is not None else load_projects())).encode("utf-8")
 
 
 def pack_scene_assets():
@@ -608,8 +697,8 @@ def build(destination):
         for name in dict.fromkeys(PUBLIC + identity_assets(settings) + project_images):
             if not (ROOT / name).is_file() or (ROOT / name).is_symlink():
                 raise ValueError(f"Expected a regular public file: {name}")
-            if name.endswith(".html"):
-                content = render_public_html((ROOT / name).read_bytes(), settings, projects)
+            if name.endswith(".html") or name == "sitemap.xml":
+                content = sitemap(projects) if name == "sitemap.xml" else render_public_html((ROOT / name).read_bytes(), settings, projects)
                 info = archive.gettarinfo(ROOT / name, arcname=name)
                 info.size = len(content)
                 archive.addfile(info, io.BytesIO(content))

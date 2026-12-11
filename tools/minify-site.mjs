@@ -15,10 +15,9 @@ export async function minifySite(directory) {
       }
       if (!entry.isFile()) continue;
       const extension = path.extname(filename);
-      const translations = path.relative(root, filename).split(path.sep).join('/') === 'assets/translations.json';
-      if (!translations && !['.js', '.mjs', '.css'].includes(extension)) continue;
+      if (!['.js', '.mjs', '.css', '.json'].includes(extension)) continue;
       const source = await readFile(filename, 'utf8');
-      const code = translations ? JSON.stringify(JSON.parse(source)) + '\n' : (await transform(source, {
+      const code = extension === '.json' ? JSON.stringify(JSON.parse(source)) + '\n' : (await transform(source, {
         loader: extension === '.css' ? 'css' : 'js',
         minifyWhitespace: true,
         minifyIdentifiers: true,
