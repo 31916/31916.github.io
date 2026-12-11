@@ -17,6 +17,7 @@
 }
 .footer-main, .footer-contact { display: contents; }
 .footer-email-group { grid-column: 2; grid-row: 1; display: flex; align-items: center; justify-self: center; gap: .25rem; }
+.footer-email-label { margin-inline-end: .25rem; color: var(--muted, #66574e); font-size: .75rem; white-space: nowrap; }
 .footer-email { font-size: 1rem; font-weight: 500; line-height: 1.5; white-space: nowrap; text-decoration: none; }
 .footer-email:hover { text-decoration: underline; text-underline-offset: .2em; }
 .copy-email { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 2rem; flex: none; padding: .25rem; border: 0; border-radius: .25rem; background: transparent; color: inherit; cursor: pointer; }
@@ -44,6 +45,7 @@
 }
 @media (max-width: 380px) {
   .site-footer { gap: .25rem; }
+  .site-footer.shell { inline-size: calc(100% - 1.25rem); }
   .footer-bottom { font-size: .5625rem; }
   .footer-socials { gap: .25rem; }
   .footer-socials .social-icon { width: 1.5rem; height: 1.5rem; }
