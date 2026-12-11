@@ -27,7 +27,7 @@ After the home has loaded and interaction has stopped for 1.5 seconds, it warms 
 
 ## Editing the project catalog
 
-To add a project to `assets/projects.json`, copy a catalog entry, assign a unique `id`, and update its title, link and image. Set `category` to `software`, `research`, `idea-design` or `post`. Entries in `post` also populate the Posts page. Set `topic` to `technology`, `languages`, or `qualifications`; filter counts are derived from the catalog. Add translations for new visible text and image descriptions in `assets/translations.json`. The build validates the catalog, renders both listings into HTML, and automatically includes local project images. Page-specific catalog and post styles are in `css/projects.css`.
+To add a project to `assets/projects.json`, copy a catalog entry, assign a unique `id`, and update its title, link and image. Set `category` to `software`, `research`, `idea-design` or `webpage`. For posts, set `topic` to `technology`, `languages`, or `qualifications`, or use `topics` for multiple classifications; filter counts are derived from the catalog. Add translations for new visible text and image descriptions in `assets/translations.json`. The build validates the catalog, renders both listings into HTML, and automatically includes local project images. Page-specific catalog and post styles are in `css/projects.css`.
 
 The checked-in HTML includes the current cards for direct preview. After editing the catalog, preview the generated `tools/build-pages.py` output to see the new selection; deployment always uses the catalog. On Windows, extract current paths only for preview, excluding the case-sensitive `IMELayOutRouter/` aliases to avoid overwriting the current product directory.
 

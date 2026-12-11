@@ -100,6 +100,21 @@
       }
     },
     {
+      "id": "uranus-portfolio",
+      "category": "webpage",
+      "type": "ウェブページ",
+      "tech": "JavaScript / Three.js",
+      "title": "31916.ch — 天王星版",
+      "description": "天王星と周回する衛星を使った3Dポートフォリオ。衛星から制作物・投稿・履歴書・趣味を開けます。",
+      "href": "/space/",
+      "image": {
+        "src": "/assets/art/uranus-portfolio.jpg",
+        "width": 1200,
+        "height": 630,
+        "alt": "天王星と4つの衛星を表示した、31916.ch天王星版の実際の画面"
+      }
+    },
+    {
       "id": "google-forms-profile",
       "category": "software",
       "type": "ソフトウェア",

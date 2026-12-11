@@ -35,6 +35,7 @@ PROJECT_CATEGORIES = {
     "software": "ソフトウェア",
     "research": "研究",
     "idea-design": "アイデアデザイン",
+    "webpage": "ウェブページ",
 }
 POST_CATEGORIES = {
     "technology": "IT・技術",
