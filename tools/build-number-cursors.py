@@ -14,7 +14,7 @@ import zlib
 
 NAME = "Number Cursors 4"
 STEM = "Number_Cursors_4"
-NUMBER_CURSORS = Path(__file__).resolve().parents[1] / "NumberCursors"
+NUMBER_CURSORS = Path(__file__).resolve().parents[1] / "site/NumberCursors"
 DOWNLOADS = NUMBER_CURSORS / "downloads"
 SIZES = (32, 48, 64)
 

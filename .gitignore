@@ -23,6 +23,9 @@ secrets.json
 *.tar
 *.zip
 outputs/
+/local/
+/outputs
+/docs
 .lighthouseci/
 playwright-report/
 test-results/

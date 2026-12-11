@@ -9,10 +9,10 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 
-import { classifyFeature, fitStandardizer, normalizeLandmarks, standardizeFeature } from "../syukei/gesture-utils.mjs";
+import { classifyFeature, fitStandardizer, normalizeLandmarks, standardizeFeature } from "../site/syukei/gesture-utils.mjs";
 
 const REPOSITORY = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUTPUT = path.join(REPOSITORY, "syukei", "hagrid-landmark-model.json");
+const OUTPUT = path.join(REPOSITORY, "site", "syukei", "hagrid-landmark-model.json");
 const ANNOTATIONS_URL = "https://huggingface.co/datasets/schwein69/hagrid-subset/resolve/main/annotations.csv?download=true";
 const DATASET_ROOT = "https://huggingface.co/datasets/schwein69/hagrid-subset/resolve/main";
 const MEDIAPIPE_VERSION = "1.3.0";

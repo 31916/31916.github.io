@@ -15,6 +15,7 @@ except ImportError:
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
 BUILDER = runpy.run_path(str(ROOT / "tools/build-pages.py"))
 
 
@@ -52,7 +53,7 @@ class SceneAssetsTest(unittest.TestCase):
                     start = 4 + header_length + offset
                     self.assertEqual(
                         content[start:start + length],
-                        (ROOT / "space/textures" / name).read_bytes(),
+                        (SITE / "space/textures" / name).read_bytes(),
                     )
         expected = {
             name.removeprefix("textures/")
@@ -64,7 +65,7 @@ class SceneAssetsTest(unittest.TestCase):
     def test_height_maps_reproduce_original_normals(self):
         for index in range(4):
             with self.subTest(moon=index):
-                with Image.open(ROOT / f"space/textures/moon-{index}-height.webp") as image:
+                with Image.open(SITE / f"space/textures/moon-{index}-height.webp") as image:
                     width, height = image.size
                     terrain = image.convert("L").tobytes()
                 normals = bytearray()
@@ -74,7 +75,7 @@ class SceneAssetsTest(unittest.TestCase):
                         dy = (terrain[max(0, y - 1) * width + x] - terrain[min(height - 1, y + 1) * width + x]) / 255 * 5
                         length = math.sqrt(dx * dx + dy * dy + 1)
                         normals.extend(round(127.5 + 127.5 * component / length) for component in (dx, dy, 1))
-                with Image.open(ROOT / f"space/textures/moon-{index}-normal.webp") as image:
+                with Image.open(SITE / f"space/textures/moon-{index}-normal.webp") as image:
                     self.assertEqual(normals, image.convert("RGB").tobytes())
 
 

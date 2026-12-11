@@ -9,6 +9,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
 BUILDER = runpy.run_path(str(ROOT / "tools/build-pages.py"))
 
 
@@ -36,7 +37,7 @@ class Cards(HTMLParser):
 
 class PostTopicsTest(unittest.TestCase):
     def setUp(self):
-        settings = json.loads((ROOT / "assets/projects.json").read_text())
+        settings = json.loads((SITE / "assets/projects.json").read_text())
         self.legacy = deepcopy(next(item for item in settings["projects"] if item.get("topic") == "technology"))
         self.multiple = deepcopy(self.legacy)
         self.multiple["id"] = "multi-topic-fixture"

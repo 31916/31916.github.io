@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-import { sportMonths, formatSportDuration } from '../js/sport-duration.mjs';
+import { sportMonths, formatSportDuration } from '../site/js/sport-duration.mjs';
 
 test('sports reach their existing durations in April 2027 and advance by calendar month', () => {
   for (const [date, expected] of [
@@ -48,7 +48,7 @@ test('an open page updates across months, language changes and a suspended tab r
     setTimeout: (callback, delay) => { pending = { callback, delay }; return 1; },
     clearTimeout: () => { pending = undefined; },
   };
-  const source = await readFile(new URL('../js/sport-duration.mjs', import.meta.url), 'utf8');
+  const source = await readFile(new URL('../site/js/sport-duration.mjs', import.meta.url), 'utf8');
   vm.runInNewContext(source.replace(/^export /gm, ''), context);
   const labels = () => nodes.map(node => node.textContent);
   assert.deepEqual(labels(), ['歴5年8か月', '歴1年8か月', '歴2か月']);

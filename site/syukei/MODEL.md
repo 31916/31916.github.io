@@ -10,7 +10,7 @@ From the repository root, using Python with NumPy installed:
 
 ```sh
 curl -fL https://raw.githubusercontent.com/koyama-mizuki/JSL-Recognition/359fc11d7fcd48781a68d4391edc1154833f0c23/data/NormalizedData.csv -o /tmp/NormalizedData.csv
-OPENBLAS_NUM_THREADS=1 python3 tools/train-fingerspelling.py /tmp/NormalizedData.csv syukei/fingerspelling-model.json
+OPENBLAS_NUM_THREADS=1 python3 tools/train-fingerspelling.py /tmp/NormalizedData.csv site/syukei/fingerspelling-model.json
 ```
 
 The trainer pins the input checksum. It allocates whole 50-frame blocks to training, calibration and testing. It fits 12 mirror-invariant cluster centers per class on 28,700 frames. The 4,100 calibration frames determine the softmax temperature. For each detected side, the page displays the top kana immediately when its unrounded score exceeds 50%. At or below 50% it abstains. The displayed percentage is rounded and is not a measured probability of being correct.

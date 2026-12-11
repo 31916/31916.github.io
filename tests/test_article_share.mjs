@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { shareArticle, shareDataForButton } from '../js/article-share.mjs';
+import { shareArticle, shareDataForButton } from '../site/js/article-share.mjs';
 
 const article = {
   title: 'Google Formから履歴書を自動作成し、メールで送る方法',

@@ -8,6 +8,7 @@ from urllib.parse import urljoin, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
 BUILDER = runpy.run_path(str(ROOT / "tools/build-pages.py"))
 
 
@@ -36,7 +37,7 @@ class PageURLsTest(unittest.TestCase):
         published.update(identity)
         for destination, source in BUILDER["PAGE_ALIASES"].items():
             with self.subTest(page=destination):
-                html = BUILDER["render_public_html"]((ROOT / source).read_bytes()).decode()
+                html = BUILDER["render_public_html"]((SITE / source).read_bytes()).decode()
                 references = References(html)
                 url = "https://31916.ch/" + destination.removesuffix("index.html")
                 self.assertEqual(references.canonical, url)

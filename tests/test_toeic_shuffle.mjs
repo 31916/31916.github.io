@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 
-const source = readFileSync(new URL('../posts/toeic-600-to-800/shuffle.gs', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../site/posts/toeic-600-to-800/shuffle.gs', import.meta.url), 'utf8');
 
 function runShuffle(tabName) {
   const rows = [['word one', '意味1'], ['word two', '意味2']];

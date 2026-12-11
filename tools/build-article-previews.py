@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "site"
 SCREENSHOTS = ROOT / 'google-forms-profile/screenshots'
 NAMES = (
     '01-resume-template', '02-spreadsheet-settings', '03-open-apps-script',

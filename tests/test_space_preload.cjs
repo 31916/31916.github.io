@@ -3,7 +3,7 @@ const { readFileSync } = require('node:fs');
 const { test } = require('node:test');
 const vm = require('node:vm');
 
-const source = readFileSync(new URL('../space/simple-view.js', `file://${__filename}`), 'utf8');
+const source = readFileSync(new URL('../site/space/simple-view.js', `file://${__filename}`), 'utf8');
 const manifest = '/space/preload.json?v=20261121-idle';
 const resources = ['/space/example-a.js?v=1', '/space/example-b.gz?v=1'];
 const settle = () => new Promise(resolve => setImmediate(resolve));

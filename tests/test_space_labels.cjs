@@ -4,12 +4,12 @@ const path = require('node:path');
 const { test } = require('node:test');
 const vm = require('node:vm');
 
-const source = fs.readFileSync(path.join(__dirname, '../space/universe.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '../site/space/universe.js'), 'utf8');
 const start = source.indexOf('  function placeLabels(');
 const end = source.indexOf('\n  function draw(', start);
 assert.ok(start >= 0 && end > start);
 const script = new vm.Script(source.slice(start, end) + '\nplaceLabels;');
-const three = import('../space/vendor/three.module.min.js');
+const three = import('../site/space/vendor/three.module.min.js');
 
 async function scene(width, height, count = 2) {
   const THREE = await three;

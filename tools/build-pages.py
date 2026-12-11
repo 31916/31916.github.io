@@ -18,7 +18,7 @@ import tarfile
 from urllib.parse import urljoin, urlsplit
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "site"
 CURRENT = "IMELayoutRouter"
 LEGACY = "IMELayOutRouter"
 IDEA_DESIGNS = "IdeaDesigns"
