@@ -15,7 +15,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import sys
 import tarfile
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1] / "site"
@@ -52,6 +52,11 @@ POST_CATEGORIES = {
     "technology": "IT・技術",
     "languages": "言語",
     "qualifications": "資格",
+}
+LOCALIZED_ROUTES = ("/", "/projects/", "/posts/", "/resume/", "/hobbies/")
+LOCALIZED_PAGES = {
+    f"{language}{route}index.html": route.lstrip("/") + "index.html"
+    for language in ("en", "de") for route in LOCALIZED_ROUTES
 }
 SPACE_FILES = (
     "index.html", "simple-view.js", "space.css", "space.js", "scene-assets.js", "moon-normal-worker.js",
@@ -527,22 +532,162 @@ def search_metadata(source, projects):
             "author": {"@type": "Person", "name": "Harry / 31916", "url": "https://31916.ch/"},
             "image": metadata.meta.get("og:image", urljoin(url, article["image"]["src"])),
         })
-    elif url in ("https://31916.ch/projects/", "https://31916.ch/posts/"):
+    elif re.sub(r"^/(en|de)(?=/)", "", urlsplit(url).path) in ("/projects/", "/posts/"):
         posts_only = url.endswith("/posts/")
         selected = [item for item in entries if bool(post_topics(item)) == posts_only]
+        messages = json.loads((ROOT / "assets/translations.json").read_text()).get(metadata.language, {})
         data["@type"] = "CollectionPage"
         data["mainEntity"] = {"@type": "ItemList", "itemListElement": [
-            {"@type": "ListItem", "position": index, "name": item["title"],
-             "url": urljoin(url, item["href"]), "description": item["description"]}
+            {"@type": "ListItem", "position": index,
+             "name": item["title"] if item.get("language") == "ja" else messages.get(item["title"], item["title"]),
+             "url": urljoin(url, item["href"]),
+             "description": item["description"] if item.get("language") == "ja" else messages.get(item["description"], item["description"])}
             for index, item in enumerate(selected, 1)
         ]}
     content = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return source.replace("</head>", f'<script type="application/ld+json">{content}</script>\n  </head>', 1)
 
 
+def localized_href(value, language):
+    if value.startswith("#"):
+        return value
+    url = urlsplit(urljoin("https://31916.ch/", value))
+    if url.netloc != "31916.ch" or url.path not in LOCALIZED_ROUTES:
+        return value
+    query = urlencode([(key, value) for key, value in parse_qsl(url.query) if key not in ("lang", "v")])
+    path = url.path if language == "ja" else f"/{language}{url.path}"
+    result = url._replace(path=path, query=query)
+    return result.geturl() if value.startswith("https://") else result._replace(scheme="", netloc="").geturl()
+
+
+def language_alternates(source):
+    metadata = PageMetadata()
+    metadata.feed(source)
+    if not metadata.indexable:
+        return source
+    url = metadata.canonical
+    path = re.sub(r"^/(en|de)(?=/)", "", urlsplit(url).path)
+    if path in LOCALIZED_ROUTES:
+        base = "https://31916.ch" + path
+        versions = {language: localized_href(base, language) for language in ("ja", "en", "de")}
+        versions["x-default"] = base
+    else:
+        return source
+    links = "\n".join(f'<link rel="alternate" hreflang="{language}" href="{href}" />' for language, href in versions.items())
+    return source.replace("</head>", links + "\n  </head>", 1)
+
+
+class LocalizedHTML(HTMLParser):
+    """Translate existing DOM text without changing its elements or whitespace."""
+
+    void_tags = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
+    def __init__(self, source, language):
+        super().__init__(convert_charrefs=True)
+        self.source = source
+        self.language = language
+        self.messages = json.loads((ROOT / "assets/translations.json").read_text()).get(language, {})
+        self.offsets = [0]
+        for match in re.finditer("\n", source):
+            self.offsets.append(match.end())
+        self.stack = []
+        self.body = False
+        self.edits = []
+        self.text_index = 0
+        self.original = {"text": {}}
+        self.feed(source)
+
+    def source_offset(self):
+        line, column = self.getpos()
+        return self.offsets[line - 1] + column
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        original = self.get_starttag_text()
+        markup = original
+
+        def set_attribute(name, value):
+            nonlocal markup
+            markup = re.sub(rf'(?<![\w-]){re.escape(name)}\s*=\s*([\'"])(.*?)\1',
+                            lambda _: f'{name}="{escape(value, quote=True)}"', markup, count=1, flags=re.S | re.I)
+
+        excluded = "data-no-translate" in attrs or any("data-no-translate" in attributes for _, attributes in self.stack)
+        if not excluded:
+            translated_attributes = [name for name in ("alt", "title", "aria-label") if name in attrs]
+            if tag == "meta" and (attrs.get("name") == "description" or attrs.get("property") in ("og:description", "og:title")):
+                translated_attributes.append("content")
+            for name in translated_attributes:
+                value = re.sub(r"\s+", " ", attrs[name]).strip()
+                translated = self.messages.get(value, value)
+                if translated != value:
+                    set_attribute(name, translated)
+                    markup = re.sub(r"\s*/?>$", lambda end: f' data-i18n-source-{name}="{escape(value, quote=True)}"' + end[0], markup)
+        if tag == "html":
+            set_attribute("lang", self.language)
+        if tag == "a" and "href" in attrs:
+            set_attribute("href", localized_href(attrs["href"], self.language))
+        if tag == "link" and attrs.get("rel") == "canonical":
+            set_attribute("href", localized_href(attrs["href"], self.language))
+        if tag == "meta" and attrs.get("property") == "og:url":
+            set_attribute("content", localized_href(attrs["content"], self.language))
+        if tag == "img" and attrs.get("src") == "/IMELayoutRouter/social-ja.png":
+            set_attribute("src", "/IMELayoutRouter/social-en.png")
+        if markup != original:
+            self.edits.append((self.source_offset(), self.source_offset() + len(original), markup))
+        if tag not in self.void_tags:
+            self.stack.append((tag, attrs))
+        if tag == "body":
+            self.body = True
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in self.void_tags:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                break
+        if tag == "body":
+            self.body = False
+
+    def handle_data(self, text):
+        value = re.sub(r"\s+", " ", text).strip()
+        if not value:
+            return
+        if self.body:
+            if any(tag in ("script", "style", "noscript") or "data-no-translate" in attrs or "data-i18n-dynamic" in attrs for tag, attrs in self.stack):
+                return
+            index = self.text_index
+            self.text_index += 1
+        elif self.stack and self.stack[-1][0] == "title":
+            index = None
+        else:
+            return
+        translated = self.messages.get(value, value)
+        if translated == value:
+            return
+        if index is None:
+            self.original["title"] = value
+        else:
+            self.original["text"][index] = value
+        prefix, suffix = re.match(r"^\s*", text)[0], re.search(r"\s*$", text)[0]
+        start = self.source_offset()
+        end = self.source.find("<", start)
+        self.edits.append((start, len(self.source) if end < 0 else end, prefix + escape(translated, quote=False) + suffix))
+
+    def render(self):
+        source = self.source
+        for start, end, replacement in sorted(self.edits, reverse=True):
+            source = source[:start] + replacement + source[end:]
+        original = json.dumps(self.original, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        return source.replace("</head>", f'<script type="application/json" id="portfolio-i18n-source">{original}</script>\n  </head>', 1)
+
+
 def sitemap(projects=None):
     projects = load_projects(projects)
-    urls = set()
+    urls = {"https://31916.ch/" + name.removesuffix("index.html") for name in LOCALIZED_PAGES}
     for name in dict.fromkeys(PUBLIC + tuple(PAGE_ALIASES.values())):
         if not name.endswith(".html"):
             continue
@@ -565,7 +710,7 @@ def sitemap(projects=None):
             f'{entries}\n</urlset>\n').encode("utf-8")
 
 
-def render_public_html(content, settings=None, projects=None):
+def render_public_html(content, settings=None, projects=None, language="ja"):
     """Render configured logos, project cards and metadata for legacy shares."""
     if settings is None:
         settings = json.loads((ROOT / "assets/identity.json").read_text(encoding="utf-8"))
@@ -616,7 +761,9 @@ def render_public_html(content, settings=None, projects=None):
         source = re.sub(r'<footer class="site-footer shell" id="contact">.*?</footer>', lambda _: footer, source, flags=re.S)
     if "<!-- idea-designs-share -->" in source:
         source = source.replace("<!-- idea-designs-share -->", share_metadata(f"{IDEA_DESIGNS}/index.html"))
-    return inline_cursor_styles(search_metadata(source, projects if projects is not None else load_projects())).encode("utf-8")
+    if language in ("en", "de"):
+        source = LocalizedHTML(source, language).render()
+    return inline_cursor_styles(language_alternates(search_metadata(source, projects if projects is not None else load_projects()))).encode("utf-8")
 
 
 def pack_scene_assets():
@@ -704,6 +851,12 @@ def build(destination):
         archive.addfile(info, io.BytesIO(content))
         for name, source in PAGE_ALIASES.items():
             content = render_public_html((ROOT / source).read_bytes(), settings, projects)
+            info = tarfile.TarInfo(name)
+            info.size = len(content)
+            info.mode = 0o644
+            archive.addfile(info, io.BytesIO(content))
+        for name, source in LOCALIZED_PAGES.items():
+            content = render_public_html((ROOT / source).read_bytes(), settings, projects, language=name.split("/", 1)[0])
             info = tarfile.TarInfo(name)
             info.size = len(content)
             info.mode = 0o644

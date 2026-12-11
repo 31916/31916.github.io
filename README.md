@@ -36,7 +36,7 @@ Personal portfolio at **https://31916.ch/**. Plain HTML, CSS, JavaScript and ori
 
 Shared portfolio styles are in `site/css/styles.css`; navigation and project filters are in `site/js/scripts.js`. Resume adds `site/css/resume.css`. Header markup is static in each page. The build renders `site/assets/footer.html` into every active portfolio and product page; `site/css/footer.css` keeps contact information and copyright in the normal document flow. Update the stylesheet/script version query in each page when changing these files.
 
-Public Japanese page links omit `lang=ja` and cache versions. English and German portfolio links retain `?lang=en` and `?lang=de`. The build publishes the short product routes from the existing source files; shared navigation normalizes old page addresses while preserving fragments and meaningful parameters. Existing installer URLs remain available without duplicating the installer files for the new page routes.
+Public Japanese page links omit `lang=ja` and cache versions. Home, Projects, Posts, Resume and Hobbies have English URLs under `/en/` and German URLs under `/de/`. Existing `?lang=en` and `?lang=de` links still work and are normalized without reloading the page. Other interactive pages retain the language query. The build publishes the short product routes from the existing source files; shared navigation normalizes old page addresses while preserving fragments and meaningful parameters. Existing installer URLs remain available without duplicating the installer files for the new page routes.
 
 The home body fills the viewport when its content fits and scrolls naturally on smaller screens. The home header uses the same shared styles as every other portfolio page. Check the home at phone portrait/landscape, tablet and desktop sizes in Japanese, English and German when changing its content.
 
@@ -95,9 +95,11 @@ The published archive contains case-sensitive legacy aliases. On a case-insensit
 
 ## Languages
 
-The portfolio supports Japanese, English and German through the header language selector. `site/assets/translations.json` stores entries that differ from the normalized Japanese source text. `site/js/i18n.js` applies them to text, metadata and accessible labels without replacing page markup. When editing source copy, update its translations too.
+The portfolio supports Japanese, English and German through the header language selector. `site/assets/translations.json` stores entries that differ from the normalized Japanese source text. The build generates the English and German HTML for the five main portfolio pages from these same entries, including self-canonical URLs, reciprocal `hreflang` links and localized structured data. IMELayoutRouter and Idea Designs link their existing Japanese/English pages as language alternatives. Generated pages are listed in the root sitemap; no separate translated source copies need maintenance. Japanese-only articles retain their original content and URLs.
 
-A valid `?lang=ja`, `?lang=en` or `?lang=de` takes priority over the saved browser preference. The default is Japanese. Navigation retains the selected language, and explicit selections persist locally when storage is available. Japanese HTML remains usable if scripts or translation loading are unavailable.
+`site/js/i18n.js` applies translations to text, metadata and accessible labels without replacing page markup. Generated pages retain their Japanese text references for switching languages in place. When editing source copy, update its translations too.
+
+A valid `?lang=ja`, `?lang=en` or `?lang=de` takes priority, followed by the URL language and then the saved browser preference. The default is Japanese. Navigation retains the selected language, and explicit selections persist locally when storage is available. Each generated page remains readable in its published language if scripts or translation loading are unavailable.
 
 The separate IMELayoutRouter product site keeps its existing Japanese/English pages; English and German portfolio visitors are linked to its English page and see the existing English social image.
 
