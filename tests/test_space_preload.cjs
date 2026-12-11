@@ -16,7 +16,6 @@ function browser({ saveData = false, slow = false, idle = true, hold = null, inv
   Object.assign(document, {
     readyState: 'loading', hidden: false, fonts: { ready: new Promise(() => {}) },
     documentElement: { lang: 'ja' },
-    querySelector: () => ({ querySelector: () => ({ textContent: '' }) }),
   });
   function timeout(callback, delay = 0) {
     timers.set(++id, { at: now + delay, callback });

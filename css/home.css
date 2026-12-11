@@ -8,13 +8,11 @@
 .home-intro-copy { min-width: 0; }
 .home-intro p { font-size: var(--copy-size, 1rem); line-height: 1.95; }
 .home-intro p + p { margin-top: .625rem; }
-.home-intro-text .space-view-link { grid-column: auto; margin-top: 0; border-radius: .35rem; }
 @media (max-width: 700px) {
   .home-intro { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .home-intro-icon { width: 8rem; }
   .home-intro-text { gap: 1.125rem; }
   .home-intro h1 { justify-self: center; font-size: clamp(1.5rem, 6.6vw, 1.875rem); text-align: center; }
-  .home-intro-text .space-view-link { justify-self: center; margin-top: .375rem; }
   html:lang(ja) .home-intro-invitation { display: block; }
 }
 @media print { .home-main { display: block; } }

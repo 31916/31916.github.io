@@ -43,7 +43,7 @@ POST_CATEGORIES = {
     "qualifications": "資格",
 }
 SPACE_FILES = (
-    "index.html", "simple-view.css", "simple-view.js", "space.css", "space.js", "scene-assets.js", "moon-normal-worker.js",
+    "index.html", "simple-view.js", "space.css", "space.js", "scene-assets.js", "moon-normal-worker.js",
     "launch-scene.js", "launch-art.svg", "universe.js", "language.js", "view-controls.js",
     "celestial.js", "solar-system.js", "solar-orbits.js", "ASSETS.md",
     "vendor/three.module.min.js", "vendor/THREE-LICENSE.txt",
