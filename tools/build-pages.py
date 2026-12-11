@@ -31,6 +31,17 @@ PAGE_ALIASES = {
     "design/ja/index.html": f"{IDEA_DESIGNS}/ja.html",
     "automation/index.html": "google-forms-profile/index.html",
 }
+IME_REDIRECTS = {
+    f"{folder}/{page}": page
+    for folder in (CURRENT, LEGACY)
+    for page in ("index.html", "en.html")
+}
+IME_SHARE_ALIASES = {
+    f"{folder}/social-{language}-{version}.png": f"{CURRENT}/social-{language}.png"
+    for folder in (CURRENT, LEGACY)
+    for language in ("ja", "en")
+    for version in ("v1", "v2", "v1-full")
+}
 PROJECT_CATEGORIES = {
     "software": "ソフトウェア",
     "research": "研究",
@@ -122,12 +133,10 @@ PUBLIC = (
     "assets/tech/git.svg", "assets/tech/github.svg", "assets/tech/linux.svg",
     "assets/tech/google-apps-script.png",
     "assets/tech/LICENSE-DEVICON.txt",
-    f"{CURRENT}/index.html", f"{CURRENT}/en.html", f"{CURRENT}/style.css",
+    f"{CURRENT}/style.css",
     f"{CURRENT}/app.ico", f"{CURRENT}/sitemap.xml",
     f"{CURRENT}/google97bf67731c686ec9.html",  # Keep Search Console ownership verified.
-    f"{CURRENT}/social-ja-v1.png", f"{CURRENT}/social-en-v1.png",
-    f"{CURRENT}/social-ja-v2.png", f"{CURRENT}/social-en-v2.png",
-    f"{CURRENT}/social-ja-v1-full.png", f"{CURRENT}/social-en-v1-full.png",
+    f"{CURRENT}/social-ja.png", f"{CURRENT}/social-en.png",
     f"{CURRENT}/downloads/ImeLayoutRouter-V2-2.0.0-Setup.exe",
     f"{CURRENT}/downloads/ImeLayoutRouter-2.0.1-Setup.exe",
     f"{CURRENT}/downloads/ImeLayoutRouter-2.0.2-Setup.exe",
@@ -717,21 +726,21 @@ def build(destination):
                     relative = name.removeprefix(f"{IDEA_DESIGNS}/")
                     archive.add(ROOT / name, arcname=f"Design/{relative}")
 
+        for name, page in IME_REDIRECTS.items():
+            content = redirect(page)
+            info = tarfile.TarInfo(name)
+            info.size = len(content)
+            info.mode = 0o644
+            archive.addfile(info, io.BytesIO(content))
+        for name, source in IME_SHARE_ALIASES.items():
+            archive.add(ROOT / source, arcname=name)
+
         # Old direct installer links keep serving the exact same bytes.
         for name in PUBLIC:
             if not name.startswith(f"{CURRENT}/"):
                 continue
-            source = ROOT / name
-            relative = source.relative_to(ROOT / CURRENT).as_posix()
-            alias = f"{LEGACY}/{relative}"
-            if relative in ("index.html", "en.html"):
-                content = redirect(relative)
-                info = tarfile.TarInfo(alias)
-                info.size = len(content)
-                info.mode = 0o644
-                archive.addfile(info, io.BytesIO(content))
-            else:
-                archive.add(source, arcname=alias)
+            relative = name.removeprefix(f"{CURRENT}/")
+            archive.add(ROOT / name, arcname=f"{LEGACY}/{relative}")
 
 
 if __name__ == "__main__":

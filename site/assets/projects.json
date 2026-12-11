@@ -47,7 +47,7 @@
       "description": "IMEで英数字を入力するときに、使い慣れたキーボード配列で打てるようにするWindows用ソフトです。",
       "href": "/ime/",
       "image": {
-        "src": "/IMELayoutRouter/social-ja-v2.png",
+        "src": "/IMELayoutRouter/social-ja.png",
         "width": 1200,
         "height": 630,
         "alt": "IMELayoutRouter — IMEの直接入力を、指定した配列で。Windows用・公式ダウンロード"

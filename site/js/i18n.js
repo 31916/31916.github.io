@@ -65,7 +65,7 @@
   ]);
   const socialImages = [
     ...document.querySelectorAll(
-      'img[src="/IMELayoutRouter/social-ja-v2.png"]',
+      'img[src="/IMELayoutRouter/social-ja.png"]',
     ),
   ];
   let translations;
@@ -113,7 +113,7 @@
       }
     });
     socialImages.forEach((image) => {
-      image.src = `/IMELayoutRouter/social-${language === "ja" ? "ja" : "en"}-v2.png`;
+      image.src = `/IMELayoutRouter/social-${language === "ja" ? "ja" : "en"}.png`;
     });
     selector.value = language;
     selector.closest(".language-picker").hidden = false;
