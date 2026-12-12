@@ -1,2 +1,3 @@
-# This project is published by its own GitHub Pages deployment under the same domain.
+# These projects have their own GitHub Pages deployments under the same domain.
 /himoparty/
+/URANUS_TAROT/

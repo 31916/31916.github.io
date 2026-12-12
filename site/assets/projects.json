@@ -39,6 +39,21 @@
       "topic": "technology"
     },
     {
+      "id": "uranus-tarot",
+      "category": "webpage",
+      "type": "ウェブページ",
+      "tech": "HTML / CSS / JavaScript",
+      "title": "天王星の占い室",
+      "description": "大アルカナ22枚を自分の手で混ぜ、直感で札を選ぶタロット占い。恋愛は3枚引きと7枚引き、仕事・学業は3枚引きで読み解きます。",
+      "href": "/URANUS_TAROT/",
+      "image": {
+        "src": "/assets/art/uranus-tarot.webp",
+        "width": 960,
+        "height": 504,
+        "alt": "天王星の占い室の紋章と、重ねた「星」と「太陽」のタロットカード"
+      }
+    },
+    {
       "id": "ime-layout-router",
       "category": "software",
       "type": "ソフトウェア",
