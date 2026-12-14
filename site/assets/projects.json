@@ -40,8 +40,8 @@
     },
     {
       "id": "uranus-tarot",
-      "category": "webpage",
-      "type": "ウェブページ",
+      "category": "software",
+      "type": "アプリ・ツール",
       "tech": "HTML / CSS / JavaScript",
       "title": "天王星の占い室",
       "description": "大アルカナ22枚から自分で札を選ぶタロット占いです。恋愛は3枚引きと7枚引き、仕事・学業は3枚引きに対応し、札の配置と向きに応じて鑑定結果が変わります。",
@@ -56,7 +56,7 @@
     {
       "id": "ime-layout-router",
       "category": "software",
-      "type": "ソフトウェア",
+      "type": "アプリ・ツール",
       "tech": "Windows / C#",
       "title": "IMELayoutRouter",
       "description": "IMEで英数字を入力するときに、使い慣れたキーボード配列で打てるようにするWindows用ソフトです。",
@@ -87,7 +87,7 @@
     {
       "id": "himoparty",
       "category": "software",
-      "type": "ソフトウェア",
+      "type": "アプリ・ツール",
       "tech": "JavaScript / PWA",
       "title": "ひもほどき",
       "description": "LASTEさんの「Raspberry Pi Picoでゲームコントローラーを作るロボット工房」向けに、子どもからお年寄りまで楽しめる簡単なパズルゲームを作りました。",
@@ -119,7 +119,7 @@
     {
       "id": "uranus-portfolio",
       "category": "webpage",
-      "type": "ウェブページ",
+      "type": "Webサイト",
       "tech": "JavaScript / Three.js",
       "title": "31916.ch — 天王星版",
       "description": "天王星と周回する衛星を使った3Dポートフォリオ。衛星から制作物・投稿・履歴書・趣味を開けます。",

@@ -22,7 +22,7 @@ Personal portfolio at **https://31916.ch/**. Plain HTML, CSS, JavaScript and ori
 ## Pages
 
 - `site/index.html`: a home with an introduction, email and GitHub, X and Mastodon contact links.
-- `site/projects/index.html` lists projects with Software, Research, Idea Designs and Websites filters. Posts have their own page.
+- `site/projects/index.html` lists projects with Apps & Tools, Websites, Research and Idea Designs filters. Posts have their own page.
 - `site/posts/index.html` is the independent Posts navigation page, with IT & technology, Languages and Qualifications filters. It uses the same linked cards and arrows as Projects, without a visible introduction block.
 - `site/google-forms-profile/` publishes at `/automation/` and explains applicant-profile automation with Google Apps Script, links to copyable native Google templates, and provides `setup.gs`. Actual screenshots cover setup, generated documents, PDF output and Gmail delivery.
 - `site/resume/index.html`: separate education and work timelines, a qualifications list, and a technology stack with icons.

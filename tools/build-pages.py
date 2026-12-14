@@ -43,10 +43,10 @@ IME_SHARE_ALIASES = {
     for version in ("v1", "v2", "v1-full")
 }
 PROJECT_CATEGORIES = {
-    "software": "ソフトウェア",
+    "software": "アプリ・ツール",
+    "webpage": "Webサイト",
     "research": "研究",
     "idea-design": "アイデアデザイン",
-    "webpage": "ウェブページ",
 }
 POST_CATEGORIES = {
     "technology": "IT・技術",
