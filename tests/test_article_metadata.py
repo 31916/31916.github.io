@@ -3,7 +3,8 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import runpy
-import struct
+import json
+import subprocess
 import unittest
 from urllib.parse import urlsplit
 
@@ -16,6 +17,13 @@ ARTICLES = {
     "posts/discord-role-bot/index.html": "https://31916.ch/posts/discord-role-bot/",
     "posts/toeic-600-to-800/index.html": "https://31916.ch/posts/toeic-600-to-800/",
 }
+
+for item in BUILDER["load_projects"]()["projects"]:
+    if item.get("topic") or item.get("topics"):
+        path = urlsplit(item["href"]).path.lstrip("/") + "index.html"
+        source = BUILDER["PAGE_ALIASES"].get(path, path)
+        if (SITE / source).is_file():
+            ARTICLES[source] = "https://31916.ch" + item["href"]
 
 
 class Metadata(HTMLParser):
@@ -43,7 +51,7 @@ class Metadata(HTMLParser):
 
 
 class ArticleMetadataTest(unittest.TestCase):
-    def test_each_canonical_article_has_a_title_and_published_png_card(self):
+    def test_each_canonical_article_has_a_title_and_published_raster_card(self):
         for filename, canonical in ARTICLES.items():
             with self.subTest(article=filename):
                 page = Metadata(BUILDER["render_public_html"]((SITE / filename).read_bytes()).decode())
@@ -57,11 +65,11 @@ class ArticleMetadataTest(unittest.TestCase):
                 image = urlsplit(tags["og:image"])
                 self.assertEqual((image.scheme, image.netloc), ("https", "31916.ch"))
                 name = image.path.lstrip("/")
-                self.assertIn(name, BUILDER["PUBLIC"])
-                data = (SITE / name).read_bytes()
-                self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
-                self.assertEqual(struct.unpack(">II", data[16:24]), (1200, 630))
-                self.assertEqual((tags["og:image:width"], tags["og:image:height"]), ("1200", "630"))
+                self.assertIn(name, set(BUILDER["PUBLIC"]) | {item["image"]["src"].lstrip("/") for item in BUILDER["load_projects"]()["projects"]})
+                result = subprocess.run(["node", "--input-type=module", "-e", "import { imageSize } from 'image-size'; import {readFileSync} from 'node:fs'; console.log(JSON.stringify(imageSize(readFileSync(process.argv[1]))));", str(SITE / name)], capture_output=True, text=True, check=True)
+                size = json.loads(result.stdout)
+                self.assertIn(size["type"], ("png", "jpg", "webp"))
+                self.assertEqual((tags["og:image:width"], tags["og:image:height"]), (str(size["width"]), str(size["height"])))
 
 
 if __name__ == "__main__":

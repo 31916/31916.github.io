@@ -127,6 +127,7 @@ PUBLIC = (
     "google-forms-profile/screenshots/previews/10-gmail-received.webp",
     "css/styles.css", "css/footer.css", "js/scripts.js", "js/article-navigation.js", "css/article-share.css", "js/article-share.mjs", "css/resume.css", "css/projects.css",
     "css/home.css", "css/hobbies.css", "css/mobile-typography.css", "css/layout.css", "assets/projects.json",
+    "css/cms-article.css", "js/site-services.js",
     "css/cursors.css", "assets/cursors/arrow.png", "assets/cursors/hand.png", "assets/cursors/hand-64.png", "assets/cursors/text.png",
     "assets/identity.json", "assets/identity/31916-mask.png",
     "assets/fonts/quicksand-404.woff2", "assets/fonts/OFL-Quicksand.txt",
@@ -685,10 +686,24 @@ class LocalizedHTML(HTMLParser):
         return source.replace("</head>", f'<script type="application/json" id="portfolio-i18n-source">{original}</script>\n  </head>', 1)
 
 
+def catalog_pages(projects):
+    pages = []
+    for item in projects["projects"]:
+        href = item["href"]
+        if re.fullmatch(r"/posts/[a-z0-9][a-z0-9-]*/", href):
+            name = href.lstrip("/") + "index.html"
+            path = ROOT / name
+            if path.is_symlink() or (ROOT / "posts").is_symlink() or path.parent.is_symlink():
+                raise ValueError(f"Expected a regular article file: {name}")
+            if path.is_file():
+                pages.append(name)
+    return tuple(pages)
+
+
 def sitemap(projects=None):
     projects = load_projects(projects)
     urls = {"https://31916.ch/" + name.removesuffix("index.html") for name in LOCALIZED_PAGES}
-    for name in dict.fromkeys(PUBLIC + tuple(PAGE_ALIASES.values())):
+    for name in dict.fromkeys(PUBLIC + tuple(PAGE_ALIASES.values()) + catalog_pages(projects)):
         if not name.endswith(".html"):
             continue
         metadata = PageMetadata()
@@ -761,6 +776,8 @@ def render_public_html(content, settings=None, projects=None, language="ja"):
         source = re.sub(r'<footer class="site-footer shell" id="contact">.*?</footer>', lambda _: footer, source, flags=re.S)
     if "<!-- idea-designs-share -->" in source:
         source = source.replace("<!-- idea-designs-share -->", share_metadata(f"{IDEA_DESIGNS}/index.html"))
+    if "</body>" in source and not re.search(r'<script[^>]+src=["\']/js/site-services\.js[?"\']', source, re.I) and not re.search(r'<meta[^>]+http-equiv=["\']refresh', source, re.I):
+        source = source.replace("</body>", '<script src="/js/site-services.js?v=20261215" defer></script>\n</body>', 1)
     if language in ("en", "de"):
         source = LocalizedHTML(source, language).render()
     return inline_cursor_styles(language_alternates(search_metadata(source, projects if projects is not None else load_projects()))).encode("utf-8")
@@ -866,7 +883,7 @@ def build(destination):
             info.size = len(content)
             info.mode = 0o644
             archive.addfile(info, io.BytesIO(content))
-        for name in dict.fromkeys(PUBLIC + identity_assets(settings) + project_images):
+        for name in dict.fromkeys(PUBLIC + identity_assets(settings) + project_images + catalog_pages(projects)):
             if not (ROOT / name).is_file() or (ROOT / name).is_symlink():
                 raise ValueError(f"Expected a regular public file: {name}")
             if name.endswith(".html") or name == "sitemap.xml":
