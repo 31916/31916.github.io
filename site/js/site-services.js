@@ -37,7 +37,10 @@
       }
     });
   }
-  if (location.hostname !== "31916.ch" || navigator.webdriver || navigator.doNotTrack === "1" || !crypto.randomUUID) return;
+  if (document.body.hasAttribute("data-cms-exclusion-bridge") || location.hostname !== "31916.ch" || navigator.webdriver || navigator.doNotTrack === "1" || !crypto.randomUUID) return;
+  const exclusionKey = "portfolio:analytics-excluded";
+  const isExcluded = () => { try { return localStorage.getItem(exclusionKey) === "1"; } catch { return false; } };
+  let excluded = isExcluded();
   let id = crypto.randomUUID(), active = 0, visibleAt = null, hiddenAt = null, timer, parentVisible = true;
   const visible = () => document.visibilityState === "visible" && parentVisible;
   function measure() {
@@ -46,6 +49,7 @@
     visibleAt = visible() ? now : null;
   }
   function send(type, beacon = false) {
+    if (excluded || isExcluded()) return;
     measure();
     const url = new URL(location.href), requested = url.pathname.match(/^\/(en|de)\//)?.[1] ?? url.searchParams.get("lang");
     const language = ["ja", "en", "de"].includes(requested) ? requested : document.documentElement.lang;
@@ -55,7 +59,7 @@
   }
   function heartbeat() {
     clearTimeout(timer);
-    if (visible()) timer = setTimeout(() => { send("time"); heartbeat(); }, 60_000);
+    if (!excluded && visible()) timer = setTimeout(() => { send("time"); heartbeat(); }, 60_000);
   }
   function visibility() {
     measure();
@@ -72,6 +76,13 @@
       observer.observe(window.frameElement);
     }
   } catch {}
+  addEventListener("storage", event => {
+    if (event.key !== exclusionKey && event.key !== null) return;
+    const next = isExcluded();
+    if (next === excluded) return;
+    excluded = next; active = 0; visibleAt = null; hiddenAt = null; clearTimeout(timer);
+    if (!excluded) { id = crypto.randomUUID(); send("view"); heartbeat(); }
+  });
   document.addEventListener("visibilitychange", visibility);
   document.addEventListener("portfolio:languagechange", () => send("time"));
   addEventListener("pagehide", () => { send("time", true); clearTimeout(timer); });
