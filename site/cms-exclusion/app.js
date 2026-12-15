@@ -5,7 +5,7 @@
   const token = new URLSearchParams(location.hash.slice(1)).get("token");
   history.replaceState(null, "", location.pathname);
   if (!/^[a-f0-9]{64}$/.test(token ?? "")) {
-    document.getElementById("exclusion-status").textContent = "CMSのアクセス画面から設定してください。";
+    location.replace(cms);
     return;
   }
   const result = new URL(cms);

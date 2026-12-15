@@ -2,40 +2,59 @@
 
 (() => {
   const cms = "https://31916-cms.sisikokotaro.workers.dev";
-  const header = document.querySelector(".site-header");
-  const hobbies = header && [...header.querySelectorAll("nav a[href]")].find(link => new URL(link.href).pathname.replace(/^\/(en|de)(?=\/)/, "") === "/hobbies/");
-  if (hobbies && window.self === window.top) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.tabIndex = -1;
-    button.setAttribute("aria-label", "CMSを開く");
-    button.setAttribute("data-cms-entry", "");
+  const bridge = document.body.hasAttribute("data-cms-exclusion-bridge");
+  if (!bridge && window.self === window.top && typeof document.createElement === "function") {
     const style = document.createElement("style");
-    style.textContent = "[data-cms-entry]{position:absolute;z-index:12;height:24px;padding:0;border:0;border-radius:3px;background:transparent;transition:background-color .18s}[data-cms-entry]:hover,[data-cms-entry]:focus-visible{background:rgba(174,196,212,.18)}@media(max-width:960px){[data-cms-entry]{display:none}}";
-    document.head.append(style); document.body.append(button);
-    let clicks = [], scheduled = false;
-    const position = () => {
-      scheduled = false;
-      const target = hobbies.getBoundingClientRect(), bounds = header.getBoundingClientRect();
-      button.style.left = `${target.left + scrollX}px`;
-      button.style.top = `${Math.max(bounds.bottom, target.bottom) + scrollY + 5}px`;
-      button.style.width = `${target.width}px`;
+    style.textContent = "[data-cms-entry]{position:fixed;z-index:2147483646;display:block;width:24px;height:24px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:3px;background:transparent;color:inherit;font-size:0;line-height:0;touch-action:manipulation;transition:background-color .18s}[data-cms-entry]:hover,[data-cms-entry]:focus-visible{background:rgba(174,196,212,.18)}[data-cms-entry=corner]{top:env(safe-area-inset-top,0px);left:env(safe-area-inset-left,0px)}[data-cms-entry=header]{position:absolute}";
+    document.head.append(style);
+    let clicks = [];
+    const createEntry = position => {
+      const button = document.createElement("button");
+      button.type = "button"; button.tabIndex = -1;
+      button.setAttribute("aria-label", "CMSを開く"); button.dataset.cmsEntry = position;
+      button.addEventListener("click", event => {
+        event.preventDefault(); event.stopPropagation();
+        const now = performance.now(); clicks = clicks.filter(time => now - time <= 1500); clicks.push(now);
+        if (clicks.length === 3) { clicks = []; location.assign(cms); }
+      });
+      document.body.append(button); return button;
     };
-    const schedule = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(position); } };
-    const observer = new ResizeObserver(schedule);
-    for (const target of [header, hobbies, ...header.querySelectorAll(".header-tools,.language-picker")]) observer.observe(target);
-    document.fonts?.ready.then(schedule);
-    addEventListener("resize", schedule); addEventListener("scroll", schedule, { passive: true });
-    document.addEventListener("portfolio:languagechange", schedule); position();
-    button.addEventListener("click", event => {
-      if (innerWidth <= 960) return;
-      event.preventDefault();
-      const now = performance.now(); clicks = clicks.filter(time => now - time <= 1500); clicks.push(now);
-      if (clicks.length === 3) {
-        clicks = [];
-        location.assign(cms);
+    const corner = createEntry("corner"), dialogs = [...document.querySelectorAll("dialog[open]")];
+    const positionCorner = () => {
+      const dialog = dialogs.at(-1), parent = dialog ?? document.body;
+      if (corner.parentElement !== parent) parent.append(corner);
+      if (dialog) {
+        const bounds = dialog.getBoundingClientRect(); corner.style.left = `${Math.max(0, bounds.left + 1)}px`; corner.style.top = `${Math.max(0, bounds.top + 1)}px`;
+      } else { corner.style.removeProperty("left"); corner.style.removeProperty("top"); }
+    };
+    const modalSize = new ResizeObserver(positionCorner);
+    document.querySelectorAll("dialog").forEach(dialog => modalSize.observe(dialog));
+    new MutationObserver(records => {
+      for (const record of records) {
+        const dialog = record.target;
+        if (dialog.tagName !== "DIALOG") continue;
+        const index = dialogs.indexOf(dialog); if (index !== -1) dialogs.splice(index, 1);
+        if (dialog.open) { dialogs.push(dialog); modalSize.observe(dialog); }
       }
-    });
+      positionCorner();
+    }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["open"] });
+    addEventListener("resize", positionCorner); positionCorner();
+    const header = document.querySelector(".site-header");
+    const hobbies = header && [...header.querySelectorAll("nav a[href]")].find(link => new URL(link.href).pathname.replace(/^\/(en|de)(?=\/)/, "") === "/hobbies/");
+    if (hobbies) {
+      const button = createEntry("header"); let scheduled = false;
+      const position = () => {
+        scheduled = false;
+        const target = hobbies.getBoundingClientRect(), bounds = header.getBoundingClientRect();
+        button.style.left = `${target.left + scrollX}px`; button.style.top = `${Math.max(bounds.bottom, target.bottom) + scrollY + 5}px`; button.style.width = `${target.width}px`;
+      };
+      const schedule = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(position); } };
+      const observer = new ResizeObserver(schedule);
+      for (const target of [header, hobbies, ...header.querySelectorAll(".header-tools,.language-picker")]) observer.observe(target);
+      document.fonts?.ready.then(schedule);
+      addEventListener("resize", schedule); addEventListener("scroll", schedule, { passive: true });
+      document.addEventListener("portfolio:languagechange", schedule); position();
+    }
   }
   if (document.body.hasAttribute("data-cms-exclusion-bridge") || location.hostname !== "31916.ch" || navigator.webdriver || navigator.doNotTrack === "1" || !crypto.randomUUID) return;
   const exclusionKey = "portfolio:analytics-excluded";

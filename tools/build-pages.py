@@ -777,7 +777,7 @@ def render_public_html(content, settings=None, projects=None, language="ja"):
     if "<!-- idea-designs-share -->" in source:
         source = source.replace("<!-- idea-designs-share -->", share_metadata(f"{IDEA_DESIGNS}/index.html"))
     if "</body>" in source and not re.search(r'<script[^>]+src=["\']/js/site-services\.js[?"\']', source, re.I) and not re.search(r'<meta[^>]+http-equiv=["\']refresh', source, re.I):
-        source = source.replace("</body>", '<script src="/js/site-services.js?v=20261215-drafts" defer></script>\n</body>', 1)
+        source = source.replace("</body>", '<script src="/js/site-services.js?v=20261215-cms-mobile" defer></script>\n</body>', 1)
     if language in ("en", "de"):
         source = LocalizedHTML(source, language).render()
     return inline_cursor_styles(language_alternates(search_metadata(source, projects if projects is not None else load_projects()))).encode("utf-8")
