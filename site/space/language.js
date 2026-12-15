@@ -78,7 +78,9 @@ export async function initializeLanguage() {
     const requested = new URL(location.href).searchParams.get('lang');
     if (supported.includes(requested)) return requested;
     try { const saved = localStorage.getItem(storageKey); if (supported.includes(saved)) return saved; } catch {}
-    return 'ja';
+    const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
+    return preferred.map(value => value.toLowerCase().split(/[-_]/)[0])
+      .find(value => supported.includes(value)) ?? 'en';
   }
   document.querySelectorAll('[data-language-select]').forEach(selector => selector.addEventListener('change', event => apply(event.target.value, true)));
   addEventListener('popstate', () => apply(preference()));

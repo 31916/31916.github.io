@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE = "syukei-shell-v17";
+const CACHE = "syukei-shell-v18";
 const SHELL = [
   "/syukei/",
   "/syukei/style.css?v=20261208-responsive",
@@ -17,7 +17,7 @@ const SHELL = [
   "/css/footer.css?v=20261124-footer-desktop",
   "/css/mobile-typography.css?v=20261126-nav-equal",
   "/js/scripts.js?v=20261121-clean-urls",
-  "/js/i18n.js?v=20261121-clean-urls",
+  "/js/i18n.js?v=20261215-auto-language",
   "/assets/translations.json?v=20261121-resume-transfer",
   "/assets/identity/31916-transparent.png",
 ];

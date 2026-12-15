@@ -84,7 +84,9 @@
       const saved = localStorage.getItem(storageKey);
       if (languages.includes(saved)) return saved;
     } catch {}
-    return "ja";
+    const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
+    return preferred.map(value => value.toLowerCase().split(/[-_]/)[0])
+      .find(value => languages.includes(value)) ?? "en";
   }
 
   function translate(source) {
