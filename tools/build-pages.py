@@ -127,7 +127,7 @@ PUBLIC = (
     "google-forms-profile/screenshots/previews/10-gmail-received.webp",
     "css/styles.css", "css/footer.css", "js/scripts.js", "js/article-navigation.js", "css/article-share.css", "js/article-share.mjs", "css/resume.css", "css/projects.css",
     "css/home.css", "css/hobbies.css", "css/mobile-typography.css", "css/layout.css", "assets/projects.json",
-    "css/cms-article.css", "js/site-services.js", "cms-exclusion/index.html", "cms-exclusion/app.js",
+    "css/cms-article.css", "js/site-services.js", "CMS/index.html", "cms-exclusion/index.html", "cms-exclusion/app.js",
     "css/cursors.css", "assets/cursors/arrow.png", "assets/cursors/hand.png", "assets/cursors/hand-64.png", "assets/cursors/text.png",
     "assets/identity.json", "assets/identity/31916-mask.png",
     "assets/fonts/quicksand-404.woff2", "assets/fonts/OFL-Quicksand.txt",
@@ -776,8 +776,8 @@ def render_public_html(content, settings=None, projects=None, language="ja"):
         source = re.sub(r'<footer class="site-footer shell" id="contact">.*?</footer>', lambda _: footer, source, flags=re.S)
     if "<!-- idea-designs-share -->" in source:
         source = source.replace("<!-- idea-designs-share -->", share_metadata(f"{IDEA_DESIGNS}/index.html"))
-    if "</body>" in source and not re.search(r'<script[^>]+src=["\']/js/site-services\.js[?"\']', source, re.I) and not re.search(r'<meta[^>]+http-equiv=["\']refresh', source, re.I):
-        source = source.replace("</body>", '<script src="/js/site-services.js?v=20261215-cms-mobile" defer></script>\n</body>', 1)
+    if "</body>" in source and "data-cms-portal" not in source and not re.search(r'<script[^>]+src=["\']/js/site-services\.js[?"\']', source, re.I) and not re.search(r'<meta[^>]+http-equiv=["\']refresh', source, re.I):
+        source = source.replace("</body>", '<script src="/js/site-services.js?v=20261215-cms-domain" defer></script>\n</body>', 1)
     if language in ("en", "de"):
         source = LocalizedHTML(source, language).render()
     return inline_cursor_styles(language_alternates(search_metadata(source, projects if projects is not None else load_projects()))).encode("utf-8")

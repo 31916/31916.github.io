@@ -15,7 +15,7 @@
       button.addEventListener("click", event => {
         event.preventDefault(); event.stopPropagation();
         const now = performance.now(); clicks = clicks.filter(time => now - time <= 1500); clicks.push(now);
-        if (clicks.length === 3) { clicks = []; location.assign(cms); }
+        if (clicks.length === 3) { clicks = []; location.assign('/CMS/'); }
       });
       document.body.append(button); return button;
     };
