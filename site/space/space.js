@@ -1,4 +1,4 @@
-import { initializeLanguage, getLanguage, translate } from './language.js?v=20261215-auto-language';
+import { initializeLanguage, getLanguage, translate } from './language.js?v=20261215-browser-language';
 
 const sectionInfo = {
   projects: { title: '制作物', path: '/projects/', size: .31, color: '#cbbc99' },

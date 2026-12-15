@@ -19,7 +19,8 @@ for (const [file, name] of [['site/js/i18n.js', 'readPreference'], ['site/space/
   test(`${file}: browser priorities, region tags, and English fallback`, () => {
     for (const [preferences, expected] of [
       [['ja-JP'], 'ja'], [['en-GB'], 'en'], [['de-CH'], 'de'], [['DE-at'], 'de'],
-      [['fr-FR', 'de-DE', 'en-US'], 'de'], [['fr-FR', 'ja-JP'], 'ja'], [['fr-FR'], 'en'],
+      [['fr-FR', 'de-DE', 'en-US'], 'en'], [['fr-FR', 'ja-JP'], 'en'], [['fr-FR'], 'en'],
+      [['de-DE', 'ja-JP', 'en-US'], 'de'], [['ja-JP', 'en-US'], 'ja'],
     ]) assert.equal(choose({ preferences }), expected);
     assert.equal(choose({ preferences: [], language: 'de-DE' }), 'de');
     assert.equal(choose({ preferences: null, language: 'ja-JP' }), 'ja');
