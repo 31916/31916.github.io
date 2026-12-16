@@ -1,51 +1,87 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { shareArticle, shareDataForButton } from '../site/js/article-share.mjs';
+import { canShareArticleImage, createArticleShareFile, shareArticle, shareDataForButton } from '../site/js/article-share.mjs';
 
 const article = {
   title: 'Google Formから履歴書を自動作成し、メールで送る方法',
   url: 'https://31916.ch/automation/',
   image: 'https://31916.ch/assets/art/google-forms-profile.png',
 };
+const thumbnail = new File(['thumbnail bytes'], 'thumbnail.png', { type: 'image/png' });
+const filePlatform = (share) => ({ share, canShare: ({ files }) => files?.length === 1 });
 
-test('native sharing receives the article title and canonical URL', async () => {
+test('native sharing includes the actual thumbnail and article URL in its caption', async () => {
   let payload;
-  await shareArticle(article, { share: async (data) => { payload = data; } }, () => assert.fail('Unexpected fallback'));
-  assert.deepEqual(payload, { title: article.title, url: article.url });
+  const result = await shareArticle(article, filePlatform(async (data) => { payload = data; }), () => assert.fail('Unexpected fallback'), thumbnail);
+  assert.equal(result, 'shared');
+  assert.deepEqual(payload, { title: article.title, text: article.title + '\n' + article.url, files: [thumbnail] });
 });
 
-test('cancelling native sharing does not open another dialog', async () => {
-  await shareArticle(article, {
-    share: async () => { throw Object.assign(new Error('Cancelled'), { name: 'AbortError' }); },
-  }, () => assert.fail('Cancellation must end sharing'));
+test('cancelling image sharing does not open another dialog', async () => {
+  const result = await shareArticle(article, filePlatform(async () => {
+    throw Object.assign(new Error('Cancelled'), { name: 'AbortError' });
+  }), () => assert.fail('Cancellation must end sharing'), thumbnail);
+  assert.equal(result, 'cancelled');
 });
 
-test('an unavailable or failed native share opens the URL-copy dialog once', async () => {
-  for (const platform of [{}, { share: async () => { throw new Error('Unsupported'); } }]) {
+test('unavailable image sharing keeps the thumbnail preview instead of silently sharing only a URL', async () => {
+  const unexpectedShare = async () => assert.fail('A thumbnail must accompany native sharing');
+  for (const [platform, file] of [
+    [{}, thumbnail],
+    [{ share: unexpectedShare }, thumbnail],
+    [{ share: unexpectedShare, canShare: () => false }, thumbnail],
+    [{ share: unexpectedShare, canShare: () => { throw new Error('Unsupported'); } }, thumbnail],
+    [filePlatform(unexpectedShare), undefined],
+    [filePlatform(async () => { throw new Error('Share failed'); }), thumbnail],
+  ]) {
     let opened = 0;
-    await shareArticle(article, platform, () => { opened++; });
+    assert.equal(await shareArticle(article, platform, () => { opened++; }, file), 'unavailable');
     assert.equal(opened, 1);
   }
 });
 
-test('sharing different cards sends each article instead of the listing page', async () => {
-  const listing = { title: '投稿', url: 'https://31916.ch/posts/', image: '', imageAlt: '' };
-  const sent = [];
-  for (const [title, path] of [['TOEICの勉強方法', 'posts/toeic-600-to-800/'], ['Google Formの自動化', 'automation/']]) {
+test('each real post supplies its own unchanged raster bytes, caption and link', async () => {
+  const catalog = JSON.parse(readFileSync(new URL('../site/assets/projects.json', import.meta.url)));
+  const posts = catalog.projects.filter((post) => post.topic || post.topics);
+  for (const post of posts) {
+    const imagePath = post.image.src.replace(/\.svg$/, '.png');
+    const bytes = readFileSync(new URL('../site' + imagePath, import.meta.url));
     const data = shareDataForButton({ dataset: {
-      shareTitle: title,
-      shareUrl: `https://31916.ch/${path}`,
-      shareImage: `https://31916.ch/assets/${path.split('/')[0]}.png`,
-      shareImageAlt: title,
-    } }, listing);
-    assert.equal(data.title, title);
-    assert.equal(data.imageAlt, title);
-    assert.ok(data.image.endsWith('.png'));
-    await shareArticle(data, { share: async (payload) => { sent.push(payload); } }, () => assert.fail('Unexpected fallback'));
+      shareTitle: post.title,
+      shareUrl: 'https://31916.ch' + post.href,
+      shareImage: 'https://31916.ch' + imagePath,
+      shareImageAlt: post.image.alt,
+    } }, { title: '投稿', url: 'https://31916.ch/posts/' });
+    let request;
+    const file = await createArticleShareFile(data, async (url, options) => {
+      request = { url, options };
+      return new Response(bytes, { headers: { 'Content-Type': 'image/png' } });
+    });
+    assert.equal(request.url, data.image);
+    assert.equal(request.options.credentials, 'omit');
+    assert.equal(file.name, imagePath.split('/').pop());
+    assert.equal(file.type, 'image/png');
+    assert.deepEqual(Buffer.from(await file.arrayBuffer()), bytes);
+    let payload;
+    await shareArticle(data, filePlatform(async (value) => { payload = value; }), () => assert.fail('Unexpected fallback'), file);
+    assert.equal(payload.title, post.title);
+    assert.equal(payload.text, post.title + '\nhttps://31916.ch' + post.href);
+    assert.equal(payload.files[0], file);
   }
-  assert.deepEqual(sent, [
-    { title: 'TOEICの勉強方法', url: 'https://31916.ch/posts/toeic-600-to-800/' },
-    { title: 'Google Formの自動化', url: 'https://31916.ch/automation/' },
-  ]);
+});
+
+test('a failed, empty or HTML response cannot be attached as an article thumbnail', async () => {
+  for (const response of [
+    new Response('Not found', { status: 404 }),
+    new Response('<html>Error</html>', { headers: { 'Content-Type': 'text/html' } }),
+    new Response('', { headers: { 'Content-Type': 'image/png' } }),
+  ]) {
+    await assert.rejects(createArticleShareFile(article, async () => response));
+  }
+});
+
+test('image capability checks and default share data handle unsupported platforms', () => {
+  assert.equal(canShareArticleImage(article, {}, thumbnail), false);
   assert.deepEqual(shareDataForButton({ dataset: {} }, article), { ...article, imageAlt: undefined });
 });

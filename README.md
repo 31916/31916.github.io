@@ -93,6 +93,10 @@ The Pages workflow runs all of these gates before it uploads or deploys the arti
 
 The published archive contains case-sensitive legacy aliases. On a case-insensitive local filesystem, extract `design/index.html` and `design/ja/index.html` last before running browser checks; the Linux CI job validates the complete case-sensitive artifact.
 
+## Article sharing
+
+Article share buttons open a preview of the selected title, thumbnail and canonical URL. On devices that support file sharing, the dialog shares the actual raster thumbnail with the article URL in its caption. URL copying and a direct thumbnail download remain available so readers can attach the image themselves. Receiving services control whether a pasted URL produces an image preview; the site cannot force that rendering.
+
 ## Languages
 
 The portfolio supports Japanese, English and German through the header language selector. `site/assets/translations.json` stores entries that differ from the normalized Japanese source text. The build generates the English and German HTML for the five main portfolio pages from these same entries, including self-canonical URLs, reciprocal `hreflang` links and localized structured data. IMELayoutRouter and Idea Designs link their existing Japanese/English pages as language alternatives. Generated pages are listed in the root sitemap; no separate translated source copies need maintenance. Japanese-only articles retain their original content and URLs.

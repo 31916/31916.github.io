@@ -32,6 +32,7 @@ class Metadata(HTMLParser):
         self.tags = {}
         self.heading = []
         self.in_heading = False
+        self.share_buttons = []
         self.feed(source)
 
     def handle_starttag(self, tag, attributes):
@@ -40,6 +41,8 @@ class Metadata(HTMLParser):
             self.tags[attributes.get("property", attributes.get("name"))] = attributes.get("content")
         if tag == "h1":
             self.in_heading = True
+        if tag == "button" and "data-article-share" in attributes:
+            self.share_buttons.append(attributes)
 
     def handle_endtag(self, tag):
         if tag == "h1":
@@ -51,6 +54,23 @@ class Metadata(HTMLParser):
 
 
 class ArticleMetadataTest(unittest.TestCase):
+    def test_listing_and_article_use_the_same_share_title_url_and_thumbnail(self):
+        cards = Metadata(BUILDER["render_post_list"](BUILDER["load_projects"]()))
+        sources = {canonical: filename for filename, canonical in ARTICLES.items()}
+        self.assertTrue(cards.share_buttons)
+        for button in cards.share_buttons:
+            canonical = button["data-share-url"]
+            with self.subTest(article=canonical):
+                filename = sources[canonical]
+                page = Metadata(BUILDER["render_public_html"]((SITE / filename).read_bytes()).decode())
+                for attribute, meta in (
+                    ("data-share-title", "og:title"),
+                    ("data-share-url", "og:url"),
+                    ("data-share-image", "og:image"),
+                    ("data-share-image-alt", "og:image:alt"),
+                ):
+                    self.assertEqual(button[attribute], page.tags[meta])
+
     def test_each_canonical_article_has_a_title_and_published_raster_card(self):
         for filename, canonical in ARTICLES.items():
             with self.subTest(article=filename):

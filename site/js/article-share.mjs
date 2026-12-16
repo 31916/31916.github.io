@@ -1,13 +1,39 @@
-export async function shareArticle(data, platform, openDialog) {
-  if (typeof platform.share === "function") {
+function imageShareData(data, file) {
+  return { title: data.title, text: `${data.title}\n${data.url}`, files: [file] };
+}
+
+export function canShareArticleImage(data, platform, file) {
+  if (!file || typeof platform.share !== "function" || typeof platform.canShare !== "function") return false;
+  try {
+    return platform.canShare(imageShareData(data, file)) === true;
+  } catch {
+    return false;
+  }
+}
+
+export async function createArticleShareFile(data, fetchImage = globalThis.fetch) {
+  const imageURL = new URL(data.image, data.url);
+  const response = await fetchImage(imageURL.href, { cache: "force-cache", credentials: "omit" });
+  if (!response.ok) throw new Error("Article thumbnail is unavailable");
+  const blob = await response.blob();
+  const type = blob.type.split(";")[0].toLowerCase();
+  const extension = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" }[type];
+  if (!extension || !blob.size) throw new Error("Article thumbnail must be a nonempty raster image");
+  const stem = imageURL.pathname.split("/").pop().replace(/\.[^.]*$/, "") || "article-thumbnail";
+  return new File([blob], `${stem}.${extension}`, { type });
+}
+
+export async function shareArticle(data, platform, openDialog, file) {
+  if (canShareArticleImage(data, platform, file)) {
     try {
-      await platform.share({ title: data.title, url: data.url });
-      return;
+      await platform.share(imageShareData(data, file));
+      return "shared";
     } catch (error) {
-      if (error?.name === "AbortError") return;
+      if (error?.name === "AbortError") return "cancelled";
     }
   }
   openDialog();
+  return "unavailable";
 }
 
 export function shareDataForButton(button, defaults) {
@@ -31,9 +57,14 @@ function setupArticleShare() {
   };
   let dialog;
   let selectedData;
+  let selectedFile;
+  let loadVersion = 0;
+  const thumbnailFiles = new Map();
 
   function openDialog(data) {
     selectedData = data;
+    selectedFile = null;
+    const version = ++loadVersion;
     if (!dialog) {
       dialog = document.createElement("dialog");
       dialog.className = "article-share-dialog";
@@ -49,10 +80,21 @@ function setupArticleShare() {
         <h2 id="article-share-title"></h2>
         <label class="article-share-url-label" for="article-share-url">共有URL</label>
         <input class="article-share-url" id="article-share-url" type="url" readonly spellcheck="false">
-        <button class="article-share-copy" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
-          <span>URLをコピー</span>
+        <button class="article-share-send" type="button" hidden disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/art/share.svg#share"></use></svg>
+          <span>画像とリンクを共有</span>
         </button>
+        <div class="article-share-actions">
+          <button class="article-share-copy" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+            <span>URLをコピー</span>
+          </button>
+          <a class="article-share-download" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+            <span>サムネイルを保存</span>
+          </a>
+        </div>
+        <p class="article-share-help">保存したサムネイルは、記事URLと一緒に共有先へ添付できます。</p>
         <p class="article-share-status" role="status" aria-live="polite"></p>`;
       const input = dialog.querySelector("input");
       dialog.querySelector(".article-share-close").addEventListener("click", () => dialog.close());
@@ -67,6 +109,26 @@ function setupArticleShare() {
           status.textContent = "URLを選択しました。コピーして共有してください。";
         }
       });
+      dialog.querySelector(".article-share-send").addEventListener("click", async () => {
+        const data = selectedData;
+        const file = selectedFile;
+        const button = dialog.querySelector(".article-share-send");
+        const status = dialog.querySelector(".article-share-status");
+        button.disabled = true;
+        try {
+          const result = await shareArticle(data, navigator, () => {
+            if (selectedData === data) status.textContent = "画像付き共有を利用できません。サムネイルを保存して記事URLと一緒に添付してください。";
+          }, file);
+          if (selectedData === data && result === "shared") status.textContent = "共有先にサムネイルと記事URLを渡しました。";
+        } finally {
+          if (selectedData === data) button.disabled = false;
+        }
+      });
+      dialog.addEventListener("close", () => {
+        loadVersion++;
+        selectedData = null;
+        selectedFile = null;
+      });
       dialog.addEventListener("click", (event) => {
         if (event.target !== dialog) return;
         const bounds = dialog.getBoundingClientRect();
@@ -80,10 +142,37 @@ function setupArticleShare() {
     image.src = imageURL.origin === new URL(data.url).origin
       ? imageURL.pathname + imageURL.search : imageURL.href;
     image.alt = data.imageAlt;
+    const download = dialog.querySelector(".article-share-download");
+    download.href = image.src;
+    download.download = imageURL.pathname.split("/").pop() || "article-thumbnail.png";
     dialog.querySelector("h2").textContent = data.title;
     dialog.querySelector("input").value = data.url;
     dialog.querySelector(".article-share-status").textContent = "";
+    const nativeButton = dialog.querySelector(".article-share-send");
+    nativeButton.hidden = typeof navigator.share !== "function" || typeof navigator.canShare !== "function";
+    nativeButton.disabled = true;
     dialog.showModal();
+    if (nativeButton.hidden) return;
+    const status = dialog.querySelector(".article-share-status");
+    status.textContent = "サムネイルを準備しています。";
+    if (!thumbnailFiles.has(image.src)) {
+      const source = image.src;
+      thumbnailFiles.set(source, createArticleShareFile({ ...data, image: source }).catch((error) => {
+        thumbnailFiles.delete(source);
+        throw error;
+      }));
+    }
+    thumbnailFiles.get(image.src).then((file) => {
+      if (version !== loadVersion || !dialog.open) return;
+      selectedFile = file;
+      nativeButton.hidden = !canShareArticleImage(data, navigator, file);
+      nativeButton.disabled = false;
+      status.textContent = "";
+    }).catch(() => {
+      if (version !== loadVersion || !dialog.open) return;
+      nativeButton.hidden = true;
+      status.textContent = "画像付き共有を準備できませんでした。サムネイルを保存して記事URLと一緒に添付してください。";
+    });
   }
 
   buttons.forEach((button) => {
@@ -100,17 +189,8 @@ function setupArticleShare() {
     };
     new ResizeObserver(() => requestAnimationFrame(updateSize)).observe(sizeReference);
     updateSize();
-    button.title = typeof navigator.share === "function"
-      ? "端末の共有メニューを開く" : "共有URLを表示";
-    button.addEventListener("click", async () => {
-      button.disabled = true;
-      try {
-        const data = shareDataForButton(button, defaults);
-        await shareArticle(data, navigator, () => openDialog(data));
-      } finally {
-        button.disabled = false;
-      }
-    });
+    button.title = "サムネイル付きの共有画面を開く";
+    button.addEventListener("click", () => openDialog(shareDataForButton(button, defaults)));
   });
 }
 
