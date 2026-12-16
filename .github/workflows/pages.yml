@@ -69,12 +69,31 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: https://31916.ch/
     steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Prepare the verified site for Cloudflare Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name github-pages --dir "$RUNNER_TEMP/pages-artifact"
+          mkdir "$RUNNER_TEMP/verified-site"
+          tar -xf "$RUNNER_TEMP/pages-artifact/artifact.tar" -C "$RUNNER_TEMP/verified-site"
+          python3 tools/prepare-cloudflare-pages.py "$RUNNER_TEMP/verified-site" "$RUNNER_TEMP/cloudflare-pages" "$GITHUB_SHA"
+      - name: Deploy Cloudflare Pages
+        env:
+          CLOUDFLARE_ACCOUNT_ID: fbbebdaf68276fbef88380b98f1ec6bc
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_TOKEN }}
+        run: npx --yes wrangler@4.171.0 pages deploy "$RUNNER_TEMP/cloudflare-pages" --project-name portfolio-31916 --branch main --commit-hash "$GITHUB_SHA"
