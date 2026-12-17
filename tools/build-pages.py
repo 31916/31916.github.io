@@ -27,8 +27,7 @@ SCENE_PACK_COUNT = 6
 PAGE_ALIASES = {
     "ime/index.html": f"{CURRENT}/index.html",
     "ime/en/index.html": f"{CURRENT}/en.html",
-    "design/index.html": f"{IDEA_DESIGNS}/index.html",
-    "design/ja/index.html": f"{IDEA_DESIGNS}/ja.html",
+    f"{IDEA_DESIGNS}/ja/index.html": f"{IDEA_DESIGNS}/ja.html",
     "automation/index.html": "google-forms-profile/index.html",
 }
 IME_REDIRECTS = {
@@ -154,8 +153,6 @@ PUBLIC = (
     f"{CURRENT}/downloads/ImeLayoutRouter-2.0.3-Setup.exe",
     f"{CURRENT}/downloads/ImeLayoutRouter-V1-Full-1.1.0-Setup.exe",
     f"{CURRENT}/downloads/SHA256SUMS.txt",
-    "Design/index.html", "Design/en.html",
-    "Design/google97bf67731c686ec9.html",  # Keep Search Console ownership verified.
     f"{IDEA_DESIGNS}/index.html", f"{IDEA_DESIGNS}/ja.html", f"{IDEA_DESIGNS}/style.css", f"{IDEA_DESIGNS}/favicon.svg",
     f"{IDEA_DESIGNS}/social-d.png",
     f"{IDEA_DESIGNS}/sitemap.xml", f"{IDEA_DESIGNS}/number-cursors.svg",
@@ -929,10 +926,6 @@ def build(destination):
                 archive.addfile(info, io.BytesIO(content))
             else:
                 archive.add(ROOT / name, arcname=name)
-                if name.startswith(f"{IDEA_DESIGNS}/"):
-                    # Keep the previously submitted sitemap and direct asset links working.
-                    relative = name.removeprefix(f"{IDEA_DESIGNS}/")
-                    archive.add(ROOT / name, arcname=f"Design/{relative}")
 
         for name, page in IME_REDIRECTS.items():
             content = redirect(page)

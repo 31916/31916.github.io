@@ -7,11 +7,11 @@ const pageAliases = {
   "/IMELayoutRouter/en.html": "/ime/en/",
   "/IMELayOutRouter/": "/ime/",
   "/IMELayOutRouter/en.html": "/ime/en/",
-  "/IdeaDesigns/": "/design/",
+  "/IdeaDesigns/ja.html": "/IdeaDesigns/ja/",
   "/google-forms-profile/": "/automation/",
 };
 const cleanPagePaths = new Set([
-  "/", "/projects/", "/posts/", "/resume/", "/hobbies/", "/space/", "/404.html",
+  "/", "/projects/", "/posts/", "/resume/", "/hobbies/", "/space/", "/404.html", "/IdeaDesigns/",
   ...Object.values(pageAliases),
 ]);
 const cleanPageURL = new URL(location.href);

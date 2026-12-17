@@ -21,7 +21,7 @@ const ROUTES = [
   "/ime/",
   "/ime/en/",
   "/IdeaDesigns/",
-  "/IdeaDesigns/ja.html",
+  "/IdeaDesigns/ja/",
   "/NumberCursors/",
   "/NumberCursors/en.html",
   "/space/"

@@ -17,6 +17,7 @@ class References(HTMLParser):
         super().__init__()
         self.urls = []
         self.canonical = None
+        self.alternates = {}
         self.feed(html)
 
     def handle_starttag(self, tag, attributes):
@@ -26,11 +27,29 @@ class References(HTMLParser):
                 self.urls.append(attributes[key])
         if tag == "link" and attributes.get("rel") == "canonical":
             self.canonical = attributes["href"]
+        if tag == "link" and attributes.get("rel") == "alternate":
+            self.alternates[attributes["hreflang"]] = attributes["href"]
         if tag == "meta" and attributes.get("property") == "og:image":
             self.urls.append(attributes["content"])
 
 
 class PageURLsTest(unittest.TestCase):
+    def test_idea_designs_uses_only_its_correct_namespace(self):
+        versions = {"en": "https://31916.ch/IdeaDesigns/", "ja": "https://31916.ch/IdeaDesigns/ja/",
+                    "x-default": "https://31916.ch/IdeaDesigns/"}
+        for language, source in (("en", "IdeaDesigns/index.html"), ("ja", "IdeaDesigns/ja.html")):
+            page = References(BUILDER["render_public_html"]((SITE / source).read_bytes()).decode())
+            self.assertEqual(page.canonical, versions[language])
+            self.assertEqual(page.alternates, versions)
+            self.assertFalse(any(urlsplit(url).path.lower().startswith("/design/") for url in page.urls))
+        published = set(BUILDER["PUBLIC"]) | set(BUILDER["PAGE_ALIASES"])
+        self.assertIn("IdeaDesigns/index.html", published)
+        self.assertIn("IdeaDesigns/ja/index.html", published)
+        self.assertFalse(any(name.lower().startswith("design/") for name in published))
+        links = [entry["href"] for entry in BUILDER["load_projects"]()["projects"]]
+        self.assertIn("/IdeaDesigns/", links)
+        self.assertNotIn("/design/", links)
+
     def test_short_pages_keep_all_resources_available(self):
         published = set(BUILDER["PUBLIC"]) | set(BUILDER["PAGE_ALIASES"])
         identity = BUILDER["identity_assets"]()

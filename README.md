@@ -30,7 +30,7 @@ Personal portfolio at **https://31916.ch/**. Plain HTML, CSS, JavaScript and ori
 - `site/hobbies/index.html`: sports with experience, clubs and results, games, anime and manga. Styles are in `site/css/hobbies.css`.
 - `site/syukei/`: live, per-hand Japanese fingerspelling recognition for 41 static kana. The browser model learns from MIT-licensed landmark data and rejects uncertain poses. See [training and evaluation](site/syukei/MODEL.md).
 - `site/IMELayoutRouter/`: product website sources, published at `/ime/` and `/ime/en/`, and installer distribution.
-- `site/IdeaDesigns/` publishes Idea Designs in English at `/design/` (`index.html`) and Japanese at `/design/ja/` (`ja.html`). Keep both versions in sync. Add each release as its own article with a unique, stable ID. Its Share button uses that ID as the link fragment. `site/Design/` and `site/Design/en.html` redirect to `/design/`.
+- `site/IdeaDesigns/` publishes Idea Designs in English at `/IdeaDesigns/` (`index.html`) and Japanese at `/IdeaDesigns/ja/` (`ja.html`). Keep both versions in sync. Add each release as its own article with a unique, stable ID. Its Share button uses that ID as the link fragment. The former `/design/` and `/Design/` namespaces are no longer published.
 - `site/NumberCursors/`: cursor release assets and redirects from the original download pages.
 - `site/404.html`: missing-page recovery.
 
@@ -90,8 +90,6 @@ Install the pinned quality tools with `npm ci`, then run the Python and Node uni
 - Set `SITE_DIR` to the built-site directory and run `npm run check:lighthouse` to enforce the scores and performance budgets in `lighthouserc.cjs`.
 
 The Pages workflow runs all of these gates before it uploads or deploys the artifact.
-
-The published archive contains case-sensitive legacy aliases. On a case-insensitive local filesystem, extract `design/index.html` and `design/ja/index.html` last before running browser checks; the Linux CI job validates the complete case-sensitive artifact.
 
 ## Article sharing
 
