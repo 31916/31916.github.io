@@ -89,12 +89,7 @@ function setupArticleShare() {
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
             <span>URLをコピー</span>
           </button>
-          <a class="article-share-download" download>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
-            <span>サムネイルを保存</span>
-          </a>
         </div>
-        <p class="article-share-help">保存したサムネイルは、記事URLと一緒に共有先へ添付できます。</p>
         <p class="article-share-status" role="status" aria-live="polite"></p>`;
       const input = dialog.querySelector("input");
       dialog.querySelector(".article-share-close").addEventListener("click", () => dialog.close());
@@ -117,7 +112,7 @@ function setupArticleShare() {
         button.disabled = true;
         try {
           const result = await shareArticle(data, navigator, () => {
-            if (selectedData === data) status.textContent = "画像付き共有を利用できません。サムネイルを保存して記事URLと一緒に添付してください。";
+            if (selectedData === data) status.textContent = "画像付き共有を利用できません。URLをコピーして共有してください。";
           }, file);
           if (selectedData === data && result === "shared") status.textContent = "共有先にサムネイルと記事URLを渡しました。";
         } finally {
@@ -142,9 +137,6 @@ function setupArticleShare() {
     image.src = imageURL.origin === new URL(data.url).origin
       ? imageURL.pathname + imageURL.search : imageURL.href;
     image.alt = data.imageAlt;
-    const download = dialog.querySelector(".article-share-download");
-    download.href = image.src;
-    download.download = imageURL.pathname.split("/").pop() || "article-thumbnail.png";
     dialog.querySelector("h2").textContent = data.title;
     dialog.querySelector("input").value = data.url;
     dialog.querySelector(".article-share-status").textContent = "";
@@ -171,7 +163,7 @@ function setupArticleShare() {
     }).catch(() => {
       if (version !== loadVersion || !dialog.open) return;
       nativeButton.hidden = true;
-      status.textContent = "画像付き共有を準備できませんでした。サムネイルを保存して記事URLと一緒に添付してください。";
+      status.textContent = "画像付き共有を準備できませんでした。URLをコピーして共有してください。";
     });
   }
 
