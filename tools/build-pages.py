@@ -58,6 +58,10 @@ LOCALIZED_PAGES = {
     f"{language}{route}index.html": route.lstrip("/") + "index.html"
     for language in ("en", "de") for route in LOCALIZED_ROUTES
 }
+PORTFOLIO_SHARE_IMAGES = {
+    language: f"assets/art/portfolio-home-{language}.jpg"
+    for language in ("ja", "en", "de")
+}
 SPACE_FILES = (
     "index.html", "simple-view.js", "space.css", "space.js", "scene-assets.js", "moon-normal-worker.js",
     "launch-scene.js", "launch-art.svg", "universe.js", "language.js", "view-controls.js",
@@ -132,7 +136,8 @@ PUBLIC = (
     "assets/identity.json", "assets/identity/31916-mask.png",
     "assets/fonts/quicksand-404.woff2", "assets/fonts/OFL-Quicksand.txt",
     "assets/translations.json", "js/i18n.js", "js/sport-duration.mjs",
-    "assets/art/favicon.svg", "assets/art/social-icon.png", "assets/art/portfolio-share.png", "assets/art/handshape.svg", "assets/art/link-arrow.svg", "assets/art/share.svg", "assets/art/chevron-right.svg",
+    "assets/art/favicon.svg", "assets/art/social-icon.png", "assets/art/portfolio-share.png", *PORTFOLIO_SHARE_IMAGES.values(),
+    "assets/art/handshape.svg", "assets/art/link-arrow.svg", "assets/art/share.svg", "assets/art/chevron-right.svg",
     "assets/art/home-uranus.svg",
     "assets/tech/c.svg", "assets/tech/csharp.svg", "assets/tech/python.svg", "assets/tech/matlab.svg",
     "assets/tech/java.svg", "assets/tech/javascript.svg", "assets/tech/html.svg", "assets/tech/css.svg",
@@ -259,7 +264,8 @@ def portfolio_share_metadata(source):
     metadata.feed(source)
     if not metadata.indexable or re.sub(r"^/(en|de)(?=/)", "", urlsplit(metadata.canonical).path) not in LOCALIZED_ROUTES:
         return source
-    image = metadata.meta.get("og:image", "https://31916.ch/assets/art/portfolio-share.png")
+    default_image = "https://31916.ch/" + PORTFOLIO_SHARE_IMAGES[metadata.language]
+    image = metadata.meta.get("og:image", default_image)
     values = {
         "og:site_name": "31916.ch",
         "og:image": image,
@@ -267,8 +273,8 @@ def portfolio_share_metadata(source):
         "twitter:title": metadata.meta.get("og:title", metadata.title),
         "twitter:image": image,
     }
-    if image == "https://31916.ch/assets/art/portfolio-share.png":
-        values.update({"og:image:type": "image/png", "og:image:width": "1200", "og:image:height": "630",
+    if image == default_image:
+        values.update({"og:image:type": "image/jpeg", "og:image:width": "1200", "og:image:height": "630",
                        "og:image:alt": metadata.meta.get("og:image:alt", "31916.ch — Harry / 31916")})
     description = metadata.meta.get("og:description", metadata.meta.get("description"))
     if description:
@@ -658,6 +664,8 @@ class LocalizedHTML(HTMLParser):
             set_attribute("href", localized_href(attrs["href"], self.language))
         if tag == "meta" and attrs.get("property") == "og:url":
             set_attribute("content", localized_href(attrs["content"], self.language))
+        if tag == "meta" and attrs.get("property") == "og:image" and attrs.get("content") == "https://31916.ch/" + PORTFOLIO_SHARE_IMAGES["ja"]:
+            set_attribute("content", "https://31916.ch/" + PORTFOLIO_SHARE_IMAGES[self.language])
         if tag == "img" and attrs.get("src") == "/IMELayoutRouter/social-ja.png":
             set_attribute("src", "/IMELayoutRouter/social-en.png")
         if markup != original:

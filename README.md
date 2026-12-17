@@ -97,7 +97,7 @@ The published archive contains case-sensitive legacy aliases. On a case-insensit
 
 Article share buttons open a preview of the selected title and thumbnail with a single Share action. Native sharing passes the article title and canonical URL without image files, avoiding apps that discard link captions on image attachments. Browsers without native sharing, or where it fails, offer LINE, X and email share links. Native cancellation ends sharing without opening this fallback. Article Open Graph tags provide the thumbnail and title for link previews; the receiving service controls whether it displays the preview.
 
-The five main portfolio pages and their English/German versions use the 1200×630 PNG `site/assets/art/portfolio-share.png` for Open Graph and large Twitter cards. `tools/portfolio-share.html` is its editable source; render it at 1200×630 with browser zoom and device scale set to 1. It reuses the existing logo and palette. Product and individual article thumbnails remain independent.
+The five main portfolio pages and their English/German versions use `site/assets/art/portfolio-home-{ja,en,de}.jpg` for Open Graph and large Twitter cards. These are unmodified 1200×630 browser screenshots of the published home page in each language, including its real navigation, introduction and contact footer. Recapture the public page after fonts and images finish loading when updating them. The previous `portfolio-share.png` remains available for cached previews. Product and individual article thumbnails remain independent.
 
 ## Languages
 

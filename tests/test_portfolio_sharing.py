@@ -1,12 +1,12 @@
 from pathlib import Path
+import json
 import runpy
-import struct
+import subprocess
 import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILDER = runpy.run_path(str(ROOT / "tools/build-pages.py"))
-IMAGE = "assets/art/portfolio-share.png"
 
 
 class PortfolioSharingTests(unittest.TestCase):
@@ -18,8 +18,8 @@ class PortfolioSharingTests(unittest.TestCase):
                     rendered = BUILDER["render_public_html"](source, language=language).decode()
                     page = BUILDER["PageMetadata"]()
                     page.feed(rendered)
-                    self.assertEqual(page.meta["og:image"], "https://31916.ch/" + IMAGE)
-                    self.assertEqual(page.meta["og:image:type"], "image/png")
+                    self.assertEqual(page.meta["og:image"], f"https://31916.ch/assets/art/portfolio-home-{language}.jpg")
+                    self.assertEqual(page.meta["og:image:type"], "image/jpeg")
                     self.assertEqual((page.meta["og:image:width"], page.meta["og:image:height"]), ("1200", "630"))
                     self.assertEqual(page.meta["twitter:card"], "summary_large_image")
                     for name in ("title", "image", "image:alt"):
@@ -29,10 +29,14 @@ class PortfolioSharingTests(unittest.TestCase):
                     self.assertEqual(BUILDER["portfolio_share_metadata"](rendered), rendered)
 
     def test_image_dimensions_match_metadata_and_are_included_in_publication(self):
-        content = (ROOT / "site" / IMAGE).read_bytes()
-        self.assertEqual(content[:8], b"\x89PNG\r\n\x1a\n")
-        self.assertEqual(struct.unpack(">II", content[16:24]), (1200, 630))
-        self.assertIn(IMAGE, BUILDER["PUBLIC"])
+        for language in ("ja", "en", "de"):
+            image = f"assets/art/portfolio-home-{language}.jpg"
+            size = json.loads(subprocess.check_output([
+                "node", "-e", "const fs=require('node:fs');const {imageSize}=require('image-size');console.log(JSON.stringify(imageSize(fs.readFileSync(process.argv[1]))));",
+                str(ROOT / "site" / image),
+            ], cwd=ROOT))
+            self.assertEqual((size["width"], size["height"], size["type"]), (1200, 630, "jpg"))
+            self.assertIn(image, BUILDER["PUBLIC"])
 
     def test_metadata_keeps_page_bodies_and_existing_article_artwork(self):
         for route in BUILDER["LOCALIZED_ROUTES"]:
