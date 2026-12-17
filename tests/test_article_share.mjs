@@ -1,87 +1,102 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { canShareArticleImage, createArticleShareFile, shareArticle, shareDataForButton } from '../site/js/article-share.mjs';
+import { articleShareData, articleShareTargets, canShareArticle, shareArticle, shareDataForButton } from '../site/js/article-share.mjs';
 
 const article = {
   title: 'Google Formから履歴書を自動作成し、メールで送る方法',
   url: 'https://31916.ch/automation/',
   image: 'https://31916.ch/assets/art/google-forms-profile.png',
 };
-const thumbnail = new File(['thumbnail bytes'], 'thumbnail.png', { type: 'image/png' });
-const filePlatform = (share) => ({ share, canShare: ({ files }) => files?.length === 1 });
 
-test('native sharing includes the actual thumbnail and article URL in its caption', async () => {
+test('native sharing sends the article URL as a link without an image attachment', async () => {
   let payload;
-  const result = await shareArticle(article, filePlatform(async (data) => { payload = data; }), () => assert.fail('Unexpected fallback'), thumbnail);
+  let validated;
+  const result = await shareArticle(article, {
+    canShare(data) { validated = data; return true; },
+    async share(data) { payload = data; },
+  }, () => assert.fail('Unexpected fallback'));
   assert.equal(result, 'shared');
-  assert.deepEqual(payload, { title: article.title, text: article.title + '\n' + article.url, files: [thumbnail] });
+  assert.deepEqual(payload, { title: article.title, text: article.title, url: article.url });
+  assert.deepEqual(validated, payload);
+  assert.equal(Object.hasOwn(payload, 'files'), false);
+  assert.equal(payload.url, article.url);
 });
 
-test('cancelling image sharing does not open another dialog', async () => {
-  const result = await shareArticle(article, filePlatform(async () => {
+test('link sharing works when a browser supports share but does not expose canShare', async () => {
+  let payload;
+  assert.equal(await shareArticle(article, { async share(data) { payload = data; } },
+    () => assert.fail('Link sharing must not require file sharing support')), 'shared');
+  assert.equal(payload.url, article.url);
+});
+
+test('cancelling native sharing does not open the web chooser', async () => {
+  const result = await shareArticle(article, { async share() {
     throw Object.assign(new Error('Cancelled'), { name: 'AbortError' });
-  }), () => assert.fail('Cancellation must end sharing'), thumbnail);
+  } }, () => assert.fail('Cancellation must end sharing'));
   assert.equal(result, 'cancelled');
 });
 
-test('unavailable image sharing keeps the thumbnail preview instead of silently sharing only a URL', async () => {
-  const unexpectedShare = async () => assert.fail('A thumbnail must accompany native sharing');
-  for (const [platform, file] of [
-    [{}, thumbnail],
-    [{ share: unexpectedShare }, thumbnail],
-    [{ share: unexpectedShare, canShare: () => false }, thumbnail],
-    [{ share: unexpectedShare, canShare: () => { throw new Error('Unsupported'); } }, thumbnail],
-    [filePlatform(unexpectedShare), undefined],
-    [filePlatform(async () => { throw new Error('Share failed'); }), thumbnail],
+test('unsupported browsers and native errors open working web share options', async () => {
+  const unexpectedShare = async () => assert.fail('Unsupported native sharing must not run');
+  for (const platform of [
+    {},
+    { share: unexpectedShare, canShare: () => false },
+    { share: unexpectedShare, canShare: () => { throw new Error('Unsupported'); } },
+    { async share() { throw new Error('Share failed'); } },
+    { canShare: () => true },
   ]) {
     let opened = 0;
-    assert.equal(await shareArticle(article, platform, () => { opened++; }, file), 'unavailable');
+    assert.equal(await shareArticle(article, platform, () => { opened++; }), 'web');
     assert.equal(opened, 1);
   }
 });
 
-test('each real post supplies its own unchanged raster bytes, caption and link', async () => {
+test('web share links preserve the article URL, Japanese text and reserved characters', () => {
+  const data = { title: 'TOEIC L&R / 日本語？ + #50%', url: 'https://31916.ch/posts/test/?a=1&b=日本語#section', image: article.image };
+  const targets = articleShareTargets(data);
+  const line = new URL(targets.line);
+  const x = new URL(targets.x);
+  assert.equal(line.origin + line.pathname, 'https://social-plugins.line.me/lineit/share');
+  assert.equal(x.origin + x.pathname, 'https://x.com/intent/tweet');
+  for (const target of [line, x]) {
+    assert.equal(target.searchParams.get('url'), data.url);
+    assert.equal(target.searchParams.get('text'), data.title);
+    assert.equal(target.href.includes(encodeURIComponent(data.image)), false);
+  }
+  const email = new URL(targets.email);
+  assert.equal(email.protocol, 'mailto:');
+  assert.equal(email.searchParams.get('subject'), data.title);
+  assert.equal(email.searchParams.get('body'), data.title + '\r\n' + data.url);
+  assert.equal(targets.email.includes('+'), false);
+});
+
+test('every real post shares its own canonical article link through native and web targets', async () => {
   const catalog = JSON.parse(readFileSync(new URL('../site/assets/projects.json', import.meta.url)));
   const posts = catalog.projects.filter((post) => post.topic || post.topics);
+  assert.ok(posts.length > 0);
   for (const post of posts) {
-    const imagePath = post.image.src.replace(/\.svg$/, '.png');
-    const bytes = readFileSync(new URL('../site' + imagePath, import.meta.url));
     const data = shareDataForButton({ dataset: {
       shareTitle: post.title,
       shareUrl: 'https://31916.ch' + post.href,
-      shareImage: 'https://31916.ch' + imagePath,
+      shareImage: post.image.src,
       shareImageAlt: post.image.alt,
     } }, { title: '投稿', url: 'https://31916.ch/posts/' });
-    let request;
-    const file = await createArticleShareFile(data, async (url, options) => {
-      request = { url, options };
-      return new Response(bytes, { headers: { 'Content-Type': 'image/png' } });
-    });
-    assert.equal(request.url, data.image);
-    assert.equal(request.options.credentials, 'omit');
-    assert.equal(file.name, imagePath.split('/').pop());
-    assert.equal(file.type, 'image/png');
-    assert.deepEqual(Buffer.from(await file.arrayBuffer()), bytes);
     let payload;
-    await shareArticle(data, filePlatform(async (value) => { payload = value; }), () => assert.fail('Unexpected fallback'), file);
+    await shareArticle(data, { async share(value) { payload = value; } }, () => assert.fail('Unexpected fallback'));
     assert.equal(payload.title, post.title);
-    assert.equal(payload.text, post.title + '\nhttps://31916.ch' + post.href);
-    assert.equal(payload.files[0], file);
+    assert.equal(payload.url, 'https://31916.ch' + post.href);
+    assert.equal(Object.hasOwn(payload, 'files'), false);
+    const targets = articleShareTargets(data);
+    for (const url of [targets.line, targets.x]) assert.equal(new URL(url).searchParams.get('url'), payload.url);
+    assert.ok(new URL(targets.email).searchParams.get('body').endsWith(payload.url));
   }
 });
 
-test('a failed, empty or HTML response cannot be attached as an article thumbnail', async () => {
-  for (const response of [
-    new Response('Not found', { status: 404 }),
-    new Response('<html>Error</html>', { headers: { 'Content-Type': 'text/html' } }),
-    new Response('', { headers: { 'Content-Type': 'image/png' } }),
-  ]) {
-    await assert.rejects(createArticleShareFile(article, async () => response));
-  }
-});
-
-test('image capability checks and default share data handle unsupported platforms', () => {
-  assert.equal(canShareArticleImage(article, {}, thumbnail), false);
+test('capability validation and article defaults do not depend on thumbnail files', () => {
+  assert.equal(canShareArticle(article, {}), false);
+  assert.equal(canShareArticle(article, { share() {} }), true);
+  assert.equal(canShareArticle(article, { share() {}, canShare: () => false }), false);
+  assert.deepEqual(articleShareData(article), { title: article.title, text: article.title, url: article.url });
   assert.deepEqual(shareDataForButton({ dataset: {} }, article), { ...article, imageAlt: undefined });
 });

@@ -95,7 +95,7 @@ The published archive contains case-sensitive legacy aliases. On a case-insensit
 
 ## Article sharing
 
-Article share buttons open a preview of the selected title and thumbnail with a single Share action. On devices that support file sharing, the dialog shares the actual raster thumbnail with the article URL in its caption. Browsers without image sharing support display an unavailable message. Receiving services control whether a pasted URL produces an image preview; the site cannot force that rendering.
+Article share buttons open a preview of the selected title and thumbnail with a single Share action. Native sharing passes the article title and canonical URL without image files, avoiding apps that discard link captions on image attachments. Browsers without native sharing, or where it fails, offer LINE, X and email share links. Native cancellation ends sharing without opening this fallback. Article Open Graph tags provide the thumbnail and title for link previews; the receiving service controls whether it displays the preview.
 
 ## Languages
 
