@@ -132,7 +132,7 @@ PUBLIC = (
     "assets/identity.json", "assets/identity/31916-mask.png",
     "assets/fonts/quicksand-404.woff2", "assets/fonts/OFL-Quicksand.txt",
     "assets/translations.json", "js/i18n.js", "js/sport-duration.mjs",
-    "assets/art/favicon.svg", "assets/art/social-icon.png", "assets/art/handshape.svg", "assets/art/link-arrow.svg", "assets/art/share.svg", "assets/art/chevron-right.svg",
+    "assets/art/favicon.svg", "assets/art/social-icon.png", "assets/art/portfolio-share.png", "assets/art/handshape.svg", "assets/art/link-arrow.svg", "assets/art/share.svg", "assets/art/chevron-right.svg",
     "assets/art/home-uranus.svg",
     "assets/tech/c.svg", "assets/tech/csharp.svg", "assets/tech/python.svg", "assets/tech/matlab.svg",
     "assets/tech/java.svg", "assets/tech/javascript.svg", "assets/tech/html.svg", "assets/tech/css.svg",
@@ -252,6 +252,33 @@ def share_metadata(page):
     metadata = PageMetadata()
     metadata.feed((ROOT / page).read_text(encoding="utf-8"))
     return "\n  ".join(metadata.tags)
+
+
+def portfolio_share_metadata(source):
+    metadata = PageMetadata()
+    metadata.feed(source)
+    if not metadata.indexable or re.sub(r"^/(en|de)(?=/)", "", urlsplit(metadata.canonical).path) not in LOCALIZED_ROUTES:
+        return source
+    image = metadata.meta.get("og:image", "https://31916.ch/assets/art/portfolio-share.png")
+    values = {
+        "og:site_name": "31916.ch",
+        "og:image": image,
+        "twitter:card": "summary_large_image",
+        "twitter:title": metadata.meta.get("og:title", metadata.title),
+        "twitter:image": image,
+    }
+    if image == "https://31916.ch/assets/art/portfolio-share.png":
+        values.update({"og:image:type": "image/png", "og:image:width": "1200", "og:image:height": "630",
+                       "og:image:alt": metadata.meta.get("og:image:alt", "31916.ch — Harry / 31916")})
+    description = metadata.meta.get("og:description", metadata.meta.get("description"))
+    if description:
+        values["twitter:description"] = description
+    image_alt = metadata.meta.get("og:image:alt", values.get("og:image:alt"))
+    if image_alt:
+        values["twitter:image:alt"] = image_alt
+    tags = "\n".join(f'<meta {"property" if key.startswith("og:") else "name"}="{key}" content="{escape(value, quote=True)}" />'
+                     for key, value in values.items() if key not in metadata.meta)
+    return source.replace("</head>", tags + "\n  </head>", 1) if tags else source
 
 
 def redirect(page):
@@ -780,6 +807,7 @@ def render_public_html(content, settings=None, projects=None, language="ja"):
         source = source.replace("</body>", '<script src="/js/site-services.js?v=20261215-cms-domain" defer></script>\n</body>', 1)
     if language in ("en", "de"):
         source = LocalizedHTML(source, language).render()
+    source = portfolio_share_metadata(source)
     return inline_cursor_styles(language_alternates(search_metadata(source, projects if projects is not None else load_projects()))).encode("utf-8")
 
 

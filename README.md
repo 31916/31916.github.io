@@ -97,6 +97,8 @@ The published archive contains case-sensitive legacy aliases. On a case-insensit
 
 Article share buttons open a preview of the selected title and thumbnail with a single Share action. Native sharing passes the article title and canonical URL without image files, avoiding apps that discard link captions on image attachments. Browsers without native sharing, or where it fails, offer LINE, X and email share links. Native cancellation ends sharing without opening this fallback. Article Open Graph tags provide the thumbnail and title for link previews; the receiving service controls whether it displays the preview.
 
+The five main portfolio pages and their English/German versions use the 1200×630 PNG `site/assets/art/portfolio-share.png` for Open Graph and large Twitter cards. `tools/portfolio-share.html` is its editable source; render it at 1200×630 with browser zoom and device scale set to 1. It reuses the existing logo and palette. Product and individual article thumbnails remain independent.
+
 ## Languages
 
 The portfolio supports Japanese, English and German through the header language selector. `site/assets/translations.json` stores entries that differ from the normalized Japanese source text. The build generates the English and German HTML for the five main portfolio pages from these same entries, including self-canonical URLs, reciprocal `hreflang` links and localized structured data. IMELayoutRouter and Idea Designs link their existing Japanese/English pages as language alternatives. Generated pages are listed in the root sitemap; no separate translated source copies need maintenance. Japanese-only articles retain their original content and URLs.
