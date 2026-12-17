@@ -1,5 +1,5 @@
 export function articleShareData(data) {
-  return { title: data.title, text: data.title, url: data.url };
+  return { title: data.title, url: data.url };
 }
 
 export function canShareArticle(data, platform) {

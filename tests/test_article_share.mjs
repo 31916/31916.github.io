@@ -9,7 +9,7 @@ const article = {
   image: 'https://31916.ch/assets/art/google-forms-profile.png',
 };
 
-test('native sharing sends the article URL as a link without an image attachment', async () => {
+test('native sharing sends one article link without image or text attachments', async () => {
   let payload;
   let validated;
   const result = await shareArticle(article, {
@@ -17,9 +17,10 @@ test('native sharing sends the article URL as a link without an image attachment
     async share(data) { payload = data; },
   }, () => assert.fail('Unexpected fallback'));
   assert.equal(result, 'shared');
-  assert.deepEqual(payload, { title: article.title, text: article.title, url: article.url });
+  assert.deepEqual(payload, { title: article.title, url: article.url });
   assert.deepEqual(validated, payload);
   assert.equal(Object.hasOwn(payload, 'files'), false);
+  assert.equal(Object.hasOwn(payload, 'text'), false);
   assert.equal(payload.url, article.url);
 });
 
@@ -97,6 +98,6 @@ test('capability validation and article defaults do not depend on thumbnail file
   assert.equal(canShareArticle(article, {}), false);
   assert.equal(canShareArticle(article, { share() {} }), true);
   assert.equal(canShareArticle(article, { share() {}, canShare: () => false }), false);
-  assert.deepEqual(articleShareData(article), { title: article.title, text: article.title, url: article.url });
+  assert.deepEqual(articleShareData(article), { title: article.title, url: article.url });
   assert.deepEqual(shareDataForButton({ dataset: {} }, article), { ...article, imageAlt: undefined });
 });
