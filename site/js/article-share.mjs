@@ -78,32 +78,12 @@ function setupArticleShare() {
         </div>
         <img class="article-share-image" width="1200" height="630" alt="">
         <h2 id="article-share-title"></h2>
-        <label class="article-share-url-label" for="article-share-url">共有URL</label>
-        <input class="article-share-url" id="article-share-url" type="url" readonly spellcheck="false">
-        <button class="article-share-send" type="button" hidden disabled>
+        <button class="article-share-send" type="button" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/art/share.svg#share"></use></svg>
-          <span>画像とリンクを共有</span>
+          <span>共有</span>
         </button>
-        <div class="article-share-actions">
-          <button class="article-share-copy" type="button">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
-            <span>URLをコピー</span>
-          </button>
-        </div>
         <p class="article-share-status" role="status" aria-live="polite"></p>`;
-      const input = dialog.querySelector("input");
       dialog.querySelector(".article-share-close").addEventListener("click", () => dialog.close());
-      dialog.querySelector(".article-share-copy").addEventListener("click", async () => {
-        const status = dialog.querySelector(".article-share-status");
-        try {
-          await navigator.clipboard.writeText(selectedData.url);
-          status.textContent = "URLをコピーしました。";
-        } catch {
-          input.focus();
-          input.select();
-          status.textContent = "URLを選択しました。コピーして共有してください。";
-        }
-      });
       dialog.querySelector(".article-share-send").addEventListener("click", async () => {
         const data = selectedData;
         const file = selectedFile;
@@ -112,7 +92,7 @@ function setupArticleShare() {
         button.disabled = true;
         try {
           const result = await shareArticle(data, navigator, () => {
-            if (selectedData === data) status.textContent = "画像付き共有を利用できません。URLをコピーして共有してください。";
+            if (selectedData === data) status.textContent = "共有できませんでした。もう一度お試しください。";
           }, file);
           if (selectedData === data && result === "shared") status.textContent = "共有先にサムネイルと記事URLを渡しました。";
         } finally {
@@ -138,14 +118,15 @@ function setupArticleShare() {
       ? imageURL.pathname + imageURL.search : imageURL.href;
     image.alt = data.imageAlt;
     dialog.querySelector("h2").textContent = data.title;
-    dialog.querySelector("input").value = data.url;
-    dialog.querySelector(".article-share-status").textContent = "";
+    const status = dialog.querySelector(".article-share-status");
+    status.textContent = "";
     const nativeButton = dialog.querySelector(".article-share-send");
-    nativeButton.hidden = typeof navigator.share !== "function" || typeof navigator.canShare !== "function";
     nativeButton.disabled = true;
     dialog.showModal();
-    if (nativeButton.hidden) return;
-    const status = dialog.querySelector(".article-share-status");
+    if (typeof navigator.share !== "function" || typeof navigator.canShare !== "function") {
+      status.textContent = "このブラウザーは画像とURLの共有に対応していません。";
+      return;
+    }
     status.textContent = "サムネイルを準備しています。";
     if (!thumbnailFiles.has(image.src)) {
       const source = image.src;
@@ -157,13 +138,13 @@ function setupArticleShare() {
     thumbnailFiles.get(image.src).then((file) => {
       if (version !== loadVersion || !dialog.open) return;
       selectedFile = file;
-      nativeButton.hidden = !canShareArticleImage(data, navigator, file);
-      nativeButton.disabled = false;
-      status.textContent = "";
+      const supported = canShareArticleImage(data, navigator, file);
+      nativeButton.disabled = !supported;
+      status.textContent = supported ? "" : "このブラウザーは画像とURLの共有に対応していません。";
     }).catch(() => {
       if (version !== loadVersion || !dialog.open) return;
-      nativeButton.hidden = true;
-      status.textContent = "画像付き共有を準備できませんでした。URLをコピーして共有してください。";
+      nativeButton.disabled = true;
+      status.textContent = "共有の準備に失敗しました。画面を開き直してください。";
     });
   }
 
@@ -181,7 +162,7 @@ function setupArticleShare() {
     };
     new ResizeObserver(() => requestAnimationFrame(updateSize)).observe(sizeReference);
     updateSize();
-    button.title = "サムネイル付きの共有画面を開く";
+    button.title = "共有";
     button.addEventListener("click", () => openDialog(shareDataForButton(button, defaults)));
   });
 }

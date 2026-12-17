@@ -95,7 +95,7 @@ The published archive contains case-sensitive legacy aliases. On a case-insensit
 
 ## Article sharing
 
-Article share buttons open a preview of the selected title, thumbnail and canonical URL. On devices that support file sharing, the dialog shares the actual raster thumbnail with the article URL in its caption. URL copying remains available when image sharing is unsupported. Receiving services control whether a pasted URL produces an image preview; the site cannot force that rendering.
+Article share buttons open a preview of the selected title and thumbnail with a single Share action. On devices that support file sharing, the dialog shares the actual raster thumbnail with the article URL in its caption. Browsers without image sharing support display an unavailable message. Receiving services control whether a pasted URL produces an image preview; the site cannot force that rendering.
 
 ## Languages
 
