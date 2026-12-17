@@ -97,6 +97,8 @@ Article share buttons open a preview of the selected title and thumbnail with a 
 
 The five main portfolio pages and their English/German versions use `site/assets/art/portfolio-home-{ja,en,de}.jpg` for Open Graph and large Twitter cards. These are unmodified 1200×630 browser screenshots of the published home page in each language, including its real navigation, introduction and contact footer. Recapture the public page after fonts and images finish loading when updating them. The previous `portfolio-share.png` remains available for cached previews. Product and individual article thumbnails remain independent.
 
+The Uranus view at `/space/` uses its existing 1200×630 browser screenshot, `site/assets/art/uranus-portfolio.jpg`, for both Open Graph and large Twitter cards. The project catalog thumbnail remains unchanged.
+
 ## Languages
 
 The portfolio supports Japanese, English and German through the header language selector. `site/assets/translations.json` stores entries that differ from the normalized Japanese source text. The build generates the English and German HTML for the five main portfolio pages from these same entries, including self-canonical URLs, reciprocal `hreflang` links and localized structured data. IMELayoutRouter and Idea Designs link their existing Japanese/English pages as language alternatives. Generated pages are listed in the root sitemap; no separate translated source copies need maintenance. Japanese-only articles retain their original content and URLs.

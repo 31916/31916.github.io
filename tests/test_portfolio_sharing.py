@@ -38,6 +38,26 @@ class PortfolioSharingTests(unittest.TestCase):
             self.assertEqual((size["width"], size["height"], size["type"]), (1200, 630, "jpg"))
             self.assertIn(image, BUILDER["PUBLIC"])
 
+    def test_uranus_view_shares_its_existing_screenshot_as_a_large_card(self):
+        source = (ROOT / "site/space/index.html").read_bytes()
+        page = BUILDER["PageMetadata"]()
+        page.feed(BUILDER["render_public_html"](source).decode())
+        self.assertEqual(page.canonical, "https://31916.ch/space/")
+        self.assertEqual(page.meta["og:image"], "https://31916.ch/assets/art/uranus-portfolio.jpg")
+        self.assertEqual(page.meta["og:image:type"], "image/jpeg")
+        self.assertEqual((page.meta["og:image:width"], page.meta["og:image:height"]), ("1200", "630"))
+        self.assertEqual(page.meta["twitter:card"], "summary_large_image")
+        for name in ("title", "description", "image", "image:alt"):
+            self.assertEqual(page.meta["twitter:" + name], page.meta["og:" + name])
+        artwork = next(project["image"]["src"] for project in BUILDER["load_projects"]()["projects"]
+                       if project["id"] == "uranus-portfolio")
+        self.assertEqual(page.meta["og:image"], "https://31916.ch" + artwork)
+        size = json.loads(subprocess.check_output([
+            "node", "-e", "const fs=require('node:fs');const {imageSize}=require('image-size');console.log(JSON.stringify(imageSize(fs.readFileSync(process.argv[1]))));",
+            str(ROOT / "site" / artwork.lstrip("/")),
+        ], cwd=ROOT))
+        self.assertEqual((size["width"], size["height"], size["type"]), (1200, 630, "jpg"))
+
     def test_metadata_keeps_page_bodies_and_existing_article_artwork(self):
         for route in BUILDER["LOCALIZED_ROUTES"]:
             source = (ROOT / "site" / (route.lstrip("/") + "index.html")).read_text()
