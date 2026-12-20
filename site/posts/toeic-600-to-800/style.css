@@ -63,6 +63,12 @@
 .toeic-material-time-table :is(th, td):last-child { width: 1%; text-align: right; white-space: nowrap; }
 .toeic-material-time-table tbody th { font-weight: 400; }
 .toeic-material-time-table tfoot :is(th, td) { font-weight: 600; }
+.toeic-material-time-book { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); align-items: center; gap: 1rem; }
+.toeic-material-time-cover { display: flex; align-items: center; justify-content: center; width: 3.25rem; height: 4rem; }
+.toeic-material-time-cover img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.toeic-material-time-text { min-width: 0; }
+.toeic-material-time-publisher { display: block; margin-top: .25rem; font-size: .8125rem; line-height: 1.6; }
+.toeic-material-time-unrecorded { color: var(--muted); font-size: .8125rem; }
 .guide-section .toeic-part-tips > li + li { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .guide-section .toeic-part-tips > li:last-child { padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
 .toeic-part-row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 1.25rem; align-items: baseline; }
@@ -136,6 +142,8 @@
   .toeic-material-time-table tbody { display: table-row-group; }
   .toeic-material-time-table tr { display: table-row; padding: 0; border: 0; }
   .toeic-material-time-table :is(th, td) { display: table-cell; padding: .75rem .5rem; border-bottom: 1px solid var(--line); }
+  .toeic-material-time-book { grid-template-columns: 2.625rem minmax(0, 1fr); gap: .625rem; }
+  .toeic-material-time-cover { width: 2.625rem; height: 3.25rem; }
   .toeic-details > summary { padding: .875rem .75rem; }
   .toeic-score-evidence > summary { padding: .375rem 0; }
   .toeic-details-body { padding-inline: .75rem; }
