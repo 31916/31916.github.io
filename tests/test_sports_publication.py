@@ -10,11 +10,14 @@ BUILDER = runpy.run_path(str(ROOT / 'tools/build-pages.py'))
 
 class Content(HTMLParser):
     def __init__(self, html):
-        super().__init__(); self.words = []; self.links = []; self.feed(html)
+        super().__init__(); self.words = []; self.links = []; self.duration = False; self.feed(html)
     def handle_data(self, value):
-        if value.strip(): self.words.append(value.strip())
+        if value.strip() and not self.duration: self.words.append(value.strip())
     def handle_starttag(self, tag, attributes):
+        if tag == 'span' and 'data-sport-months' in dict(attributes): self.duration = True
         if tag == 'a': self.links.append(dict(attributes)['href'])
+    def handle_endtag(self, tag):
+        if tag == 'span': self.duration = False
 
 class SportsPublicationTests(unittest.TestCase):
     def test_existing_sport_names_clubs_results_and_links_are_preserved(self):
