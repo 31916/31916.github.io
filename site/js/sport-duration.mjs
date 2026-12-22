@@ -1,7 +1,10 @@
 const referenceMonth = 2027 * 12 + 3;
 
-export function sportMonths(monthsAtReference, date = new Date()) {
-  return Math.max(0, monthsAtReference + date.getFullYear() * 12 + date.getMonth() - referenceMonth);
+export function sportMonths(monthsAtReference, date = new Date(), options = {}) {
+  if (options.running === false) return Math.max(0, monthsAtReference);
+  const reference = options.referenceMonth?.match(/^(\d{4})-(\d{2})$/);
+  const month = reference ? Number(reference[1]) * 12 + Number(reference[2]) - 1 : referenceMonth;
+  return Math.max(0, monthsAtReference + date.getFullYear() * 12 + date.getMonth() - month);
 }
 
 export function formatSportDuration(months, language = 'ja') {
@@ -23,7 +26,10 @@ if (typeof document !== 'undefined') {
     function updateDurations() {
       const now = new Date();
       durations.forEach(node => {
-        node.textContent = formatSportDuration(sportMonths(Number(node.dataset.sportMonths), now), document.documentElement.lang);
+        node.textContent = formatSportDuration(sportMonths(Number(node.dataset.sportMonths), now, {
+          referenceMonth: node.dataset.sportReference,
+          running: node.dataset.sportRunning !== 'false',
+        }), document.documentElement.lang);
       });
       clearTimeout(timer);
       const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);

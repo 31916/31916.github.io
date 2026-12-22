@@ -30,6 +30,14 @@ test('duration labels show years and months with the correct English and German 
   ]) assert.deepEqual(['ja', 'en', 'de'].map(language => formatSportDuration(months, language)), expected);
 });
 
+test('stopping freezes the entered duration; resuming starts at that value without adding paused months', () => {
+  const stopped = { referenceMonth: '2026-12', running: false };
+  for (const date of [new Date(2026, 11, 23), new Date(2027, 3, 1), new Date(2030, 0, 1)]) assert.equal(sportMonths(68, date, stopped), 68);
+  const resumed = { referenceMonth: '2027-09', running: true };
+  assert.equal(sportMonths(68, new Date(2027, 8, 1), resumed), 68);
+  assert.equal(sportMonths(68, new Date(2027, 9, 1), resumed), 69);
+});
+
 test('an open page updates across months, language changes and a suspended tab returning', async () => {
   let now = new Date(2026, 11, 9), pending;
   const nodes = [72, 24, 6].map(months => ({ dataset: { sportMonths: String(months) }, textContent: '' }));
@@ -66,4 +74,9 @@ test('an open page updates across months, language changes and a suspended tab r
   document.documentElement.lang = 'de';
   listeners.pageshow();
   assert.deepEqual(labels(), ['6 Jahre', '2 Jahre', '6 Monate']);
+  nodes[0].dataset.sportMonths = '68'; nodes[0].dataset.sportReference = '2026-12'; nodes[0].dataset.sportRunning = 'false';
+  now = new Date(2028, 3, 1); listeners.visibilitychange();
+  assert.equal(nodes[0].textContent, '5 Jahre 8 Monate');
+  document.documentElement.lang = 'ja'; listeners['portfolio:languagechange']();
+  assert.equal(nodes[0].textContent, '歴5年8か月');
 });

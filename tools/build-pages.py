@@ -7,6 +7,7 @@ but are not served as website content.
 
 import base64
 import gzip
+from datetime import datetime, timezone
 import io
 import json
 import re
@@ -137,7 +138,7 @@ PUBLIC = (
     "css/cursors.css", "assets/cursors/arrow.png", "assets/cursors/hand.png", "assets/cursors/hand-64.png", "assets/cursors/text.png",
     "assets/identity.json", "assets/identity/31916-mask.png",
     "assets/fonts/quicksand-404.woff2", "assets/fonts/OFL-Quicksand.txt",
-    "assets/translations.json", "js/i18n.js", "js/sport-duration.mjs",
+    "assets/translations.json", "assets/sports.json", "js/i18n.js", "js/sport-duration.mjs",
     "assets/art/favicon.svg", "assets/art/social-icon.png", "assets/art/portfolio-share.png", *PORTFOLIO_SHARE_IMAGES.values(),
     "assets/art/handshape.svg", "assets/art/link-arrow.svg", "assets/art/share.svg", "assets/art/chevron-right.svg",
     "assets/art/home-uranus.svg",
@@ -760,12 +761,70 @@ def sitemap(projects=None):
             f'{entries}\n</urlset>\n').encode("utf-8")
 
 
+def render_sports(config=None):
+    sports = (config if config is not None else json.loads((ROOT / "assets/sports.json").read_text()))["sports"]
+    arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>'
+    def text(value):
+        return escape(str(value), quote=True)
+    def link(name, url, css=""):
+        if not url:
+            return f'<span{css}>{text(name)}</span>'
+        if urlsplit(url).scheme not in ("http", "https") or not urlsplit(url).netloc:
+            raise ValueError("Invalid sports link")
+        return f'<a{css} href="{text(url)}" target="_blank" rel="noopener noreferrer">{text(name)}</a>'
+    output = []
+    for sport in sports:
+        identifier = sport["id"]
+        if not re.fullmatch(r"[a-z][a-z-]+", identifier):
+            raise ValueError("Invalid sport identifier")
+        duration = sport["duration"]
+        if type(duration["months"]) is not int or duration["months"] < 0 or not re.fullmatch(r"\d{4}-(?:0[1-9]|1[0-2])", duration["referenceMonth"]) or type(duration["running"]) is not bool:
+            raise ValueError("Invalid sport duration")
+        months = duration["months"]
+        if duration["running"]:
+            year, month = map(int, duration["referenceMonth"].split("-"))
+            now = datetime.now(timezone.utc)
+            months = max(0, months + (now.year - year) * 12 + now.month - month)
+        years, remainder = divmod(months, 12)
+        label = "歴" + (f"{years}年" if years else "") + (f"{remainder}か月" if remainder or not years else "")
+        counter = f'<span class="sport-duration" data-sport-months="{duration["months"]}" data-sport-reference="{duration["referenceMonth"]}" data-sport-running="{str(duration["running"]).lower()}" data-i18n-dynamic>{label}</span>'
+        has_details = bool(sport["club"]["name"] or sport["history"] or sport["results"])
+        heading = f'<h3 id="{identifier}-heading">{text(sport["title"])}</h3>'
+        body = f'<details class="hobby-disclosure sport-disclosure"><summary class="sport-heading">{heading}{arrow}{counter}</summary><dl class="sport-details">' if has_details else f'<div class="sport-heading">{heading}{counter}</div>'
+        if sport["club"]["name"] or sport["history"]:
+            club = link(sport["club"]["name"], sport["club"]["url"])
+            if sport["history"]:
+                rows = ''.join('<tr>' + ''.join(f'<td>{text(row[field])}</td>' for field in ("school", "club", "period")) + '</tr>' for row in sport["history"])
+                headers = ''.join(f'<th scope="col"><span class="sr-only">{label}</span></th>' for label in ("学校名", "部活名", "在籍期間"))
+                club = f'<details class="club-disclosure hobby-disclosure"><summary>{club if sport["club"]["name"] else "<span>過去の所属</span>"}{arrow}</summary><div class="club-history"><table><caption>過去の所属</caption><thead><tr>{headers}</tr></thead><tbody>{rows}</tbody></table></div></details>'
+            body += f'<div><dt>所属</dt><dd>{club}</dd></div>'
+        if sport["results"]:
+            items = []
+            for result in sport["results"]:
+                if result["date"] and not re.fullmatch(r"\d{4}-(?:0[1-9]|1[0-2])", result["date"]):
+                    raise ValueError("Invalid sports result date")
+                date = ''
+                if result["date"]:
+                    year, month = map(int, result["date"].split("-"))
+                    date = f'<time class="tournament-date" datetime="{result["date"]}">{year}年{month}月</time>'
+                meta = ''.join(f'<span>{text(result[field])}</span>' for field in ("division", "result") if result[field])
+                name = link(result["name"], result["url"], ' class="tournament-name"')
+                items.append(f'<li class="tournament-result"><div class="tournament-heading">{name}{date}</div><p class="tournament-meta">{meta}</p></li>')
+            body += '<div><dt>成績</dt><dd><ul class="hobby-results">' + ''.join(items) + '</ul></dd></div>'
+        if has_details:
+            body += '</dl></details>'
+        output.append(f'<article class="sport" aria-labelledby="{identifier}-heading">{body}</article>')
+    return '\n'.join(output)
+
+
 def render_public_html(content, settings=None, projects=None, language="ja"):
     """Render configured logos, project cards and metadata for legacy shares."""
     if settings is None:
         settings = json.loads((ROOT / "assets/identity.json").read_text(encoding="utf-8"))
     identity_assets(settings)
     source = content.decode("utf-8")
+    if "<!-- sports:start -->" in source:
+        source = replace_project_slot(source, "sports", render_sports())
     if "<!-- resume-sample-code:start -->" in source:
         sample = (ROOT / "google-forms-profile/sample.gs").read_text(encoding="utf-8").rstrip()
         source = replace_project_slot(source, "resume-sample-code", escape(sample))
