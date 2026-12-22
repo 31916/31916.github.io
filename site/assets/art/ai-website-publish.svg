@@ -1,28 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
-  <title id="title">AIを使ってはじめてのウェブサイトを公開</title>
-  <desc id="description">青い背景に、AIに相談、VS Codeで編集、GitHub Pagesで公開という3段階を示した記事のサムネイル。</desc>
+  <title id="title">未経験からAIでウェブサイト作成、公開まで</title>
+  <desc id="description">青い背景に「ウェブサイト作成」を大きく表示。AIに相談し、サイトを編集して、インターネットに公開する3段階を示す。</desc>
   <rect width="1200" height="630" fill="#123f70"/>
   <g font-family="Noto Sans CJK JP, Noto Sans JP, sans-serif">
-    <text x="48" y="77" fill="#fffdf8" font-size="39" font-weight="700">プログラミング未経験から</text>
+    <text x="48" y="77" fill="#fffdf8" font-size="39" font-weight="700">プログラミング未経験でも</text>
     <rect x="855" y="28" width="297" height="59" rx="10" fill="#fffdf8"/>
-    <text x="1003" y="68" fill="#123f70" font-size="29" font-weight="700" text-anchor="middle">3ファイルから開始</text>
-    <text x="48" y="235" fill="#ffe16b" font-size="154" font-weight="900">AI</text>
-    <text x="266" y="224" fill="#fffdf8" font-size="83" font-weight="900">でつくって</text>
-    <text x="1145" y="236" fill="#ffe16b" font-size="146" font-weight="900" text-anchor="end">公開</text>
-    <path d="M843 271h296" fill="none" stroke="#ffe16b" stroke-width="6"/>
+    <text x="1003" y="68" fill="#123f70" font-size="29" font-weight="700" text-anchor="middle">テンプレート付き</text>
+    <text x="48" y="230" fill="#ffe16b" font-size="126" font-weight="900">ウェブサイト作成</text>
+    <path d="M804 256h252" fill="none" stroke="#ffe16b" stroke-width="6"/>
+    <text x="600" y="313" fill="#fffdf8" font-size="48" font-weight="700" text-anchor="middle">AIを使って、作成から公開まで</text>
     <g fill="#fffdf8">
-      <rect x="48" y="324" width="312" height="246" rx="18"/>
-      <rect x="444" y="324" width="312" height="246" rx="18"/>
-      <rect x="840" y="324" width="312" height="246" rx="18"/>
+      <rect x="48" y="346" width="312" height="224" rx="18"/>
+      <rect x="444" y="346" width="312" height="224" rx="18"/>
+      <rect x="840" y="346" width="312" height="224" rx="18"/>
     </g>
     <g fill="#ffe16b">
-      <path d="M380 430h20v-19l26 30-26 30v-19h-20z"/>
-      <path d="M776 430h20v-19l26 30-26 30v-19h-20z"/>
+      <path d="M380 450h20v-19l26 30-26 30v-19h-20z"/>
+      <path d="M776 450h20v-19l26 30-26 30v-19h-20z"/>
     </g>
     <g fill="#123f70" font-size="34" font-weight="700" text-anchor="middle">
-      <text x="204" y="375">AIに相談</text>
-      <text x="600" y="375">VS Codeで編集</text>
-      <text x="996" y="375">Pagesで公開</text>
+      <text x="204" y="393">AIに相談</text>
+      <text x="600" y="393">サイトを編集</text>
+      <text x="996" y="393">ネットに公開</text>
     </g>
     <g fill="none" stroke="#123f70" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
       <path d="M150 414h108v82h-62l-31 25v-25h-15z"/>
@@ -33,6 +32,6 @@
       <ellipse cx="996" cy="461" rx="23" ry="52"/>
       <path d="M944 461h104m-95-27h86m-86 54h86"/>
     </g>
-    <text x="600" y="609" text-anchor="middle" fill="#fffdf8" font-size="25" font-weight="700">GitHubの登録から、最初のウェブサイト公開まで</text>
+    <text x="600" y="609" text-anchor="middle" fill="#fffdf8" font-size="25" font-weight="700">GitHubの登録から、自分のウェブサイト作成・公開まで</text>
   </g>
 </svg>

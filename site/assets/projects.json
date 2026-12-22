@@ -12,8 +12,8 @@
         "src": "/assets/art/ai-website-publish.svg",
         "width": 1200,
         "height": 630,
-        "alt": "プログラミング未経験から、AIに相談し、VS Codeで編集してGitHub Pagesで公開する3ステップ",
-        "version": "20261223-it-blue"
+        "alt": "未経験からAIでウェブサイトを作成。テンプレートを使い、編集からGitHub Pagesでの公開まで",
+        "version": "20261223-site-creation"
       },
       "topic": "technology"
     },
