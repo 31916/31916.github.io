@@ -1,7 +1,7 @@
 "use strict";
 
 (() => {
-  const cms = "https://31916-cms.sisikokotaro.workers.dev";
+  const cms = "/CMS";
   const bridge = document.body.hasAttribute("data-cms-exclusion-bridge");
   if (!bridge && window.self === window.top && typeof document.createElement === "function") {
     const style = document.createElement("style");
@@ -74,7 +74,11 @@
     const language = ["ja", "en", "de"].includes(requested) ? requested : document.documentElement.lang;
     const body = JSON.stringify({ type, id, path: url.pathname, language, activeMs: Math.round(active) });
     if (beacon && navigator.sendBeacon?.(cms + "/api/track", new Blob([body], { type: "text/plain;charset=UTF-8" }))) return;
-    fetch(cms + "/api/track", { method: "POST", body, headers: { "Content-Type": "text/plain;charset=UTF-8" }, credentials: "omit", keepalive: true }).catch(() => {});
+    fetch(cms + "/api/track", { method: "POST", body, headers: { "Content-Type": "text/plain;charset=UTF-8" }, credentials: "same-origin", keepalive: true }).then(response => {
+      if (response.headers.get("X-Analytics-Excluded") !== "1") return;
+      excluded = true; clearTimeout(timer);
+      try { localStorage.setItem(exclusionKey, "1"); } catch {}
+    }).catch(() => {});
   }
   function heartbeat() {
     clearTimeout(timer);
