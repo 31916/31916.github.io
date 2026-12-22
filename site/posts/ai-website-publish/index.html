@@ -92,6 +92,7 @@
   <li>VS Codeを起動します。</li>
 </ol>
 <p>この記事では、AIとのやり取りは普段使っているAIチャットで行い、返ってきたコードをVS Codeへ貼り付けます。</p>
+<p>ここでは、VS Codeで作ったファイルを、あとでブラウザーからGitHubへアップロードします。<strong>この進め方なら、VS CodeでのGitHubへのサインインや、Gitのインストールは不要です。</strong>VS Codeから直接GitHubへ送る方法は、6章の<a href="#vscode-github">「VS CodeとGitHubを接続する」</a>で説明します。</p>
 </section><section id="github-repository" class="guide-section" aria-labelledby="github-repository-title"><h2 id="github-repository-title">3. 公開用のリポジトリを作る</h2>
 
 <p>GitHubでは、ファイルをまとめて置く場所を「リポジトリ」と呼びます。今回は、<code>my-first-website</code>という名前で作成します。</p>
@@ -109,7 +110,7 @@
   index.html
   style.css
   script.js</pre>
-<figure class="guide-figure"><div class="web-guide-pointed" style="--pointer-x: 31.6113%; --pointer-y: 12.7920%;"><img src="/posts/ai-website-publish/screenshots/04-vscode-new-file.jpg" width="813" height="899" alt="VS CodeのExplorerでNew Fileからファイル名を入力する画面" loading="lazy" decoding="async" /></div><figcaption>VS Codeのブラウザー版で撮影したNew Fileの操作。インストール版でも同じアイコンから作成できます。</figcaption></figure>
+<figure class="guide-figure"><div class="web-guide-pointed" style="--pointer-x: 31.6113%; --pointer-y: 12.7920%;"><img src="/posts/ai-website-publish/screenshots/04-vscode-new-file.jpg" width="813" height="899" alt="VS CodeのExplorerでNew Fileからファイル名を入力する画面" loading="lazy" decoding="async" /></div><figcaption>撮影にはGitHubに接続済みのVS Codeブラウザー版を使っています。インストール版では、GitHubに接続していなくても同じNew Fileアイコンから作成できます。</figcaption></figure>
 <div class="table-scroll" tabindex="0" role="region" aria-label="3ファイルの役割"><table class="guide-table"><thead><tr><th scope="col">ファイル</th><th scope="col">役割</th></tr></thead><tbody>
 <tr><th scope="row">index.html</th><td>HTML。見出し、文章、ボタンなど、ページの中身と構造を作ります。</td></tr>
 <tr><th scope="row">style.css</th><td>CSS。文字の色、大きさ、余白、配置など、見た目を整えます。</td></tr>
@@ -203,6 +204,54 @@ button {
 <figure class="guide-figure"><div class="web-guide-pointed" style="--pointer-x: 55.5138%; --pointer-y: 33.2200%;"><img src="/posts/ai-website-publish/screenshots/06-upload-menu.jpg" width="798" height="882" alt="GitHubのAdd fileメニューからUpload filesを選ぶ実際の画面" loading="lazy" decoding="async" /></div><figcaption>Add file、または＋からUpload filesを選びます。</figcaption></figure><figure class="guide-figure"><div class="web-guide-pointed" style="--pointer-x: 20.3008%; --pointer-y: 86.1921%;"><img src="/posts/ai-website-publish/screenshots/07-upload-three-files.jpg" width="798" height="1166" alt="3ファイルを選択しCommit changesで保存するGitHubのアップロード画面" loading="lazy" decoding="async" /></div><figcaption>3ファイルの名前を確認し、Commit changesで保存します。</figcaption></figure>
 <p>保存後、リポジトリを開いたすぐの階層に3ファイルが並んでいることを確認します。<code>README.md</code>は最初に自動作成された説明用のファイルなので、そのままで構いません。</p>
 <p class="web-guide-source"><a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository" target="_blank" rel="noopener">GitHub公式：ファイルの追加</a></p>
+<h3 id="vscode-github">VS CodeとGitHubを接続する（初回設定）</h3>
+<p>更新するたびにファイルをアップロードする代わりに、VS Codeから直接GitHubへ変更を送ることもできます。ここからは、上の手順で3ファイルをアップロードしたあと、インストール版のVS Codeで更新を続けたい方向けの設定です。</p>
+<p><strong>Git</strong>はファイルの変更履歴を管理するソフト、<strong>GitHub</strong>はその履歴やファイルをインターネット上に置くサービスです。VS CodeにはGitを操作する機能がありますが、パソコン側にもGitのインストールが必要です。</p>
+<h4>1. Gitをインストールし、使えるか確認する</h4>
+<ul>
+  <li><strong>Windows：</strong><a href="https://git-scm.com/install/windows" target="_blank" rel="noopener">Git公式のWindows向けページ</a>からGit for Windowsをダウンロードし、インストールします。</li>
+  <li><strong>Mac：</strong>ターミナルで<code>xcode-select --install</code>を実行し、案内に沿ってCommand Line ToolsをインストールするとGitも使えます。すでにGitが使える場合は、そのままで構いません。</li>
+</ul>
+<p>インストール後はVS Codeを再起動し、上部メニューの<strong>Terminal → New Terminal（ターミナル → 新しいターミナル）</strong>を開きます。下のコマンドを貼り付けてEnterを押し、<code>git version</code>に続くバージョン番号が表示されれば準備完了です。</p>
+<div class="guide-code-panel">
+  <div class="guide-code-tools"><span>Gitの確認</span><button class="guide-code-copy" type="button" data-copy-source="source-git-version" data-copy-label="Gitの確認コマンド" aria-label="Gitの確認コマンドをコピー" title="Gitの確認コマンドをコピー" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div>
+  <pre tabindex="0" aria-label="Gitの確認コマンド" data-no-translate><code id="source-git-version">git --version</code></pre>
+</div>
+<p>「gitが見つからない」「認識されません」と出る場合は、Gitのインストールが完了しているか確認し、VS Codeとターミナルを開き直してください。</p>
+<h4>2. GitHubのリポジトリをパソコンへ取得する</h4>
+<p>GitHub上のファイルと履歴をパソコンへ取得する操作を<strong>clone（クローン）</strong>と呼びます。GitHubで自分の<code>my-first-website</code>を開き、<strong>Code → Local → HTTPS</strong>からリポジトリのURLを確認します。</p>
+<ol>
+  <li>パソコンに、新しい空のフォルダー<code>github-work</code>を作り、VS Codeの<strong>File → Open Folder</strong>で開きます。先ほど作成した<code>my-first-website</code>とは別の場所に作ってください。</li>
+  <li><strong>Terminal → New Terminal</strong>を開き、下の<code>YOUR_USERNAME</code>を自分のGitHubユーザー名に置き換えてから、1行ずつ実行します。</li>
+</ol>
+<div class="guide-code-panel">
+  <div class="guide-code-tools"><span>リポジトリの取得</span><button class="guide-code-copy" type="button" data-copy-source="source-git-clone" data-copy-label="リポジトリの取得コマンド" aria-label="リポジトリの取得コマンドをコピー" title="リポジトリの取得コマンドをコピー" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div>
+  <pre tabindex="0" aria-label="リポジトリの取得コマンド" data-no-translate><code id="source-git-clone">git clone https://github.com/YOUR_USERNAME/my-first-website.git
+cd my-first-website</code></pre>
+</div>
+<p><code>git clone</code>で取得すると、GitHubへの接続先も<code>origin</code>という名前で登録されます。続いて<strong>File → Open Folder</strong>から、今できた<code>github-work/my-first-website</code>を開き直してください。以降は、このフォルダー内の3ファイルを編集します。</p>
+<h4>3. 変更履歴に載せる名前とメールアドレスを設定する</h4>
+<p>開き直したフォルダーで新しいターミナルを開き、下の2か所を自分の情報に置き換えて実行します。これはGitHubへのログインではなく、変更履歴に記録する作成者情報の設定です。</p>
+<ul>
+  <li><code>YOUR_NAME</code>：履歴に表示したい名前。GitHubのユーザー名などを使えます。</li>
+  <li><code>YOUR_EMAIL</code>：GitHubに登録・確認済みのメールアドレス。公開用には、<a href="https://github.com/settings/emails" target="_blank" rel="noopener">GitHubのSettings → Emails</a>で「Keep my email addresses private」に表示される<code>noreply</code>のアドレスをコピーして使えます。</li>
+</ul>
+<div class="guide-code-panel">
+  <div class="guide-code-tools"><span>作成者情報の設定</span><button class="guide-code-copy" type="button" data-copy-source="source-git-identity" data-copy-label="作成者情報の設定コマンド" aria-label="作成者情報の設定コマンドをコピー" title="作成者情報の設定コマンドをコピー" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div>
+  <pre tabindex="0" aria-label="作成者情報の設定コマンド" data-no-translate><code id="source-git-identity">git config user.name "YOUR_NAME"
+git config user.email "YOUR_EMAIL"</code></pre>
+</div>
+<p>この書き方では、今開いているリポジトリに設定が保存されます。設定した名前とメールアドレスは、GitHubへ送る変更履歴にも含まれます。</p>
+<h4>4. VS Codeから変更を保存し、GitHubへ送る</h4>
+<ol>
+  <li>取得した<code>index.html</code>の「私のウェブサイト」などを編集し、ファイルを保存します。</li>
+  <li>左側の<strong>Source Control（ソース管理）</strong>を開きます。変更したファイルの横の<strong>＋（Stage Changes）</strong>を押し、送る内容を選びます。</li>
+  <li>メッセージ欄に<code>Update website</code>などの変更内容を入力し、<strong>Commit（コミット）</strong>を押します。ここでは、まだパソコン内に履歴を保存した段階です。</li>
+  <li>Source Controlの<strong>… → Push（プッシュ）</strong>を選びます。GitHubへのサインインを求められたら、ブラウザーで自分のGitHubアカウントにログインし、VS Codeの認証画面の案内に沿って接続を許可してからVS Codeへ戻ります。</li>
+  <li>GitHubでリポジトリを再読み込みし、変更した文章や新しいコミットが反映されたことを確認します。</li>
+</ol>
+<p>次の更新からは、<strong>編集・保存 → ＋ → Commit → Push</strong>で送れます。GitHub Pagesの設定後であれば、その変更がウェブサイトにも反映されます。GitHubとの基本的な接続や送信には、追加の拡張機能は必要ありません。</p>
+<p class="web-guide-source"><a href="https://code.visualstudio.com/docs/sourcecontrol/github" target="_blank" rel="noopener">VS Code公式：GitHubとの接続</a> / <a href="https://code.visualstudio.com/docs/sourcecontrol/quickstart" target="_blank" rel="noopener">VS Code公式：変更の保存と送信</a> / <a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address" target="_blank" rel="noopener">GitHub公式：変更履歴のメールアドレス</a></p>
 </section><section id="publish-pages" class="guide-section" aria-labelledby="publish-pages-title"><h2 id="publish-pages-title">7. GitHub Pagesで公開する</h2>
 
 <p>ファイルを保存したら、同じリポジトリの<strong>Settings</strong>を開きます。見つからない場合は、右上の<strong>More</strong>の中も確認してください。</p>
@@ -228,10 +277,10 @@ button {
 <p class="web-guide-source"><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener">GitHub公式：公開元の設定</a> / <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">GitHub公式：サイトの作成と表示</a></p>
 </section><section id="examples" class="guide-section" aria-labelledby="examples-title"><h2 id="examples-title">8. この方法をお伝えしたお二人のサイト</h2>
 
-<p>この記事を書くにあたり、プログラミング未経験のお二人に、この方法をお伝えしました。一人はLASTEのエンジニアになる予定の方、もう一人は私の文系の後輩です。</p>
+<p>この記事を書くにあたり、プログラミング未経験のお二人に、この方法をお伝えしました。一人は72歳のエンジニアになる方、もう一人は私の文系の後輩です。</p>
 <p>お二人のサイトがこちらです。まず自分のページを公開して、そこから少しずつ自分らしく整えていくときの参考になれば嬉しいです。</p>
 <div class="web-guide-example-links">
-  <a href="https://michikolaste-hue.github.io/portfolio/" target="_blank" rel="noopener"><span>LASTE：ポートフォリオ</span><svg class="link-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg></a>
+  <a href="https://michikolaste-hue.github.io/portfolio/" target="_blank" rel="noopener"><span>72歳のエンジニアになる方：ポートフォリオ</span><svg class="link-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg></a>
   <a href="https://kondo1207.github.io/about-me/" target="_blank" rel="noopener"><span>文系の後輩：ABOUT ME</span><svg class="link-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg></a>
 </div>
 </section>
