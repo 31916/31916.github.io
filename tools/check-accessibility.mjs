@@ -15,6 +15,7 @@ const ROUTES = [
   "/posts/",
   "/posts/discord-role-bot/",
   "/posts/toeic-600-to-800/",
+  "/posts/ai-website-publish/",
   "/hobbies/",
   "/syukei/",
   "/google-forms-profile/",

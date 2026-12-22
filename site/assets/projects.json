@@ -1,6 +1,23 @@
 {
   "projects": [
     {
+      "id": "ai-website-publish",
+      "language": "ja",
+      "type": "投稿",
+      "tech": "AI / HTML・CSS・JavaScript / GitHub Pages",
+      "title": "未経験者でもAIを使ってウェブサイトを公開する方法",
+      "description": "GitHubの登録からVS Codeでのファイル作成、AIへの相談、GitHub Pagesでの公開まで。コピーできる3ファイルのテンプレートと実際の画面で案内します。",
+      "href": "/posts/ai-website-publish/",
+      "image": {
+        "src": "/assets/art/ai-website-publish.svg",
+        "width": 1200,
+        "height": 630,
+        "alt": "プログラミング未経験から、AIに相談し、VS Codeで編集してGitHub Pagesで公開する3ステップ",
+        "version": "20261223-it-blue"
+      },
+      "topic": "technology"
+    },
+    {
       "id": "toeic-600-to-800",
       "language": "ja",
       "type": "投稿",
