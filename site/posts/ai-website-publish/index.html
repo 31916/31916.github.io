@@ -59,6 +59,7 @@
           <div class="article-title-row"><h1 id="article-title">未経験者でもAIを使ってウェブサイトを公開する方法</h1><button class="article-share-button" type="button" data-article-share aria-label="この記事を共有" title="この記事を共有"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/art/share.svg#share"></use></svg></button></div>
           <p class="guide-eyebrow">IT・技術 / AI・GitHub Pages</p>
           <p class="guide-summary">こんにちは。今回は、プログラミング未経験の方が、AIに相談しながら自分のウェブサイトを作って公開する方法をまとめます。まずはテンプレートをコピーして表示し、少しずつ自分のページへ変えていきましょう。</p>
+          <p>会社などの公式サイトとして使う場合は、公開前に<a href="#limits-and-domain">8章の「この方法の欠点と独自ドメイン」</a>も確認してください。</p>
         </header>
         <div class="guide-layout">
           <aside class="guide-sidebar" aria-label="記事のナビゲーション">
@@ -70,6 +71,7 @@
 <li><a href="#ask-ai">AIに相談する</a></li>
 <li><a href="#upload-files">GitHubへ送る</a></li>
 <li><a href="#publish-pages">GitHub Pagesで公開</a></li>
+<li><a href="#limits-and-domain">欠点と独自ドメイン</a></li>
 <li><a href="#examples">お二人の制作例</a></li></ol></details></nav>
           </aside>
           <div class="guide-article">
@@ -102,7 +104,7 @@
   <li>公開範囲を<strong>Public</strong>にし、<strong>Add README</strong>をオンにします。Publicにすると、このリポジトリのファイルも公開されます。</li>
   <li><strong>Create repository</strong>を押します。</li>
 </ol>
-<figure class="guide-figure"><div class="web-guide-pointed" style="--pointer-x: 86.7105%; --pointer-y: 95.7198%;"><img src="/posts/ai-website-publish/screenshots/03-new-repository.jpg" width="760" height="1028" alt="リポジトリ名、Public、Add READMEを設定したGitHubの新規作成画面" loading="lazy" decoding="async" /></div><figcaption>名前と公開範囲を確認したら、Create repositoryで作成します。</figcaption></figure>
+<figure class="guide-figure" style="width: 760px;"><div class="web-guide-pointed" style="--pointer-x: 86.7105%; --pointer-y: 95.7198%;"><img src="/posts/ai-website-publish/screenshots/03-new-repository.jpg" width="760" height="1028" alt="リポジトリ名、Public、Add READMEを設定したGitHubの新規作成画面" loading="lazy" decoding="async" /></div><figcaption>名前と公開範囲を確認したら、Create repositoryで作成します。</figcaption></figure>
 </section><section id="create-files" class="guide-section" aria-labelledby="create-files-title"><h2 id="create-files-title">4. 3ファイルにテンプレートを貼る</h2>
 
 <p>パソコン上にも<code>my-first-website</code>というフォルダーを作り、VS Codeの<strong>File → Open Folder</strong>から開きます。左側のファイル一覧で<strong>New File</strong>を押し、次の3ファイルを同じフォルダー内に作成してください。</p>
@@ -110,7 +112,7 @@
   index.html
   style.css
   script.js</pre>
-<figure class="guide-figure"><div class="web-guide-pointed" style="--pointer-x: 31.6113%; --pointer-y: 12.7920%;"><img src="/posts/ai-website-publish/screenshots/04-vscode-new-file.jpg" width="813" height="899" alt="VS CodeのExplorerでNew Fileからファイル名を入力する画面" loading="lazy" decoding="async" /></div><figcaption>撮影にはGitHubに接続済みのVS Codeブラウザー版を使っています。インストール版では、GitHubに接続していなくても同じNew Fileアイコンから作成できます。</figcaption></figure>
+<figure class="guide-figure" style="width: 813px;"><div class="web-guide-pointed" style="--pointer-x: 31.6113%; --pointer-y: 12.7920%;"><img src="/posts/ai-website-publish/screenshots/04-vscode-new-file.jpg" width="813" height="899" alt="VS CodeのExplorerでNew Fileからファイル名を入力する画面" loading="lazy" decoding="async" /></div><figcaption>撮影にはGitHubに接続済みのVS Codeブラウザー版を使っています。インストール版では、GitHubに接続していなくても同じNew Fileアイコンから作成できます。</figcaption></figure>
 <div class="table-scroll" tabindex="0" role="region" aria-label="3ファイルの役割"><table class="guide-table"><thead><tr><th scope="col">ファイル</th><th scope="col">役割</th></tr></thead><tbody>
 <tr><th scope="row">index.html</th><td>HTML。見出し、文章、ボタンなど、ページの中身と構造を作ります。</td></tr>
 <tr><th scope="row">style.css</th><td>CSS。文字の色、大きさ、余白、配置など、見た目を整えます。</td></tr>
@@ -167,7 +169,7 @@ button {
   <pre tabindex="0" aria-label="script.jsのコピー用テキスト" data-no-translate><code id="source-js">function greeting() {
     alert(&quot;こんにちは！&quot;);
 }</code></pre>
-</div><figure class="guide-figure"><div class="web-guide-pointed" style="--pointer-x: 39.8524%; --pointer-y: 19.5773%;"><img src="/posts/ai-website-publish/screenshots/05-vscode-three-files.jpg" width="813" height="899" alt="index.html、style.css、script.jsが同じフォルダーに揃ったVS Codeの画面" loading="lazy" decoding="async" /></div><figcaption>左側に3つのファイルが揃っていることを確認します。</figcaption></figure>
+</div><figure class="guide-figure" style="width: 813px;"><div class="web-guide-pointed" style="--pointer-x: 39.8524%; --pointer-y: 19.5773%;"><img src="/posts/ai-website-publish/screenshots/05-vscode-three-files.jpg" width="813" height="899" alt="index.html、style.css、script.jsが同じフォルダーに揃ったVS Codeの画面" loading="lazy" decoding="async" /></div><figcaption>左側に3つのファイルが揃っていることを確認します。</figcaption></figure>
 <h3 class="web-guide-one-file">実は、1つのHTMLファイルにもまとめられる</h3>
 <p>CSSはHTMLの<code>&lt;head&gt;</code>内に<code>&lt;style&gt;</code>タグで、JavaScriptは<code>&lt;/body&gt;</code>の直前に<code>&lt;script&gt;</code>タグで書けます。つまり、今回の内容は<strong>1つのHTMLファイルにまとめることもできます</strong>。</p>
 <p>この記事では、見た目や動きを直す場所が分かりやすいよう、3ファイルに分けています。1ファイルで作りたい場合は、AIにも「CSSとJavaScriptを含む1つのHTMLファイルにまとめて」と伝えれば大丈夫です。</p>
@@ -201,7 +203,7 @@ button {
   <li>3ファイルが一覧に出たら、変更内容の欄に<code>Add first website</code>などの短い説明を入力します。</li>
   <li><strong>Commit directly to the main branch</strong>を選んだ状態で、<strong>Commit changes</strong>を押します。これがGitHubへの保存です。</li>
 </ol>
-<figure class="guide-figure"><div class="web-guide-pointed" style="--pointer-x: 55.5138%; --pointer-y: 33.2200%;"><img src="/posts/ai-website-publish/screenshots/06-upload-menu.jpg" width="798" height="882" alt="GitHubのAdd fileメニューからUpload filesを選ぶ実際の画面" loading="lazy" decoding="async" /></div><figcaption>Add file、または＋からUpload filesを選びます。</figcaption></figure><figure class="guide-figure"><div class="web-guide-pointed" style="--pointer-x: 20.3008%; --pointer-y: 86.1921%;"><img src="/posts/ai-website-publish/screenshots/07-upload-three-files.jpg" width="798" height="1166" alt="3ファイルを選択しCommit changesで保存するGitHubのアップロード画面" loading="lazy" decoding="async" /></div><figcaption>3ファイルの名前を確認し、Commit changesで保存します。</figcaption></figure>
+<figure class="guide-figure" style="width: 798px;"><div class="web-guide-pointed" style="--pointer-x: 55.5138%; --pointer-y: 33.2200%;"><img src="/posts/ai-website-publish/screenshots/06-upload-menu.jpg" width="798" height="882" alt="GitHubのAdd fileメニューからUpload filesを選ぶ実際の画面" loading="lazy" decoding="async" /></div><figcaption>Add file、または＋からUpload filesを選びます。</figcaption></figure><figure class="guide-figure" style="width: 798px;"><div class="web-guide-pointed" style="--pointer-x: 20.3008%; --pointer-y: 86.1921%;"><img src="/posts/ai-website-publish/screenshots/07-upload-three-files.jpg" width="798" height="1166" alt="3ファイルを選択しCommit changesで保存するGitHubのアップロード画面" loading="lazy" decoding="async" /></div><figcaption>3ファイルの名前を確認し、Commit changesで保存します。</figcaption></figure>
 <p>保存後、リポジトリを開いたすぐの階層に3ファイルが並んでいることを確認します。<code>README.md</code>は最初に自動作成された説明用のファイルなので、そのままで構いません。</p>
 <p class="web-guide-source"><a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository" target="_blank" rel="noopener">GitHub公式：ファイルの追加</a></p>
 <h3 id="vscode-github">VS CodeとGitHubを接続する（初回設定）</h3>
@@ -255,16 +257,16 @@ git config user.email "YOUR_EMAIL"</code></pre>
 </section><section id="publish-pages" class="guide-section" aria-labelledby="publish-pages-title"><h2 id="publish-pages-title">7. GitHub Pagesで公開する</h2>
 
 <p>ファイルを保存したら、同じリポジトリの<strong>Settings</strong>を開きます。見つからない場合は、右上の<strong>More</strong>の中も確認してください。</p>
-<figure class="guide-figure"><div class="web-guide-pointed" style="--pointer-x: 78.5714%; --pointer-y: 21.6553%;"><img src="/posts/ai-website-publish/screenshots/08-settings-menu.jpg" width="798" height="882" alt="GitHubのMoreメニュー内にあるSettingsの実際の画面" loading="lazy" decoding="async" /></div><figcaption>Settingsが表に出ていない場合は、Moreから開けます。</figcaption></figure>
+<figure class="guide-figure" style="width: 798px;"><div class="web-guide-pointed" style="--pointer-x: 78.5714%; --pointer-y: 21.6553%;"><img src="/posts/ai-website-publish/screenshots/08-settings-menu.jpg" width="798" height="882" alt="GitHubのMoreメニュー内にあるSettingsの実際の画面" loading="lazy" decoding="async" /></div><figcaption>Settingsが表に出ていない場合は、Moreから開けます。</figcaption></figure>
 <ol>
   <li>Settingsの左側のメニューから<strong>Pages</strong>を開きます。</li>
   <li><strong>Source</strong>を<strong>Deploy from a branch</strong>にします。</li>
   <li><strong>Branch</strong>で<strong>main</strong>を選び、フォルダーを<strong>/(root)</strong>にして<strong>Save</strong>を押します。</li>
   <li>少し待ってPagesの画面を再読み込みし、公開URLと<strong>Visit site</strong>が表示されたら、そのリンクを開きます。</li>
 </ol>
-<figure class="guide-figure"><div class="web-guide-pointed" style="--pointer-x: 41.7293%; --pointer-y: 68.1406%;"><img src="/posts/ai-website-publish/screenshots/09-pages-settings.jpg" width="798" height="882" alt="GitHub PagesのBranch選択でmainを選ぶ実際の画面" loading="lazy" decoding="async" /></div><figcaption>Branchでmainを選ぶと、公開するフォルダーも指定できます。今回は/(root)を選びます。</figcaption></figure><figure class="guide-figure"><div class="web-guide-pointed" style="--pointer-x: 43.1078%; --pointer-y: 37.6417%;"><img src="/posts/ai-website-publish/screenshots/10-pages-live.jpg" width="798" height="882" alt="GitHub Pagesの公開URLとVisit siteが表示された実際の画面" loading="lazy" decoding="async" /></div><figcaption>公開が完了すると、PagesにサイトのURLが表示されます。</figcaption></figure>
+<figure class="guide-figure" style="width: 798px;"><div class="web-guide-pointed" style="--pointer-x: 41.7293%; --pointer-y: 68.1406%;"><img src="/posts/ai-website-publish/screenshots/09-pages-settings.jpg" width="798" height="882" alt="GitHub PagesのBranch選択でmainを選ぶ実際の画面" loading="lazy" decoding="async" /></div><figcaption>Branchでmainを選ぶと、公開するフォルダーも指定できます。今回は/(root)を選びます。</figcaption></figure><figure class="guide-figure" style="width: 798px;"><div class="web-guide-pointed" style="--pointer-x: 43.1078%; --pointer-y: 37.6417%;"><img src="/posts/ai-website-publish/screenshots/10-pages-live.jpg" width="798" height="882" alt="GitHub Pagesの公開URLとVisit siteが表示された実際の画面" loading="lazy" decoding="async" /></div><figcaption>公開が完了すると、PagesにサイトのURLが表示されます。</figcaption></figure>
 <p>今回の名前で作った場合、URLは<code>https://ユーザー名.github.io/my-first-website/</code>という形になります。これを誰かに送れば、自分のパソコンの外からもサイトを見てもらえます。</p>
-<figure class="guide-figure"><div class="web-guide-pointed" style="--pointer-x: 50.0000%; --pointer-y: 38.6111%;"><img src="/posts/ai-website-publish/screenshots/11-website.jpg" width="1280" height="720" alt="テンプレートをGitHub Pagesで公開した実際のウェブサイト" loading="lazy" decoding="async" /></div><figcaption>公開したテンプレートの実画面。ボタンを押すとメッセージが表示されます。</figcaption></figure>
+<figure class="guide-figure" style="width: 1280px;"><div class="web-guide-pointed" style="--pointer-x: 50.0000%; --pointer-y: 38.6111%;"><img src="/posts/ai-website-publish/screenshots/11-website.jpg" width="1280" height="720" alt="テンプレートをGitHub Pagesで公開した実際のウェブサイト" loading="lazy" decoding="async" /></div><figcaption>公開したテンプレートの実画面。ボタンを押すとメッセージが表示されます。</figcaption></figure>
 <a class="web-guide-demo-link" href="https://31916.github.io/my-first-website/" target="_blank" rel="noopener"><span>テンプレートの完成例を開く</span><svg class="link-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg></a>
 <h3>公開後に内容を直すとき</h3>
 <p>VS Codeで編集して保存し、ブラウザーで表示を確認してから、変更したファイルを同じリポジトリへアップロードします。Commit changesで保存すると、GitHub Pagesにも変更が反映されます。</p>
@@ -275,7 +277,33 @@ git config user.email "YOUR_EMAIL"</code></pre>
   <li><strong>ボタンが反応しない：</strong><code>script.js</code>が同じ階層にあり、HTMLから読み込まれているか確認します。</li>
 </ul>
 <p class="web-guide-source"><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener">GitHub公式：公開元の設定</a> / <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">GitHub公式：サイトの作成と表示</a></p>
-</section><section id="examples" class="guide-section" aria-labelledby="examples-title"><h2 id="examples-title">8. この方法をお伝えしたお二人のサイト</h2>
+</section><section id="limits-and-domain" class="guide-section" aria-labelledby="limits-and-domain-title"><h2 id="limits-and-domain-title">8. この方法の欠点と独自ドメイン</h2>
+
+<p>AIとテンプレートを使うと、初めてでもウェブサイトを公開するところまで進めやすくなります。一方で、公開したあとの確認や更新も必要です。会社などの公式サイトとして使う場合は、次の点も踏まえて公開方法を選んでください。</p>
+<h3>この方法の欠点・向いていないこと</h3>
+<ul>
+  <li><strong>AIが作ったコードにも確認・修正が必要：</strong>見た目が整っていても、リンクが違っていたり、スマホで配置が崩れたり、ボタンが動かなかったりすることがあります。文章の内容も含め、自分で確認してから公開しましょう。</li>
+  <li><strong>ログインや予約・決済などは、この3ファイルだけでは完成しない：</strong>GitHub PagesはHTML・CSS・JavaScriptなどを配信する静的サイトの公開サービスです。サーバー側の処理やデータベースが必要な機能は、別のサービスや仕組みを組み合わせる必要があります。お問い合わせフォームも、見た目を作るだけではメールを送信できません。</li>
+  <li><strong>今回の設定では、ソースコードも公開される：</strong>Publicのリポジトリには誰でもアクセスできます。パスワード、APIキー、顧客情報、社内資料などは入れないでください。</li>
+  <li><strong>更新のたびに、ファイルの編集と反映が必要：</strong>この記事の構成には、ブログのような記事管理画面はありません。文章を直すときもコードを編集し、アップロードやPushで反映します。担当者が頻繁に更新するサイトなら、管理画面のあるCMSなども選択肢になります。</li>
+  <li><strong>公開先の用途や容量に制限がある：</strong>GitHub Pagesには容量や転送量などの制限があります。また、オンライン事業やEC、商取引・商用SaaSを主目的とするサイトの無料ホスティング用途には利用できません。業務用に公開する場合は用途が利用条件に合うか確認し、必要に応じて別の公開先を選びましょう。</li>
+</ul>
+<p class="web-guide-source"><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">GitHub公式：GitHub Pagesの仕組み</a> / <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" target="_blank" rel="noopener">GitHub公式：用途と利用制限</a></p>
+<h3>会社などの公式サイトには、独自ドメインをおすすめします</h3>
+<p>会社・団体・お店などの公式サイトとして継続して公開する場合は、<strong>独自ドメインを購入・設定し、自分たちが管理するURLで運用することをおすすめします。</strong>独自ドメインとは、<code>example.com</code>のように、自分で取得して使うインターネット上の住所です。</p>
+<p>会社名や活動名に合わせたURLを案内でき、将来公開先を移すときも、ドメインの設定を変更すれば同じURLを使い続けられます。購入時は初年度の価格だけでなく更新料も確認し、契約情報や更新手続きを組織で引き継げるようにしておきましょう。</p>
+<p><strong>このウェブサイト「31916.ch」も、私自身が独自ドメインを購入し、最初はこの記事のようにGitHub Pagesを使う方法で公開していました。</strong></p>
+<h3>GitHub Pagesに独自ドメインを設定する流れ</h3>
+<ol>
+  <li>ドメインの登録サービスで、使いたい独自ドメインを購入します。</li>
+  <li>GitHubのアカウント設定の<strong>Settings → Pages → Add a domain</strong>からドメインを追加し、案内されたTXTレコードをDNSに設定して、所有していることを確認します。</li>
+  <li>サイトのリポジトリで<strong>Settings → Pages → Custom domain</strong>に独自ドメインを入力し、<strong>Save</strong>を押します。</li>
+  <li>ドメイン側のDNS設定で、GitHub公式の案内に沿ってAレコードやCNAMEレコードなどを設定します。DNSは、ドメインとサイトの公開先を結び付ける設定です。使うドメインの形式によって必要なレコードが異なります。</li>
+  <li>DNSと証明書の準備ができたら、GitHub Pagesの<strong>Enforce HTTPS</strong>を有効にし、独自ドメインのURLでサイトが表示されるか確認します。</li>
+</ol>
+<p>独自ドメインには継続的な更新費用がかかります。また、ドメインを購入してもGitHub Pagesの機能や利用条件は変わりません。公式サイトでは、必要な機能や運用条件に合う公開先もあわせて選びましょう。</p>
+<p class="web-guide-source"><a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages" target="_blank" rel="noopener">GitHub公式：ドメイン所有の確認</a> / <a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site" target="_blank" rel="noopener">GitHub公式：独自ドメインの設定</a> / <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https" target="_blank" rel="noopener">GitHub公式：HTTPSの設定</a></p>
+</section><section id="examples" class="guide-section" aria-labelledby="examples-title"><h2 id="examples-title">9. この方法をお伝えしたお二人のサイト</h2>
 
 <p>この記事を書くにあたり、プログラミング未経験のお二人に、この方法をお伝えしました。一人は72歳のエンジニアになる方、もう一人は私の文系の後輩です。</p>
 <p>お二人のサイトがこちらです。まず自分のページを公開して、そこから少しずつ自分らしく整えていくときの参考になれば嬉しいです。</p>
