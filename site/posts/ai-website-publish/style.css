@@ -1,5 +1,6 @@
 .guide-article :is(h2, h3, p, li, th, td) { line-break: strict; word-break: normal; overflow-wrap: break-word; }
 .guide-article .table-scroll { max-width: 44rem; margin-inline: auto; }
+.guide-article .guide-table th:first-child { min-width: 6rem; }
 .guide-article .guide-figure { width: fit-content; max-width: min(100%, 50rem); margin-inline: auto; }
 .guide-article .guide-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 .web-guide-pointed { position: relative; }
@@ -14,6 +15,12 @@
 .web-guide-demo-link { display: inline-flex; align-items: center; gap: .625rem; margin-top: 1rem; font-weight: 600; text-underline-offset: .2em; }
 .web-guide-demo-link svg { width: 1.5rem; height: 1.5rem; flex: none; }
 @media (max-width: 600px) {
+  .guide-article .guide-table { font-size: .875rem; }
+  .guide-article .guide-table thead { display: table-header-group; }
+  .guide-article .guide-table tbody { display: table-row-group; }
+  .guide-article .guide-table tr { display: table-row; padding: 0; border: 0; }
+  .guide-article .guide-table :is(th, td) { display: table-cell; padding: .75rem .5rem; border-bottom: 1px solid var(--line); }
+  .guide-article .guide-table th:first-child { width: 1%; min-width: 5rem; white-space: nowrap; }
   .web-guide-example-links { grid-template-columns: minmax(0, 1fr); }
   .article-title-row { font-size: clamp(1.375rem, 6.6vw, 1.75rem); }
   .guide-drawer .guide-toc a { font-size: .875rem; gap: .5rem; }
