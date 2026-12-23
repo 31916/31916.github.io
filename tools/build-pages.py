@@ -80,7 +80,7 @@ SPACE_FILES = (
 )
 PUBLIC = (
     *(f"space/{name}" for name in SPACE_FILES),
-    "CNAME", "index.html", "404.html", "robots.txt", "sitemap.xml",
+    "CNAME", "index.html", "404.html", "robots.txt", "sitemap.xml", "privacy/index.html",
     "google97bf67731c686ec9.html",  # Search Console ownership verification.
     "about/index.html", "resume/index.html", "projects/index.html", "posts/index.html", "posts/discord-role-bot/index.html", "hobbies/index.html",
     "posts/toeic-600-to-800/index.html", "posts/toeic-600-to-800/style.css", "posts/toeic-600-to-800/shuffle.gs", "posts/toeic-600-to-800/preview.js",
