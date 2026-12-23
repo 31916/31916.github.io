@@ -91,6 +91,7 @@ PUBLIC = (
     "assets/art/toeic-study.png",
     "posts/ai-website-publish/style.css", "posts/ai-website-publish/article.js",
     *(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "posts/ai-website-publish/screenshots").glob("*.jpg"))),
+    *(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "posts/ai-website-publish/screenshots").glob("*.png"))),
     "assets/art/ai-website-publish.png",
     "handshape/index.html", "syukei/index.html", "syukei/style.css", "syukei/app.js", "syukei/gesture-utils.mjs", "syukei/fingerspelling-model.json", "syukei/fingerspelling.mjs", "syukei/fingerspelling-LICENSE.txt", "syukei/supported-handshapes.svg",
     "syukei/figures/recognition-flow.svg", "syukei/figures/reported-overall-accuracy.svg", "syukei/figures/orientation-confusions.png", "syukei/figures/orientation-confusions.webp",

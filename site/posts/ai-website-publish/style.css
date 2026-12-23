@@ -14,6 +14,18 @@
 .web-guide-one-file { margin-top: 1.5rem; }
 .web-guide-demo-link { display: inline-flex; align-items: center; gap: .625rem; margin-top: 1rem; font-weight: 600; text-underline-offset: .2em; }
 .web-guide-demo-link svg { width: 1.5rem; height: 1.5rem; flex: none; }
+.web-guide-intro-note { margin-top: 1rem; }
+.web-guide-title-word { white-space: nowrap; }
+.guide-article .web-guide-check { margin-block: 1.25rem; padding: .875rem 1rem; border-left: 3px solid var(--accent); background: rgb(229 211 175 / 20%); }
+.web-guide-extra { margin-block: 1.5rem; border-block: 1px solid var(--line); }
+.web-guide-extra > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; padding-block: .875rem; font-weight: 600; cursor: pointer; list-style: none; }
+.web-guide-extra > summary::-webkit-details-marker { display: none; }
+.web-guide-extra > summary h3 { margin: 0; font: inherit; line-height: 1.8; }
+.web-guide-extra > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.web-guide-extra > summary svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.75; flex: none; }
+.web-guide-extra[open] > summary svg { transform: rotate(180deg); }
+.web-guide-extra-body { min-width: 0; padding-bottom: 1.25rem; }
+.web-guide-extra-body h4 { margin-block: 1.25rem .5rem; font-size: 1rem; }
 @media (max-width: 600px) {
   .guide-article .guide-table { font-size: .875rem; }
   .guide-article .guide-table thead { display: table-header-group; }

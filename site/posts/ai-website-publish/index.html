@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5efe1" />
     <title>未経験者でもAIを使ってウェブサイトを公開する方法 — 31916</title>
-    <meta name="description" content="GitHubの登録からVS Codeでの3ファイル作成、AIへの依頼、GitHub Pagesでの公開まで。コピーできるテンプレートと実際の操作画面で、初めてのウェブサイト作りを案内します。" />
+    <meta name="description" content="完成例から、3ファイルの作成、AIでの編集、GitHub Pagesでの公開まで。インストール版VS Codeの実画面とコピーできるコードで、初めてのサイト作りを案内します。" />
     <meta name="author" content="31916" />
     <meta property="og:title" content="未経験者でもAIを使ってウェブサイトを公開する方法" />
-    <meta property="og:description" content="GitHubの登録からVS Codeでの3ファイル作成、AIへの依頼、GitHub Pagesでの公開まで。コピーできるテンプレートと実際の操作画面で、初めてのウェブサイト作りを案内します。" />
+    <meta property="og:description" content="完成例から、3ファイルの作成、AIでの編集、GitHub Pagesでの公開まで。インストール版VS Codeの実画面とコピーできるコードで、初めてのサイト作りを案内します。" />
     <meta property="og:type" content="article" />
     <meta property="og:image" content="https://31916.ch/assets/art/ai-website-publish.png?v=20261223-site-creation" />
     <meta property="og:image:type" content="image/png" />
@@ -20,7 +20,7 @@
     <meta property="og:url" content="https://31916.ch/posts/ai-website-publish/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="未経験者でもAIを使ってウェブサイトを公開する方法" />
-    <meta name="twitter:description" content="GitHubの登録からVS Codeでの3ファイル作成、AIへの依頼、GitHub Pagesでの公開まで。コピーできるテンプレートと実際の操作画面で、初めてのウェブサイト作りを案内します。" />
+    <meta name="twitter:description" content="完成例から、3ファイルの作成、AIでの編集、GitHub Pagesでの公開まで。インストール版VS Codeの実画面とコピーできるコードで、初めてのサイト作りを案内します。" />
     <meta name="twitter:image" content="https://31916.ch/assets/art/ai-website-publish.png?v=20261223-site-creation" />
     <meta name="twitter:image:alt" content="未経験からAIでウェブサイトを作成。テンプレートを使い、編集からGitHub Pagesでの公開まで" />
     <link rel="canonical" href="https://31916.ch/posts/ai-website-publish/" />
@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
     <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261208-table-labels" />
     <link rel="stylesheet" href="/css/article-share.css?v=article-link-share-v2" />
-    <link rel="stylesheet" href="/posts/ai-website-publish/style.css?v=20261223-file-table" />
+    <link rel="stylesheet" href="/posts/ai-website-publish/style.css?v=20261223-beginner-flow" />
     <link rel="stylesheet" href="/css/footer.css?v=20261212-email-size" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
     <link rel="stylesheet" href="/css/layout.css?v=20261207-composition" />
@@ -55,74 +55,25 @@
     <main id="main" class="shell guide-page">
       <article aria-labelledby="article-title">
         <header class="guide-hero">
-          <a class="guide-back-link" href="/posts/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>投稿一覧へ</span></a>
-          <div class="article-title-row"><h1 id="article-title">未経験者でもAIを使ってウェブサイトを公開する方法</h1><button class="article-share-button" type="button" data-article-share aria-label="この記事を共有" title="この記事を共有"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/art/share.svg#share"></use></svg></button></div>
+          <a class="guide-back-link" href="/posts/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>投稿一覧へ</span></a>
+          <div class="article-title-row"><h1 id="article-title">未経験者でもAIを使って<span class="web-guide-title-word">ウェブサイト</span>を公開する方法</h1><button class="article-share-button" type="button" data-article-share aria-label="この記事を共有" title="この記事を共有"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/art/share.svg#share"></use></svg></button></div>
           <p class="guide-eyebrow">IT・技術 / AI・GitHub Pages</p>
-          <p class="guide-summary">こんにちは。今回は、プログラミング未経験の方が、AIに相談しながら自分のウェブサイトを作って公開する方法をまとめます。まずはテンプレートをコピーして表示し、少しずつ自分のページへ変えていきましょう。</p>
-          <p>会社などの公式サイトとして使う場合は、公開前に<a href="#limits-and-domain">8章の「この方法の欠点と独自ドメイン」</a>も確認してください。</p>
+          <p class="guide-summary">こんにちは。今回は、プログラミング未経験の方が、AIに相談しながら自己紹介サイトを作り、自分のURLで公開するまでを説明します。完成例を確認し、テンプレートの表示、AIでの編集、公開の順に進めましょう。</p>
+          <p class="web-guide-intro-note">会社などの公式サイトとして使う場合は、公開前に<a href="#limits-and-domain">10章の「この方法の欠点と独自ドメイン」</a>も確認してください。</p>
         </header>
         <div class="guide-layout">
           <aside class="guide-sidebar" aria-label="記事のナビゲーション">
-            <a class="guide-back-link guide-sidebar-back" href="/posts/" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>投稿一覧へ</span></a>
-            <nav class="guide-toc" aria-label="この記事の目次"><details class="guide-contents" open><summary><span>目次</span><span class="guide-contents-toggle" data-contents-label>閉じる</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li><a href="#github-account">GitHubに登録</a></li>
-<li><a href="#vscode-install">VS Codeの準備</a></li>
-<li><a href="#github-repository">公開用のリポジトリ</a></li>
-<li><a href="#create-files">3ファイルを作る</a></li>
-<li><a href="#ask-ai">AIに相談する</a></li>
-<li><a href="#upload-files">GitHubへ送る</a></li>
-<li><a href="#publish-pages">GitHub Pagesで公開</a></li>
-<li><a href="#limits-and-domain">欠点と独自ドメイン</a></li>
-<li><a href="#examples">お二人の制作例</a></li></ol></details></nav>
-          </aside>
-          <div class="guide-article">
-            <section id="github-account" class="guide-section" aria-labelledby="github-account-title"><h2 id="github-account-title">1. GitHubに登録する</h2>
-
-<p>まずは、ウェブサイトのファイルを置くためのGitHubアカウントを作ります。ここでは、公開用の無料アカウントとGitHub Pagesを使います。</p>
-<ol>
-  <li><a href="https://github.com/signup" target="_blank" rel="noopener">GitHubの登録画面</a>を開きます。</li>
-  <li>メールアドレス、パスワード、ユーザー名などを、画面の案内に沿って入力します。</li>
-  <li>届いたメールでメールアドレスを確認し、登録を完了します。</li>
-</ol>
-<p>ユーザー名は、あとで公開するサイトのURLにも使われます。すでにアカウントがある方は、そのアカウントでログインしてください。</p>
-<p class="web-guide-source"><a href="https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github" target="_blank" rel="noopener">GitHub公式：アカウントの作成</a></p>
-</section><section id="vscode-install" class="guide-section" aria-labelledby="vscode-install-title"><h2 id="vscode-install-title">2. VS Codeをインストールする</h2>
-
-<p>次に、ファイルを編集するアプリ「Visual Studio Code（VS Code）」を用意します。</p>
-<ol>
-  <li><a href="https://code.visualstudio.com/download" target="_blank" rel="noopener">VS Codeの公式ダウンロードページ</a>を開き、自分のパソコンのOSに合うものをダウンロードします。</li>
-  <li>ダウンロードしたファイルを開き、案内に沿ってインストールします。Macでは、アプリをApplicationsフォルダーへ移動します。</li>
-  <li>VS Codeを起動します。</li>
-</ol>
-<p>この記事では、AIとのやり取りは普段使っているAIチャットで行い、返ってきたコードをVS Codeへ貼り付けます。</p>
-<p>ここでは、VS Codeで作ったファイルを、あとでブラウザーからGitHubへアップロードします。<strong>この進め方なら、VS CodeでのGitHubへのサインインや、Gitのインストールは不要です。</strong>VS Codeから直接GitHubへ送る方法は、6章の<a href="#vscode-github">「VS CodeとGitHubを接続する」</a>で説明します。</p>
-</section><section id="github-repository" class="guide-section" aria-labelledby="github-repository-title"><h2 id="github-repository-title">3. 公開用のリポジトリを作る</h2>
-
-<p>GitHubでは、ファイルをまとめて置く場所を「リポジトリ」と呼びます。今回は、<code>my-first-website</code>という名前で作成します。</p>
-<ol>
-  <li>GitHubにログインした状態で、<a href="https://github.com/new" target="_blank" rel="noopener">New repository</a>を開きます。</li>
-  <li><strong>Owner</strong>が自分のアカウントになっていることを確認し、<strong>Repository name</strong>へ<code>my-first-website</code>と入力します。</li>
-  <li>公開範囲を<strong>Public</strong>にし、<strong>Add README</strong>をオンにします。Publicにすると、このリポジトリのファイルも公開されます。</li>
-  <li><strong>Create repository</strong>を押します。</li>
-</ol>
-<figure class="guide-figure" style="width: 760px;"><div class="web-guide-pointed" style="--pointer-x: 86.7105%; --pointer-y: 95.7198%;"><img src="/posts/ai-website-publish/screenshots/03-new-repository.jpg" width="760" height="1028" alt="リポジトリ名、Public、Add READMEを設定したGitHubの新規作成画面" loading="lazy" decoding="async" /></div><figcaption>名前と公開範囲を確認したら、Create repositoryで作成します。</figcaption></figure>
-</section><section id="create-files" class="guide-section" aria-labelledby="create-files-title"><h2 id="create-files-title">4. 3ファイルにテンプレートを貼る</h2>
-
-<p>パソコン上にも<code>my-first-website</code>というフォルダーを作り、VS Codeの<strong>File → Open Folder</strong>から開きます。左側のファイル一覧で<strong>New File</strong>を押し、次の3ファイルを同じフォルダー内に作成してください。</p>
-<pre class="web-guide-file-list" tabindex="0" aria-label="作成するフォルダーと3ファイル">my-first-website/
-  index.html
-  style.css
-  script.js</pre>
-<figure class="guide-figure" style="width: 813px;"><div class="web-guide-pointed" style="--pointer-x: 31.6113%; --pointer-y: 12.7920%;"><img src="/posts/ai-website-publish/screenshots/04-vscode-new-file.jpg" width="813" height="899" alt="VS CodeのExplorerでNew Fileからファイル名を入力する画面" loading="lazy" decoding="async" /></div><figcaption>撮影にはGitHubに接続済みのVS Codeブラウザー版を使っています。インストール版では、GitHubに接続していなくても同じNew Fileアイコンから作成できます。</figcaption></figure>
-<div class="table-scroll" tabindex="0" role="region" aria-label="3ファイルの役割"><table class="guide-table"><thead><tr><th scope="col">ファイル</th><th scope="col">役割</th></tr></thead><tbody>
-<tr><th scope="row">index.html</th><td>HTML。中身を作ります。</td></tr>
-<tr><th scope="row">style.css</th><td>CSS。見た目を整えます。</td></tr>
-<tr><th scope="row">script.js</th><td>JavaScript。動きを追加。</td></tr>
-</tbody></table></div>
-<p>下の各コードの右上にあるコピーアイコンを押し、同じ名前のファイルへ貼り付けます。貼り付けたら、Windowsは<kbd>Ctrl</kbd>＋<kbd>S</kbd>、Macは<kbd>⌘</kbd>＋<kbd>S</kbd>で保存してください。</p>
-<h3>index.html</h3>
-<div class="guide-code-panel">
-  <div class="guide-code-tools"><span>index.html</span><button class="guide-code-copy" type="button" data-copy-source="source-html" data-copy-label="index.html" aria-label="index.htmlをコピー" title="index.htmlをコピー" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div>
-  <pre tabindex="0" aria-label="index.htmlのコピー用テキスト" data-no-translate><code id="source-html">&lt;!DOCTYPE html&gt;
+            <a class="guide-back-link guide-sidebar-back" href="/posts/" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>投稿一覧へ</span></a>
+            <nav class="guide-toc" aria-label="この記事の目次"><details class="guide-contents" open><summary><span>目次</span><span class="guide-contents-toggle" data-contents-label>閉じる</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li><a href="#overview">完成例と準備</a></li><li><a href="#github-account">GitHubに登録</a></li><li><a href="#vscode-install">VS Codeの準備</a></li><li><a href="#create-files">3ファイルを作る</a></li><li><a href="#ask-ai">AIで自己紹介を作る</a></li><li><a href="#upload-files">GitHubへ保存する</a></li><li><a href="#publish-pages">GitHub Pagesで公開</a></li><li><a href="#update-site">公開後の更新</a></li><li><a href="#extra-guide">公開後の発展編</a></li><li><a href="#limits-and-domain">欠点と独自ドメイン</a></li><li><a href="#examples">お二人の制作例</a></li></ol></details></nav></aside><div class="guide-article">
+<section id="overview" class="guide-section" aria-labelledby="overview-title"><h2 id="overview-title">1. 完成例と、準備するもの</h2><p>この記事では、名前・自己紹介・趣味と、押すとメッセージが出るボタンを持つページを作り、インターネットに公開します。まずは完成例を見てみてください。名前や文章は、あとから自分の内容へ変更できます。</p>
+<a class="web-guide-demo-link" href="https://31916.github.io/my-profile-site/" target="_blank" rel="noopener"><span>今回作る自己紹介サイトを開く</span><svg class="link-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg></a><figure class="guide-figure" style="width: 900px;"><div class="web-guide-pointed" style="--pointer-x: 25.5556%; --pointer-y: 88.6154%;"><img src="/posts/ai-website-publish/screenshots/20261223-09-profile-preview.png" width="900" height="650" alt="青い背景と白いカードに名前・自己紹介・趣味を表示した完成例" loading="lazy" decoding="async" /></div><figcaption>この自己紹介ページを作成し、自分のURLで公開するところまで進めます。</figcaption></figure>
+<h3>準備するもの</h3><ul><li>WindowsまたはMacなどのパソコンと、インターネット接続</li><li>GitHubの登録に使うメールアドレス</li><li>ChromeやSafariなどのブラウザー</li><li>文章で相談できるAIのチャット画面。この記事では<a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>の入力画面を例にします。ログインを求められた場合は、画面の案内に沿って準備してください。</li></ul>
+<p>進め方は、<strong>テンプレートを表示 → AIで編集 → GitHubへ保存 → GitHub Pagesで公開</strong>です。初回公開までの手順では、GitのインストールやVS Code内でのGitHubへのサインインは必要ありません。Git連携は、公開できたあとの発展編で説明します。</p><p class="web-guide-check"><strong>完了の目印：</strong>完成例が開けて、これから作るページのイメージが確認できれば、次へ進めます。</p></section>
+<section id="github-account" class="guide-section" aria-labelledby="github-account-title"><h2 id="github-account-title">2. GitHubに登録する</h2><p>GitHubは、ウェブサイトのファイルをインターネット上に保存する場所として使います。</p><ol><li><a href="https://github.com/signup" target="_blank" rel="noopener">GitHubの登録画面</a>を開きます。</li><li>メールアドレス、パスワード、ユーザー名などを、画面の案内に沿って入力します。</li><li>届いたメールでメールアドレスを確認し、登録を完了します。すでにアカウントがある場合はログインしてください。</li></ol>
+<p>ユーザー名は、公開するサイトのURLにも使われます。あとで分かるように控えておきましょう。</p><p class="web-guide-check"><strong>完了の目印：</strong>GitHubへログインでき、自分のユーザー名が確認できれば完了です。</p><p class="web-guide-source"><a href="https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github" target="_blank" rel="noopener">GitHub公式：アカウントの作成</a></p></section>
+<section id="vscode-install" class="guide-section" aria-labelledby="vscode-install-title"><h2 id="vscode-install-title">3. VS Codeをインストールする</h2><p>ファイルを編集するアプリ「Visual Studio Code（VS Code）」を用意します。この記事の操作画面は、インストール版のVS Codeで撮影しています。</p><ol><li><a href="https://code.visualstudio.com/download" target="_blank" rel="noopener">公式ダウンロードページ</a>から、自分のパソコンに合うものをダウンロードします。</li><li>Windowsではダウンロードしたインストーラーを開き、案内に沿ってインストールします。Macではダウンロードしたファイルを展開し、Visual Studio CodeをApplicationsフォルダーへ移動します。</li><li>VS Codeを起動します。</li></ol>
+<p>このあと、AIとのやり取りはブラウザーのチャット画面で行い、返ってきたコードをVS Codeへ貼り付けます。VS Codeの右側にチャット欄が出ている場合は、閉じて進めて構いません。</p><p class="web-guide-check"><strong>完了の目印：</strong>VS Codeのアプリが開けば完了です。サインインの表示があっても、この手順ではそのまま次へ進めます。</p></section>
+<section id="create-files" class="guide-section" aria-labelledby="create-files-title"><h2 id="create-files-title">4. 3ファイルにテンプレートを貼る</h2><h3>フォルダーを開く</h3><ol><li>パソコンのデスクトップなど、分かりやすい場所に<code>my-profile-site</code>という新しいフォルダーを作ります。</li><li>VS Codeの上部メニューから<strong>File → Open Folder（ファイル → フォルダーを開く）</strong>を選びます。</li><li>今作った<code>my-profile-site</code>を選択して開きます。</li></ol><figure class="guide-figure" style="width: 900px;"><div class="web-guide-pointed" style="--pointer-x: 21.1111%; --pointer-y: 28.9231%;"><img src="/posts/ai-website-publish/screenshots/20261223-02-open-folder-menu.png" width="900" height="650" alt="インストール版VS CodeのFileメニューにあるOpen Folder" loading="lazy" decoding="async" /></div><figcaption>FileからOpen Folderを選び、作成したmy-profile-siteフォルダーを開きます。</figcaption></figure><h3>1つ目のファイルを作る</h3><ol><li>左側のファイル一覧で、<code>my-profile-site</code>というフォルダー名を確認します。ファイル一覧が見えない場合は、左端のExplorer（ファイルの形のアイコン）を押します。</li><li>フォルダー名にマウスを合わせ、<strong>New File</strong>を押します。</li><li><code>index.html</code>と入力し、<kbd>Enter</kbd>を押します。</li></ol><figure class="guide-figure" style="width: 900px;"><div class="web-guide-pointed" style="--pointer-x: 23.8889%; --pointer-y: 17.3846%;"><img src="/posts/ai-website-publish/screenshots/20261223-04-new-index.png" width="900" height="650" alt="New Fileからindex.htmlというファイル名を入力しているインストール版VS Code" loading="lazy" decoding="async" /></div><figcaption>ファイル名を入力したらEnterで確定します。</figcaption></figure><p>次に、下のコード右上のコピーアイコンを押します。VS Codeで<code>index.html</code>の編集欄をクリックしてWindowsは<kbd>Ctrl</kbd>＋<kbd>V</kbd>、Macは<kbd>⌘</kbd>＋<kbd>V</kbd>で貼り付け、Windowsは<kbd>Ctrl</kbd>＋<kbd>S</kbd>、Macは<kbd>⌘</kbd>＋<kbd>S</kbd>で保存してください。</p><div class="guide-code-panel"><div class="guide-code-tools"><span>index.html</span><button class="guide-code-copy" type="button" data-copy-source="source-html" data-copy-label="index.html" aria-label="index.htmlをコピー" title="index.htmlをコピー" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div><pre tabindex="0" aria-label="index.htmlのコピー用テキスト" data-no-translate><code id="source-html">&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;ja&quot;&gt;
 &lt;head&gt;
     &lt;meta charset=&quot;UTF-8&quot;&gt;
@@ -140,11 +91,7 @@
 
     &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-</div><h3>style.css</h3>
-<div class="guide-code-panel">
-  <div class="guide-code-tools"><span>style.css</span><button class="guide-code-copy" type="button" data-copy-source="source-css" data-copy-label="style.css" aria-label="style.cssをコピー" title="style.cssをコピー" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div>
-  <pre tabindex="0" aria-label="style.cssのコピー用テキスト" data-no-translate><code id="source-css">body {
+&lt;/html&gt;</code></pre></div><figure class="guide-figure" style="width: 900px;"><div class="web-guide-pointed" style="--pointer-x: 45.6667%; --pointer-y: 9.8462%;"><img src="/posts/ai-website-publish/screenshots/20261223-05-paste-html.png" width="900" height="650" alt="index.htmlにテンプレートのHTMLを貼り付けたインストール版VS Code" loading="lazy" decoding="async" /></div><figcaption>貼り付けたら保存します。ファイル名の横に未保存を示す丸印が残っていないことを確認してください。</figcaption></figure><h3>同じ操作で、残りの2ファイルを作る</h3><p>もう一度New Fileを押し、<code>style.css</code>を作って次のコードを貼り付け、保存します。</p><div class="guide-code-panel"><div class="guide-code-tools"><span>style.css</span><button class="guide-code-copy" type="button" data-copy-source="source-css" data-copy-label="style.css" aria-label="style.cssをコピー" title="style.cssをコピー" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div><pre tabindex="0" aria-label="style.cssのコピー用テキスト" data-no-translate><code id="source-css">body {
     font-family: sans-serif;
     text-align: center;
     background-color: #f5f5f5;
@@ -162,51 +109,177 @@ button {
     border: none;
     border-radius: 8px;
     cursor: pointer;
-}</code></pre>
-</div><h3>script.js</h3>
-<div class="guide-code-panel">
-  <div class="guide-code-tools"><span>script.js</span><button class="guide-code-copy" type="button" data-copy-source="source-js" data-copy-label="script.js" aria-label="script.jsをコピー" title="script.jsをコピー" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div>
-  <pre tabindex="0" aria-label="script.jsのコピー用テキスト" data-no-translate><code id="source-js">function greeting() {
+}</code></pre></div><p>同じように<code>script.js</code>を作り、次のコードを貼り付けて保存します。</p><div class="guide-code-panel"><div class="guide-code-tools"><span>script.js</span><button class="guide-code-copy" type="button" data-copy-source="source-js" data-copy-label="script.js" aria-label="script.jsをコピー" title="script.jsをコピー" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div><pre tabindex="0" aria-label="script.jsのコピー用テキスト" data-no-translate><code id="source-js">function greeting() {
     alert(&quot;こんにちは！&quot;);
-}</code></pre>
-</div><figure class="guide-figure" style="width: 813px;"><div class="web-guide-pointed" style="--pointer-x: 39.8524%; --pointer-y: 19.5773%;"><img src="/posts/ai-website-publish/screenshots/05-vscode-three-files.jpg" width="813" height="899" alt="index.html、style.css、script.jsが同じフォルダーに揃ったVS Codeの画面" loading="lazy" decoding="async" /></div><figcaption>左側に3つのファイルが揃っていることを確認します。</figcaption></figure>
-<h3 class="web-guide-one-file">実は、1つのHTMLファイルにもまとめられる</h3>
-<p>CSSはHTMLの<code>&lt;head&gt;</code>内に<code>&lt;style&gt;</code>タグで、JavaScriptは<code>&lt;/body&gt;</code>の直前に<code>&lt;script&gt;</code>タグで書けます。つまり、今回の内容は<strong>1つのHTMLファイルにまとめることもできます</strong>。</p>
-<p>この記事では、見た目や動きを直す場所が分かりやすいよう、3ファイルに分けています。1ファイルで作りたい場合は、AIにも「CSSとJavaScriptを含む1つのHTMLファイルにまとめて」と伝えれば大丈夫です。</p>
-</section><section id="ask-ai" class="guide-section" aria-labelledby="ask-ai-title"><h2 id="ask-ai-title">5. 表示を確かめ、AIに相談する</h2>
+}</code></pre></div><p>3ファイルは、すべて同じ<code>my-profile-site</code>フォルダーの中に置きます。それぞれの役割はこちらです。</p><div class="table-scroll" tabindex="0" role="region" aria-label="3ファイルの役割"><table class="guide-table"><thead><tr><th scope="col">ファイル</th><th scope="col">役割</th></tr></thead><tbody><tr><th scope="row">index.html</th><td>HTML。中身を作ります。</td></tr><tr><th scope="row">style.css</th><td>CSS。見た目を整えます。</td></tr><tr><th scope="row">script.js</th><td>JavaScript。動きを追加。</td></tr></tbody></table></div><figure class="guide-figure" style="width: 900px;"><div class="web-guide-pointed" style="--pointer-x: 18.8889%; --pointer-y: 21.5385%;"><img src="/posts/ai-website-publish/screenshots/20261223-06-three-files.png" width="900" height="650" alt="同じフォルダーにindex.html・style.css・script.jsがそろったVS Code" loading="lazy" decoding="async" /></div><figcaption>左側に3ファイルが並んでいれば、フォルダー構成は正しくできています。</figcaption></figure><p class="web-guide-check"><strong>完了の目印：</strong>左側にindex.html・style.css・script.jsの3ファイルが並び、すべて保存できていれば完了です。</p></section>
+<section id="ask-ai" class="guide-section" aria-labelledby="ask-ai-title"><h2 id="ask-ai-title">5. 表示を確かめ、AIで自己紹介ページにする</h2><h3>まず、パソコン上で表示を確認する</h3><ol><li>パソコンのフォルダー画面で<code>my-profile-site</code>を開きます。</li><li><code>index.html</code>をダブルクリックし、ブラウザーで開きます。VS Codeで開いてしまう場合は、右クリックの「開くアプリ」などからブラウザーを指定してください。</li><li>青い「クリック」ボタンを押し、「こんにちは！」と表示されるか確認します。</li></ol><figure class="guide-figure" style="width: 900px;"><div class="web-guide-pointed" style="--pointer-x: 50.0000%; --pointer-y: 42.9231%;"><img src="/posts/ai-website-publish/screenshots/20261223-07-template-preview.png" width="900" height="650" alt="3ファイルのテンプレートを実際にブラウザーで開いた画面" loading="lazy" decoding="async" /></div><figcaption>「私のウェブサイト」と青いボタンが表示されれば、3ファイルが正しく読み込まれています。</figcaption></figure><p class="web-guide-check"><strong>完了の目印：</strong>「私のウェブサイト」が表示され、ボタンから「こんにちは！」が出れば、AIでの編集へ進めます。</p><p>この時点では自分のパソコン上で開いているだけです。<code>file:///</code>から始まるアドレスを他の人へ送っても、公開したサイトとしては見てもらえません。7章で共有できるURLを作ります。</p><h3>AIへ、自己紹介ページへの変更を頼む</h3><p>今回は「山田 太郎」という名前で、自己紹介と趣味を載せる例を使います。下の依頼文には、先ほどの3ファイルのコードも含まれているので、右上のコピーアイコンから<strong>まとめてコピー</strong>できます。名前・紹介文・趣味は、自分の内容に書き換えてください。</p><div class="guide-code-panel"><div class="guide-code-tools"><span>AIに送る依頼文と現在の3ファイル</span><button class="guide-code-copy" type="button" data-copy-source="source-prompt" data-copy-label="AIに送る依頼文と現在の3ファイル" aria-label="AIに送る依頼文と現在の3ファイルをコピー" title="AIに送る依頼文と現在の3ファイルをコピー" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div><pre tabindex="0" aria-label="AIに送る依頼文と現在の3ファイルのコピー用テキスト" data-no-translate><code id="source-prompt">ウェブサイト作成は初めてです。
+以下の3ファイルを、自己紹介ページに変更してください。
 
-<p>3ファイルを保存したら、パソコンのフォルダーから<code>index.html</code>をダブルクリックし、ブラウザーで開きます。「私のウェブサイト」と表示され、青いボタンを押すと「こんにちは！」というメッセージが出れば、最初の準備は完了です。</p>
-<p>次は、作りたい内容をAIへ伝えます。「かっこよくして」だけでなく、載せたい内容、好きな色、スマホでも読みやすくしたいことなどを具体的に書くと、希望を伝えやすくなります。</p>
-<div class="guide-code-panel">
-  <div class="guide-code-tools"><span>AIへの依頼文</span><button class="guide-code-copy" type="button" data-copy-source="source-prompt" data-copy-label="AIへの依頼文" aria-label="AIへの依頼文をコピー" title="AIへの依頼文をコピー" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div>
-  <pre tabindex="0" aria-label="AIへの依頼文のコピー用テキスト" data-no-translate><code id="source-prompt">ウェブサイト作成は初めてです。
-このあと貼るindex.html、style.css、script.jsをもとに、
-自分のプロフィールを紹介するページにしてください。
-
-・名前、自己紹介、趣味、これから挑戦したいことを載せたいです。
+・名前：山田 太郎
+・紹介文：新しいことを学ぶのが好きです。AIを使ったウェブサイト作りに挑戦しています。
+・趣味：読書、旅行
 ・落ち着いた青系のデザインにしてください。
-・スマホでも読みやすい配置にしてください。
-・index.html、style.css、script.jsの3ファイル構成にしてください。
-・外部ライブラリは使わず、GitHub Pagesで動くものにしてください。
-・変更するファイルごとに、貼り替えられるコード全体を出してください。
+・スマホでも読みやすくしてください。
+・ボタンを押すと「ページを見てくださってありがとうございます！」と表示してください。
+・index.html、style.css、script.jsの3ファイル構成を維持してください。
+・画像や外部ライブラリは使わず、GitHub Pagesで動くものにしてください。
+・変更後のコード全体を、ファイル名ごとに分けて出してください。
 
-続けて、現在の3ファイルのコードを貼ります。</code></pre>
-</div>
-<p>この依頼文に続けて、現在の3ファイルをファイル名付きで貼ります。AIから返ってきたコードを、指定されたファイルへ貼り替えて保存してください。ブラウザーを再読み込みすると、変更を確認できます。</p>
-<p>最初は「背景を緑色にして」「自己紹介を追加して」のように、一つずつ頼むと確認しやすいです。うまく動かないときは、今のコードと、どの操作で何が起きたのかをAIに伝えてみてください。</p>
-</section><section id="upload-files" class="guide-section" aria-labelledby="upload-files-title"><h2 id="upload-files-title">6. GitHubへ3ファイルをアップロード</h2>
+index.html
+```
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ja&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;My Website&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;私のウェブサイト&lt;/h1&gt;
 
-<p>パソコン上で表示を確認できたら、作成済みのリポジトリをGitHubで開きます。</p>
-<ol>
-  <li>ファイル一覧の右上にある<strong>Add file</strong>から<strong>Upload files</strong>を選びます。画面の幅によっては、Add fileが<strong>＋</strong>のアイコンで表示されます。</li>
-  <li><strong>choose your files</strong>から、保存した<code>index.html</code>、<code>style.css</code>、<code>script.js</code>を選びます。フォルダーの中身の3ファイルをアップロードしてください。</li>
-  <li>3ファイルが一覧に出たら、変更内容の欄に<code>Add first website</code>などの短い説明を入力します。</li>
-  <li><strong>Commit directly to the main branch</strong>を選んだ状態で、<strong>Commit changes</strong>を押します。これがGitHubへの保存です。</li>
-</ol>
-<figure class="guide-figure" style="width: 798px;"><div class="web-guide-pointed" style="--pointer-x: 55.5138%; --pointer-y: 33.2200%;"><img src="/posts/ai-website-publish/screenshots/06-upload-menu.jpg" width="798" height="882" alt="GitHubのAdd fileメニューからUpload filesを選ぶ実際の画面" loading="lazy" decoding="async" /></div><figcaption>Add file、または＋からUpload filesを選びます。</figcaption></figure><figure class="guide-figure" style="width: 798px;"><div class="web-guide-pointed" style="--pointer-x: 20.3008%; --pointer-y: 86.1921%;"><img src="/posts/ai-website-publish/screenshots/07-upload-three-files.jpg" width="798" height="1166" alt="3ファイルを選択しCommit changesで保存するGitHubのアップロード画面" loading="lazy" decoding="async" /></div><figcaption>3ファイルの名前を確認し、Commit changesで保存します。</figcaption></figure>
-<p>保存後、リポジトリを開いたすぐの階層に3ファイルが並んでいることを確認します。<code>README.md</code>は最初に自動作成された説明用のファイルなので、そのままで構いません。</p>
-<p class="web-guide-source"><a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository" target="_blank" rel="noopener">GitHub公式：ファイルの追加</a></p>
-<h3 id="vscode-github">VS CodeとGitHubを接続する（初回設定）</h3>
+    &lt;p&gt;こんにちは！&lt;/p&gt;
+    &lt;p&gt;初めてのウェブサイトです。&lt;/p&gt;
+
+    &lt;button onclick=&quot;greeting()&quot;&gt;クリック&lt;/button&gt;
+
+    &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+```
+
+style.css
+```
+body {
+    font-family: sans-serif;
+    text-align: center;
+    background-color: #f5f5f5;
+    padding: 60px 20px;
+}
+
+h1 {
+    color: #333333;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+```
+
+script.js
+```
+function greeting() {
+    alert(&quot;こんにちは！&quot;);
+}
+```</code></pre></div><ol><li><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPTなどのAIチャット</a>を開きます。</li><li>メッセージの入力欄に、コピーした内容を貼り付けます。</li><li>名前や希望する内容を確認して、送信ボタンを押します。</li></ol><figure class="guide-figure" style="width: 780px;"><div class="web-guide-pointed" style="--pointer-x: 95.7692%; --pointer-y: 83.8235%;"><img src="/posts/ai-website-publish/screenshots/20261223-07-ai-prompt.jpg" width="780" height="340" alt="AIチャットの入力欄へ依頼文と3ファイルのコードを貼り付けた状態" loading="lazy" decoding="async" /></div><figcaption>依頼文だけでなく、現在の3ファイルも一緒に入力して送信します。</figcaption></figure><h3>返ってきたコードを、ファイルごとに貼り替える</h3><p>AIの回答は、使うAIや送る内容によって変わります。操作を一緒に試せるよう、この記事では次の回答例を用意しました。下を開くと、完成例に使った3ファイルをコピーできます。</p><details class="web-guide-extra"><summary><h3>AIの回答例：3ファイルのコードを開く</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="web-guide-extra-body"><h4>index.html</h4><div class="guide-code-panel"><div class="guide-code-tools"><span>index.html（回答例）</span><button class="guide-code-copy" type="button" data-copy-source="answer-index-html" data-copy-label="index.html（回答例）" aria-label="index.html（回答例）をコピー" title="index.html（回答例）をコピー" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div><pre tabindex="0" aria-label="index.html（回答例）のコピー用テキスト" data-no-translate><code id="answer-index-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ja&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;山田太郎のプロフィール&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;main class=&quot;profile&quot;&gt;
+        &lt;p class=&quot;eyebrow&quot;&gt;MY PROFILE&lt;/p&gt;
+        &lt;h1&gt;山田 太郎&lt;/h1&gt;
+        &lt;p&gt;はじめまして。私の自己紹介ページです。&lt;/p&gt;
+        &lt;section&gt;
+            &lt;h2&gt;自己紹介&lt;/h2&gt;
+            &lt;p&gt;新しいことを学ぶのが好きです。AIを使ったウェブサイト作りに挑戦しています。&lt;/p&gt;
+        &lt;/section&gt;
+        &lt;section&gt;
+            &lt;h2&gt;趣味&lt;/h2&gt;
+            &lt;ul&gt;
+                &lt;li&gt;読書&lt;/li&gt;
+                &lt;li&gt;旅行&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/section&gt;
+        &lt;button id=&quot;greeting-button&quot; type=&quot;button&quot;&gt;ひとことメッセージ&lt;/button&gt;
+    &lt;/main&gt;
+    &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><h4>style.css</h4><div class="guide-code-panel"><div class="guide-code-tools"><span>style.css（回答例）</span><button class="guide-code-copy" type="button" data-copy-source="answer-style-css" data-copy-label="style.css（回答例）" aria-label="style.css（回答例）をコピー" title="style.css（回答例）をコピー" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div><pre tabindex="0" aria-label="style.css（回答例）のコピー用テキスト" data-no-translate><code id="answer-style-css">body {
+    margin: 0;
+    padding: 32px 16px;
+    background: #eef4fb;
+    color: #203044;
+    font-family: sans-serif;
+    line-height: 1.8;
+}
+
+.profile {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px;
+    background: white;
+    border: 1px solid #c7d7eb;
+    border-radius: 12px;
+}
+
+.eyebrow {
+    color: #42658c;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+}
+
+h1, h2 {
+    color: #163f70;
+}
+
+h1 {
+    margin: 8px 0 16px;
+    font-size: 32px;
+}
+
+h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+section {
+    margin: 24px 0;
+    padding-top: 20px;
+    border-top: 1px solid #d9e3ef;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #163f70;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #23578e;
+}
+
+button:focus-visible {
+    outline: 3px solid #477bb9;
+    outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+    .profile {
+        padding: 24px;
+    }
+}</code></pre></div><h4>script.js</h4><div class="guide-code-panel"><div class="guide-code-tools"><span>script.js（回答例）</span><button class="guide-code-copy" type="button" data-copy-source="answer-script-js" data-copy-label="script.js（回答例）" aria-label="script.js（回答例）をコピー" title="script.js（回答例）をコピー" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div><pre tabindex="0" aria-label="script.js（回答例）のコピー用テキスト" data-no-translate><code id="answer-script-js">document.getElementById(&#x27;greeting-button&#x27;).addEventListener(&#x27;click&#x27;, function () {
+    alert(&#x27;ページを見てくださってありがとうございます！&#x27;);
+});</code></pre></div></div></details><ol><li>AIの回答から、<code>index.html</code>用のコード全体をコピーします。</li><li>VS Codeへ戻り、上部の<code>index.html</code>タブを押します。</li><li>コードの編集欄をクリックして、Windowsは<kbd>Ctrl</kbd>＋<kbd>A</kbd>、Macは<kbd>⌘</kbd>＋<kbd>A</kbd>で全選択します。</li><li>コピーした新しいコードを貼り付け、保存します。ファイル全体を置き換えるので、古いコードの下に追加しないようにしてください。</li></ol><figure class="guide-figure" style="width: 900px;"><div class="web-guide-pointed" style="--pointer-x: 61.1111%; --pointer-y: 18.4615%;"><img src="/posts/ai-website-publish/screenshots/20261223-08-select-all.png" width="900" height="650" alt="VS Codeのindex.htmlで既存のテンプレート全体を選択した実画面" loading="lazy" decoding="async" /></div><figcaption>編集欄の中をクリックしてから全選択します。</figcaption></figure><figure class="guide-figure" style="width: 900px;"><div class="web-guide-pointed" style="--pointer-x: 45.7778%; --pointer-y: 9.8462%;"><img src="/posts/ai-website-publish/screenshots/20261223-08-answer-index-html.png" width="900" height="650" alt="AIの回答例のHTMLに貼り替えたインストール版VS Code" loading="lazy" decoding="async" /></div><figcaption>index.htmlには、AIが返したHTML全体を貼り付けて保存します。</figcaption></figure><p><code>style.css</code>と<code>script.js</code>も、同じ操作でそれぞれ対応するコードへ貼り替えて保存します。AIが3ファイルに分けずに回答した場合は、「index.html、style.css、script.jsごとに、コード全体を出してください」と追加で頼んでください。</p><figure class="guide-figure" style="width: 900px;"><div class="web-guide-pointed" style="--pointer-x: 70.0000%; --pointer-y: 9.8462%;"><img src="/posts/ai-website-publish/screenshots/20261223-08-answer-script-js.png" width="900" height="650" alt="回答例のJavaScriptをscript.jsへ貼り替えたVS Code" loading="lazy" decoding="async" /></div><figcaption>script.jsにはJavaScriptを貼ります。3つとも同じファイルへ入れず、ファイル名を合わせて保存してください。</figcaption></figure><h3>ブラウザーを再読み込みする</h3><p>先ほど<code>index.html</code>を開いたブラウザーへ戻り、再読み込みします。名前・自己紹介・趣味が表示され、「ひとことメッセージ」を押してメッセージが出ることを確認してください。</p><figure class="guide-figure" style="width: 900px;"><div class="web-guide-pointed" style="--pointer-x: 25.5556%; --pointer-y: 88.6154%;"><img src="/posts/ai-website-publish/screenshots/20261223-09-profile-preview.png" width="900" height="650" alt="回答例の3ファイルを保存し、自己紹介ページへ変更できた実画面" loading="lazy" decoding="async" /></div><figcaption>回答例を使った場合の変更後の画面です。</figcaption></figure><p class="web-guide-check"><strong>完了の目印：</strong>変更した名前・自己紹介・趣味が表示され、ボタンも反応すれば、公開する準備ができています。</p><p class="web-guide-source"><a href="https://help.openai.com/en/articles/9125172-the-chatgpt-home-page" target="_blank" rel="noopener">OpenAI公式：ChatGPTの使い始め方</a></p></section>
+<section id="upload-files" class="guide-section" aria-labelledby="upload-files-title"><h2 id="upload-files-title">6. リポジトリを作り、3ファイルを保存する</h2><p>表示を確認できた3ファイルをGitHubへ保存します。GitHubでは、ファイルをまとめて置く場所を「リポジトリ」と呼びます。</p><h3 id="github-repository">公開用のリポジトリを作る</h3><ol><li>GitHubにログインした状態で、<a href="https://github.com/new" target="_blank" rel="noopener">New repository</a>を開きます。</li><li><strong>Owner</strong>が自分のアカウントになっていることを確認し、<strong>Repository name</strong>へ<code>my-profile-site</code>と入力します。</li><li>公開範囲を<strong>Public</strong>にし、<strong>Add README</strong>をオンにします。Publicにすると、リポジトリのコードも公開されます。</li></ol><figure class="guide-figure" style="width: 520px;"><div class="web-guide-pointed" style="--pointer-x: 59.6154%; --pointer-y: 52.6316%;"><img src="/posts/ai-website-publish/screenshots/20261223-10-new-repository.jpg" width="520" height="380" alt="新しいGitHubリポジトリの名前をmy-profile-siteと入力した画面" loading="lazy" decoding="async" /></div><figcaption>Repository nameへ名前を入力します。PublicとAdd READMEは、その下で設定します。</figcaption></figure><p>下へスクロールし、<strong>Create repository</strong>を押します。</p><figure class="guide-figure" style="width: 760px;"><div class="web-guide-pointed" style="--pointer-x: 86.8421%; --pointer-y: 78.0000%;"><img src="/posts/ai-website-publish/screenshots/20261223-11-create-repository.jpg" width="760" height="600" alt="Add READMEをオンにし、Create repositoryを押すGitHubの実画面" loading="lazy" decoding="async" /></div><figcaption>Create repositoryで作成します。</figcaption></figure><p class="web-guide-check"><strong>完了の目印：</strong>my-profile-siteの画面が開き、README.mdとAdd fileが見えれば、リポジトリを作成できています。</p><h3>3ファイルをアップロードする</h3><ol><li>ファイル一覧の右上の<strong>Add file → Upload files</strong>を選びます。画面の幅によって、Add fileが<strong>＋</strong>のアイコンで表示されることもあります。</li></ol><figure class="guide-figure" style="width: 914px;"><div class="web-guide-pointed" style="--pointer-x: 83.5886%; --pointer-y: 41.3636%;"><img src="/posts/ai-website-publish/screenshots/20261223-12-upload-menu.jpg" width="914" height="440" alt="リポジトリのAdd fileからUpload filesを開く実画面" loading="lazy" decoding="async" /></div><figcaption>Add fileからUpload filesを選びます。</figcaption></figure><ol start="2"><li><strong>choose your files</strong>を押します。</li><li>パソコン上の<code>my-profile-site</code>フォルダーを開き、<code>index.html</code>、<code>style.css</code>、<code>script.js</code>を選択します。WindowsはCtrl、Macは⌘を押しながら選ぶと、複数ファイルを選択できます。</li><li>ファイル選択画面の「開く」などの確定ボタンを押します。<strong>フォルダーそのものではなく、中の3ファイル</strong>を選んでください。</li></ol><figure class="guide-figure" style="width: 1214px;"><div class="web-guide-pointed" style="--pointer-x: 50.5766%; --pointer-y: 66.8571%;"><img src="/posts/ai-website-publish/screenshots/20261223-13-choose-files.jpg" width="1214" height="350" alt="GitHubのUpload filesでchoose your filesからファイルを選ぶ実画面" loading="lazy" decoding="async" /></div><figcaption>choose your filesから、編集・保存した3ファイルを選びます。</figcaption></figure><ol start="5"><li>3つのファイル名が表示されるまで待ちます。</li><li>変更内容の欄に<code>Add profile website</code>と入力します。</li><li><strong>Commit directly to the main branch</strong>を選び、<strong>Commit changes</strong>を押します。これがGitHubへの保存です。</li></ol><figure class="guide-figure" style="width: 1206px;"><div class="web-guide-pointed" style="--pointer-x: 11.7745%; --pointer-y: 89.6296%;"><img src="/posts/ai-website-publish/screenshots/20261223-14-commit-files.jpg" width="1206" height="540" alt="3ファイル名とmainへの保存を確認してCommit changesを押すGitHubの実画面" loading="lazy" decoding="async" /></div><figcaption>ファイル名を確認したら、Commit changesで保存します。</figcaption></figure><figure class="guide-figure" style="width: 914px;"><div class="web-guide-pointed" style="--pointer-x: 10.0656%; --pointer-y: 57.2727%;"><img src="/posts/ai-website-publish/screenshots/20261223-15-saved-files.jpg" width="914" height="440" alt="GitHubのリポジトリにREADME.mdと3ファイルが並んだ保存後の画面" loading="lazy" decoding="async" /></div><figcaption>README.mdに加えて、index.html・script.js・style.cssが同じ階層に並んでいれば保存できています。</figcaption></figure><p class="web-guide-check"><strong>完了の目印：</strong>リポジトリを開いたすぐの階層に、index.html・style.css・script.jsが並んでいれば完了です。</p><p class="web-guide-source"><a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository" target="_blank" rel="noopener">GitHub公式：ファイルの追加</a></p></section>
+<section id="publish-pages" class="guide-section" aria-labelledby="publish-pages-title"><h2 id="publish-pages-title">7. GitHub Pagesで公開し、URLを確認する</h2><p>GitHubへの保存ができたら、ブラウザーで見られるサイトとして公開します。</p><ol><li>リポジトリ上部の<strong>Settings</strong>を開きます。見えない場合は右側の<strong>More</strong>などのメニューも確認してください。</li><li>左側のメニューから<strong>Pages</strong>を開きます。</li><li><strong>Source</strong>を<strong>Deploy from a branch</strong>にします。すでにこの表示なら、そのままで構いません。</li><li><strong>Branch</strong>の<strong>None</strong>を開き、<strong>main</strong>を選びます。</li></ol><figure class="guide-figure" style="width: 900px;"><div class="web-guide-pointed" style="--pointer-x: 40.3333%; --pointer-y: 74.6667%;"><img src="/posts/ai-website-publish/screenshots/20261223-16-select-main.jpg" width="900" height="600" alt="GitHub PagesのBranchでmainを選択する実際の画面" loading="lazy" decoding="async" /></div><figcaption>Pagesで公開元のmainブランチを選びます。</figcaption></figure><ol start="5"><li>フォルダーが<strong>/(root)</strong>になっていることを確認します。リポジトリを開いたすぐの階層を公開する指定です。</li><li><strong>Save</strong>を押します。</li></ol><figure class="guide-figure" style="width: 930px;"><div class="web-guide-pointed" style="--pointer-x: 31.3978%; --pointer-y: 70.0000%;"><img src="/posts/ai-website-publish/screenshots/20261223-17-pages-save.jpg" width="930" height="260" alt="Deploy from a branch、main、rootを指定したGitHub Pagesの設定" loading="lazy" decoding="async" /></div><figcaption>Deploy from a branch・main・/(root)を確認してSaveを押します。画像は保存後の状態です。</figcaption></figure><h3>公開が完了するまで待つ</h3><p>Saveを押した直後は、まだ公開処理中の場合があります。少し待ってからPagesの画面を再読み込みしてください。公開URLと<strong>Visit site</strong>が表示されたら、そのリンクを開きます。</p><figure class="guide-figure" style="width: 930px;"><div class="web-guide-pointed" style="--pointer-x: 69.8925%; --pointer-y: 29.4118%;"><img src="/posts/ai-website-publish/screenshots/20261223-18-pages-live.jpg" width="930" height="510" alt="GitHub Pagesで公開URLとVisit siteが表示された完了画面" loading="lazy" decoding="async" /></div><figcaption>この公開URLが表示されてから、Visit siteを開きます。</figcaption></figure><p>今回のリポジトリ名なら、公開URLは<code>https://ユーザー名.github.io/my-profile-site/</code>という形です。<code>github.com</code>で始まるコードの保存画面と、公開サイトのURLを取り違えないようにしてください。</p><figure class="guide-figure" style="width: 790px;"><div class="web-guide-pointed" style="--pointer-x: 21.5190%; --pointer-y: 82.2581%;"><img src="/posts/ai-website-publish/screenshots/20261223-19-published-site.jpg" width="790" height="620" alt="GitHub Pagesで実際に公開した自己紹介ページ" loading="lazy" decoding="async" /></div><figcaption>公開したURLから開いた完成画面です。</figcaption></figure><p>スマホでも公開URLを開き、文字やボタンが読めるか確認してみましょう。このURLを送れば、他の人にもサイトを見てもらえます。</p><p class="web-guide-check"><strong>完了の目印：</strong>公開URLで自己紹介ページが開き、ボタンも動けば完成です。ここまでで初回公開に必要な作業は完了しています。</p><h3>うまく表示されないとき</h3><ul><li><strong>404が出る：</strong>まず公開処理が終わっているかを確認します。まだ公開URLが出ない場合は、リポジトリのActionsで公開処理の状況を確認してください。あわせて、mainの一番上の階層に、すべて小文字の<code>index.html</code>があるか見直します。</li><li><strong>見た目が変わらない：</strong><code>style.css</code>を保存・アップロードしたか、HTMLの<code>href="style.css"</code>と名前が一致しているかを確認します。</li><li><strong>ボタンが動かない：</strong><code>script.js</code>も同じ階層にあるか確認します。AIで編集した場合は、3ファイルとも対応するコードへ貼り替えたかを見直してください。</li></ul>
+<p class="web-guide-source"><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener">GitHub公式：公開元の設定</a> / <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">GitHub公式：サイトの作成と表示</a></p></section>
+<section id="update-site" class="guide-section" aria-labelledby="update-site-title"><h2 id="update-site-title">8. 公開後に内容を更新する</h2><p>公開したあとも、パソコン上の同じ3ファイルを編集して更新できます。</p><ol><li>VS Codeで<code>my-profile-site</code>フォルダーを開き、文章や色を変更して保存します。AIへ追加の変更を頼むときは、現在の3ファイルを渡してください。</li><li>パソコン上の<code>index.html</code>をブラウザーで開き、再読み込みして変更を確認します。</li><li>6章と同じ<strong>Add file → Upload files</strong>から、変更したファイルを同じ名前でアップロードします。フォルダー名やファイル名を変えて新しく作る必要はありません。</li><li>変更内容を入力して<strong>Commit changes</strong>で保存し、公開処理が終わってから公開サイトを再読み込みします。</li></ol><p class="web-guide-check"><strong>完了の目印：</strong>GitHub上のファイルと公開サイトの両方に、変更した内容が反映されれば更新完了です。</p></section>
+<section id="extra-guide" class="guide-section" aria-labelledby="extra-guide-title"><h2 id="extra-guide-title">9. 公開後の発展編</h2><p>ここからは、初回公開ができた方向けの補足です。必要な項目だけ開いて読んでください。</p><details class="web-guide-extra" id="vscode-github"><summary><h3>VS CodeとGitHubを接続し、直接更新する方法</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="web-guide-extra-body">
 <p>更新するたびにファイルをアップロードする代わりに、VS Codeから直接GitHubへ変更を送ることもできます。ここからは、上の手順で3ファイルをアップロードしたあと、インストール版のVS Codeで更新を続けたい方向けの設定です。</p>
 <p><strong>Git</strong>はファイルの変更履歴を管理するソフト、<strong>GitHub</strong>はその履歴やファイルをインターネット上に置くサービスです。VS CodeにはGitを操作する機能がありますが、パソコン側にもGitのインストールが必要です。</p>
 <h4>1. Gitをインストールし、使えるか確認する</h4>
@@ -221,17 +294,17 @@ button {
 </div>
 <p>「gitが見つからない」「認識されません」と出る場合は、Gitのインストールが完了しているか確認し、VS Codeとターミナルを開き直してください。</p>
 <h4>2. GitHubのリポジトリをパソコンへ取得する</h4>
-<p>GitHub上のファイルと履歴をパソコンへ取得する操作を<strong>clone（クローン）</strong>と呼びます。GitHubで自分の<code>my-first-website</code>を開き、<strong>Code → Local → HTTPS</strong>からリポジトリのURLを確認します。</p>
+<p>GitHub上のファイルと履歴をパソコンへ取得する操作を<strong>clone（クローン）</strong>と呼びます。GitHubで自分の<code>my-profile-site</code>を開き、<strong>Code → Local → HTTPS</strong>からリポジトリのURLを確認します。</p>
 <ol>
-  <li>パソコンに、新しい空のフォルダー<code>github-work</code>を作り、VS Codeの<strong>File → Open Folder</strong>で開きます。先ほど作成した<code>my-first-website</code>とは別の場所に作ってください。</li>
+  <li>パソコンに、新しい空のフォルダー<code>github-work</code>を作り、VS Codeの<strong>File → Open Folder</strong>で開きます。先ほど作成した<code>my-profile-site</code>とは別の場所に作ってください。</li>
   <li><strong>Terminal → New Terminal</strong>を開き、下の<code>YOUR_USERNAME</code>を自分のGitHubユーザー名に置き換えてから、1行ずつ実行します。</li>
 </ol>
 <div class="guide-code-panel">
   <div class="guide-code-tools"><span>リポジトリの取得</span><button class="guide-code-copy" type="button" data-copy-source="source-git-clone" data-copy-label="リポジトリの取得コマンド" aria-label="リポジトリの取得コマンドをコピー" title="リポジトリの取得コマンドをコピー" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div>
-  <pre tabindex="0" aria-label="リポジトリの取得コマンド" data-no-translate><code id="source-git-clone">git clone https://github.com/YOUR_USERNAME/my-first-website.git
-cd my-first-website</code></pre>
+  <pre tabindex="0" aria-label="リポジトリの取得コマンド" data-no-translate><code id="source-git-clone">git clone https://github.com/YOUR_USERNAME/my-profile-site.git
+cd my-profile-site</code></pre>
 </div>
-<p><code>git clone</code>で取得すると、GitHubへの接続先も<code>origin</code>という名前で登録されます。続いて<strong>File → Open Folder</strong>から、今できた<code>github-work/my-first-website</code>を開き直してください。以降は、このフォルダー内の3ファイルを編集します。</p>
+<p><code>git clone</code>で取得すると、GitHubへの接続先も<code>origin</code>という名前で登録されます。続いて<strong>File → Open Folder</strong>から、今できた<code>github-work/my-profile-site</code>を開き直してください。以降は、このフォルダー内の3ファイルを編集します。</p>
 <h4>3. 変更履歴に載せる名前とメールアドレスを設定する</h4>
 <p>開き直したフォルダーで新しいターミナルを開き、下の2か所を自分の情報に置き換えて実行します。これはGitHubへのログインではなく、変更履歴に記録する作成者情報の設定です。</p>
 <ul>
@@ -246,7 +319,7 @@ git config user.email "YOUR_EMAIL"</code></pre>
 <p>この書き方では、今開いているリポジトリに設定が保存されます。設定した名前とメールアドレスは、GitHubへ送る変更履歴にも含まれます。</p>
 <h4>4. VS Codeから変更を保存し、GitHubへ送る</h4>
 <ol>
-  <li>取得した<code>index.html</code>の「私のウェブサイト」などを編集し、ファイルを保存します。</li>
+  <li>取得した<code>index.html</code>の名前や自己紹介などを編集し、ファイルを保存します。</li>
   <li>左側の<strong>Source Control（ソース管理）</strong>を開きます。変更したファイルの横の<strong>＋（Stage Changes）</strong>を押し、送る内容を選びます。</li>
   <li>メッセージ欄に<code>Update website</code>などの変更内容を入力し、<strong>Commit（コミット）</strong>を押します。ここでは、まだパソコン内に履歴を保存した段階です。</li>
   <li>Source Controlの<strong>… → Push（プッシュ）</strong>を選びます。GitHubへのサインインを求められたら、ブラウザーで自分のGitHubアカウントにログインし、VS Codeの認証画面の案内に沿って接続を許可してからVS Codeへ戻ります。</li>
@@ -254,30 +327,11 @@ git config user.email "YOUR_EMAIL"</code></pre>
 </ol>
 <p>次の更新からは、<strong>編集・保存 → ＋ → Commit → Push</strong>で送れます。GitHub Pagesの設定後であれば、その変更がウェブサイトにも反映されます。GitHubとの基本的な接続や送信には、追加の拡張機能は必要ありません。</p>
 <p class="web-guide-source"><a href="https://code.visualstudio.com/docs/sourcecontrol/github" target="_blank" rel="noopener">VS Code公式：GitHubとの接続</a> / <a href="https://code.visualstudio.com/docs/sourcecontrol/quickstart" target="_blank" rel="noopener">VS Code公式：変更の保存と送信</a> / <a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address" target="_blank" rel="noopener">GitHub公式：変更履歴のメールアドレス</a></p>
-</section><section id="publish-pages" class="guide-section" aria-labelledby="publish-pages-title"><h2 id="publish-pages-title">7. GitHub Pagesで公開する</h2>
-
-<p>ファイルを保存したら、同じリポジトリの<strong>Settings</strong>を開きます。見つからない場合は、右上の<strong>More</strong>の中も確認してください。</p>
-<figure class="guide-figure" style="width: 798px;"><div class="web-guide-pointed" style="--pointer-x: 78.5714%; --pointer-y: 21.6553%;"><img src="/posts/ai-website-publish/screenshots/08-settings-menu.jpg" width="798" height="882" alt="GitHubのMoreメニュー内にあるSettingsの実際の画面" loading="lazy" decoding="async" /></div><figcaption>Settingsが表に出ていない場合は、Moreから開けます。</figcaption></figure>
-<ol>
-  <li>Settingsの左側のメニューから<strong>Pages</strong>を開きます。</li>
-  <li><strong>Source</strong>を<strong>Deploy from a branch</strong>にします。</li>
-  <li><strong>Branch</strong>で<strong>main</strong>を選び、フォルダーを<strong>/(root)</strong>にして<strong>Save</strong>を押します。</li>
-  <li>少し待ってPagesの画面を再読み込みし、公開URLと<strong>Visit site</strong>が表示されたら、そのリンクを開きます。</li>
-</ol>
-<figure class="guide-figure" style="width: 798px;"><div class="web-guide-pointed" style="--pointer-x: 41.7293%; --pointer-y: 68.1406%;"><img src="/posts/ai-website-publish/screenshots/09-pages-settings.jpg" width="798" height="882" alt="GitHub PagesのBranch選択でmainを選ぶ実際の画面" loading="lazy" decoding="async" /></div><figcaption>Branchでmainを選ぶと、公開するフォルダーも指定できます。今回は/(root)を選びます。</figcaption></figure><figure class="guide-figure" style="width: 798px;"><div class="web-guide-pointed" style="--pointer-x: 43.1078%; --pointer-y: 37.6417%;"><img src="/posts/ai-website-publish/screenshots/10-pages-live.jpg" width="798" height="882" alt="GitHub Pagesの公開URLとVisit siteが表示された実際の画面" loading="lazy" decoding="async" /></div><figcaption>公開が完了すると、PagesにサイトのURLが表示されます。</figcaption></figure>
-<p>今回の名前で作った場合、URLは<code>https://ユーザー名.github.io/my-first-website/</code>という形になります。これを誰かに送れば、自分のパソコンの外からもサイトを見てもらえます。</p>
-<figure class="guide-figure" style="width: 1280px;"><div class="web-guide-pointed" style="--pointer-x: 50.0000%; --pointer-y: 38.6111%;"><img src="/posts/ai-website-publish/screenshots/11-website.jpg" width="1280" height="720" alt="テンプレートをGitHub Pagesで公開した実際のウェブサイト" loading="lazy" decoding="async" /></div><figcaption>公開したテンプレートの実画面。ボタンを押すとメッセージが表示されます。</figcaption></figure>
-<a class="web-guide-demo-link" href="https://31916.github.io/my-first-website/" target="_blank" rel="noopener"><span>テンプレートの完成例を開く</span><svg class="link-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg></a>
-<h3>公開後に内容を直すとき</h3>
-<p>VS Codeで編集して保存し、ブラウザーで表示を確認してから、変更したファイルを同じリポジトリへアップロードします。Commit changesで保存すると、GitHub Pagesにも変更が反映されます。</p>
-<h3>うまく表示されないとき</h3>
-<ul>
-  <li><strong>404が出る：</strong>公開処理が終わったかをActionsで確認し、<code>index.html</code>がmainブランチの一番上の階層にあるか見直します。</li>
-  <li><strong>色や配置が変わらない：</strong><code>style.css</code>の名前と、HTML内の<code>href="style.css"</code>が一致しているか確認します。</li>
-  <li><strong>ボタンが反応しない：</strong><code>script.js</code>が同じ階層にあり、HTMLから読み込まれているか確認します。</li>
-</ul>
-<p class="web-guide-source"><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener">GitHub公式：公開元の設定</a> / <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">GitHub公式：サイトの作成と表示</a></p>
-</section><section id="limits-and-domain" class="guide-section" aria-labelledby="limits-and-domain-title"><h2 id="limits-and-domain-title">8. この方法の欠点と独自ドメイン</h2>
+</div></details><details class="web-guide-extra" id="one-html-file"><summary><h3>HTMLを1ファイルにまとめたい場合</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="web-guide-extra-body">
+<p>CSSはHTMLの<code>&lt;head&gt;</code>内に<code>&lt;style&gt;</code>タグで、JavaScriptは<code>&lt;/body&gt;</code>の直前に<code>&lt;script&gt;</code>タグで書けます。つまり、今回の内容は<strong>1つのHTMLファイルにまとめることもできます</strong>。</p>
+<p>この記事では、見た目や動きを直す場所が分かりやすいよう、3ファイルに分けています。1ファイルで作りたい場合は、AIにも「CSSとJavaScriptを含む1つのHTMLファイルにまとめて」と伝えれば大丈夫です。</p>
+</div></details></section>
+<section id="limits-and-domain" class="guide-section" aria-labelledby="limits-and-domain-title"><h2 id="limits-and-domain-title">10. この方法の欠点と独自ドメイン</h2>
 
 <p>AIとテンプレートを使うと、初めてでもウェブサイトを公開するところまで進めやすくなります。一方で、公開したあとの確認や更新も必要です。会社などの公式サイトとして使う場合は、次の点も踏まえて公開方法を選んでください。</p>
 <h3>この方法の欠点・向いていないこと</h3>
@@ -303,7 +357,8 @@ git config user.email "YOUR_EMAIL"</code></pre>
 </ol>
 <p>独自ドメインには継続的な更新費用がかかります。また、ドメインを購入してもGitHub Pagesの機能や利用条件は変わりません。公式サイトでは、必要な機能や運用条件に合う公開先もあわせて選びましょう。</p>
 <p class="web-guide-source"><a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages" target="_blank" rel="noopener">GitHub公式：ドメイン所有の確認</a> / <a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site" target="_blank" rel="noopener">GitHub公式：独自ドメインの設定</a> / <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https" target="_blank" rel="noopener">GitHub公式：HTTPSの設定</a></p>
-</section><section id="examples" class="guide-section" aria-labelledby="examples-title"><h2 id="examples-title">9. この方法をお伝えしたお二人のサイト</h2>
+</section>
+<section id="examples" class="guide-section" aria-labelledby="examples-title"><h2 id="examples-title">11. この方法をお伝えしたお二人のサイト</h2>
 
 <p>この記事を書くにあたり、プログラミング未経験のお二人に、この方法をお伝えしました。一人は72歳のエンジニアになる方、もう一人は私の文系の後輩です。</p>
 <p>お二人のサイトがこちらです。まず自分のページを公開して、そこから少しずつ自分らしく整えていくときの参考になれば嬉しいです。</p>
