@@ -34,6 +34,6 @@
   .guide-article .guide-table :is(th, td) { display: table-cell; padding: .75rem .5rem; border-bottom: 1px solid var(--line); }
   .guide-article .guide-table th:first-child { width: 1%; min-width: 5rem; white-space: nowrap; }
   .web-guide-example-links { grid-template-columns: minmax(0, 1fr); }
-  .article-title-row { font-size: clamp(1.375rem, 6.6vw, 1.75rem); }
+  .article-title-row { font-size: clamp(1.125rem, 5.8vw, 1.5rem); }
   .guide-drawer .guide-toc a { font-size: .875rem; gap: .5rem; }
 }
