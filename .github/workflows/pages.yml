@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "8,23,38,53 * * * *"
 
 permissions:
   contents: read
@@ -13,7 +15,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  tarot:
+    runs-on: ubuntu-latest
+    outputs:
+      revision: ${{ steps.release.outputs.revision }}
+      publish: ${{ steps.release.outputs.publish }}
+    steps:
+      - name: Check the tarot release in production
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          revision=$(gh api repos/31916/URANUS_TAROT/commits/main --jq .sha)
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          publish=true
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            deployed=$(curl -fsS --retry 2 "https://portfolio-31916.pages.dev/URANUS_TAROT/release.txt?check=$GITHUB_RUN_ID") || deployed=""
+            if [[ "$revision" == "$deployed" ]]; then publish=false; fi
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
   build:
+    needs: tarot
+    if: needs.tarot.outputs.publish == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -66,7 +89,7 @@ jobs:
         with:
           path: ${{ runner.temp }}/site
   deploy:
-    needs: build
+    needs: [build, tarot]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -92,6 +115,19 @@ jobs:
           mkdir "$RUNNER_TEMP/verified-site"
           tar -xf "$RUNNER_TEMP/pages-artifact/artifact.tar" -C "$RUNNER_TEMP/verified-site"
           python3 tools/prepare-cloudflare-pages.py "$RUNNER_TEMP/verified-site" "$RUNNER_TEMP/cloudflare-pages" "$GITHUB_SHA"
+      - uses: actions/checkout@v7
+        with:
+          repository: 31916/URANUS_TAROT
+          ref: ${{ needs.tarot.outputs.revision }}
+          path: tarot-release
+          persist-credentials: false
+      - name: Include the matching tarot page and static files
+        env:
+          TAROT_REVISION: ${{ needs.tarot.outputs.revision }}
+        run: |
+          cp -R tarot-release/docs "$RUNNER_TEMP/cloudflare-pages/URANUS_TAROT"
+          printf '%s\n' "$TAROT_REVISION" > "$RUNNER_TEMP/cloudflare-pages/URANUS_TAROT/release.txt"
+          printf '\n/URANUS_TAROT/*\n  X-Tarot-Delivery: pages-static\n' >> "$RUNNER_TEMP/cloudflare-pages/_headers"
       - name: Deploy Cloudflare Pages
         env:
           CLOUDFLARE_ACCOUNT_ID: fbbebdaf68276fbef88380b98f1ec6bc
