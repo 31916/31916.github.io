@@ -54,7 +54,7 @@ class Metadata(HTMLParser):
 
 
 class ArticleMetadataTest(unittest.TestCase):
-    def test_listing_and_article_use_the_same_share_title_url_and_thumbnail(self):
+    def test_listing_and_article_use_the_same_share_title_and_url(self):
         cards = Metadata(BUILDER["render_post_list"](BUILDER["load_projects"]()))
         sources = {canonical: filename for filename, canonical in ARTICLES.items()}
         self.assertTrue(cards.share_buttons)
@@ -66,8 +66,6 @@ class ArticleMetadataTest(unittest.TestCase):
                 for attribute, meta in (
                     ("data-share-title", "og:title"),
                     ("data-share-url", "og:url"),
-                    ("data-share-image", "og:image"),
-                    ("data-share-image-alt", "og:image:alt"),
                 ):
                     self.assertEqual(button[attribute], page.tags[meta])
 

@@ -422,7 +422,7 @@ def render_project_filters(settings):
 
 
 def render_project_card(project, category, label):
-    """One card layout for every work and post: image, caption, arrow, description."""
+    """One card layout, with link arrows reserved for works."""
     is_post = bool(post_topics(project))
     target = '' if is_post else ' target="_blank" rel="noopener"'
     image_class = "project-image"
@@ -435,6 +435,7 @@ def render_project_card(project, category, label):
     language_attribute = ''
     content_attributes = ''
     language_note = ''
+    arrow = '' if is_post else '      <svg class="link-arrow project-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg>\n'
     if is_post:
         card_class += ' post-card'
         if project.get('language'):
@@ -443,18 +444,9 @@ def render_project_card(project, category, label):
             content_attributes = ' data-no-translate lang="ja"'
             language_note = '<p class="post-language-note">日本語のみの記事です</p>'
         opening, closing = '<div class="project-link">', '</div>'
-        image = project['image']
-        image_source = image['src']
-        raster = Path(image_source).with_suffix('.png').as_posix()
-        if image_source.endswith('.svg') and (ROOT / raster.lstrip('/')).is_file():
-            image_source = raster
-        if image.get('version'):
-            image_source += '?v=' + image['version']
         sharing = {
             'data-share-title': project['title'],
             'data-share-url': urljoin('https://31916.ch/', project['href']),
-            'data-share-image': urljoin('https://31916.ch/', image_source),
-            'data-share-image-alt': image['alt'],
         }
         attributes = ' '.join(f'{key}="{escape(value, quote=True)}"' for key, value in sharing.items())
         title = (
@@ -474,7 +466,7 @@ def render_project_card(project, category, label):
         f'        <p class="project-type">{escape(label)} <span>{escape(project["tech"])}</span></p>\n'
         f'        {title}\n'
         '      </div>\n'
-        '      <svg class="link-arrow project-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg>\n'
+        f'{arrow}'
         '    </div>\n'
         f'    <p class="project-description"{content_attributes}>{escape(project["description"])}</p>\n'
         f'  {closing}\n'

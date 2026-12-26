@@ -10,10 +10,8 @@
 .web-guide-example-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
 .web-guide-example-links a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem; border-block: 1px solid var(--line); font-weight: 600; text-decoration: none; }
 .web-guide-example-links a:hover { color: var(--accent); }
-.web-guide-example-links svg { width: 1.5rem; height: 1.5rem; flex: none; }
 .web-guide-one-file { margin-top: 1.5rem; }
 .web-guide-demo-link { display: inline-flex; align-items: center; gap: .625rem; margin-top: 1rem; font-weight: 600; text-underline-offset: .2em; }
-.web-guide-demo-link svg { width: 1.5rem; height: 1.5rem; flex: none; }
 .web-guide-intro-note { margin-top: 1rem; }
 .web-guide-title-word { white-space: nowrap; }
 .guide-article .web-guide-check { margin-block: 1.25rem; padding: .875rem 1rem; border-left: 3px solid var(--accent); background: rgb(229 211 175 / 20%); }

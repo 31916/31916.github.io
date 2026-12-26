@@ -31,12 +31,12 @@
     <link rel="stylesheet" href="/css/styles.css?v=20261212-search-perf" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
     <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261208-table-labels" />
-    <link rel="stylesheet" href="/css/article-share.css?v=article-link-share-v2" />
-    <link rel="stylesheet" href="/posts/ai-website-publish/style.css?v=20261223-beginner-flow" />
+    <link rel="stylesheet" href="/css/article-share.css?v=20261226-link-only" />
+    <link rel="stylesheet" href="/posts/ai-website-publish/style.css?v=20261226-post-links" />
     <link rel="stylesheet" href="/css/footer.css?v=20261223-privacy" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
     <link rel="stylesheet" href="/css/layout.css?v=20261207-composition" />
-    <script type="module" src="/js/article-share.mjs?v=article-link-share-v2"></script>
+    <script type="module" src="/js/article-share.mjs?v=20261226-link-only"></script>
     <script src="/js/scripts.js?v=20261212-search-perf" defer></script>
     <script src="/js/article-navigation.js?v=20261205-reading-navigation-v2" defer></script>
     <script src="/posts/ai-website-publish/article.js?v=20261223-guide" defer></script>
@@ -66,7 +66,7 @@
             <a class="guide-back-link guide-sidebar-back" href="/posts/" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>投稿一覧へ</span></a>
             <nav class="guide-toc" aria-label="この記事の目次"><details class="guide-contents" open><summary><span>目次</span><span class="guide-contents-toggle" data-contents-label>閉じる</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li><a href="#overview">完成例と準備</a></li><li><a href="#github-account">GitHubに登録</a></li><li><a href="#vscode-install">VS Codeの準備</a></li><li><a href="#create-files">3ファイルを作る</a></li><li><a href="#ask-ai">AIで自己紹介を作る</a></li><li><a href="#upload-files">GitHubへ保存する</a></li><li><a href="#publish-pages">GitHub Pagesで公開</a></li><li><a href="#update-site">公開後の更新</a></li><li><a href="#extra-guide">公開後の発展編</a></li><li><a href="#limits-and-domain">欠点と独自ドメイン</a></li><li><a href="#examples">お二人の制作例</a></li></ol></details></nav></aside><div class="guide-article">
 <section id="overview" class="guide-section" aria-labelledby="overview-title"><h2 id="overview-title">1. 完成例と、準備するもの</h2><p>この記事では、名前・自己紹介・趣味と、押すとメッセージが出るボタンを持つページを作り、インターネットに公開します。まずは完成例を見てみてください。名前や文章は、あとから自分の内容へ変更できます。</p><p><strong>この完成例と同じサイトを作るには、5章の<a href="#example-code">「完成例を再現する3ファイルのコード（回答例）」</a>を使います。</strong>掲載した<code>index.html</code>、<code>style.css</code>、<code>script.js</code>を、3つともそのまま貼り替えてください。AIへの依頼を自分で試す場合は、回答によって文章や見た目が変わります。</p>
-<a class="web-guide-demo-link" href="https://31916.github.io/my-profile-site/" target="_blank" rel="noopener"><span>今回作る自己紹介サイトを開く</span><svg class="link-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg></a><figure class="guide-figure" style="width: 900px;"><div class="web-guide-pointed" style="--pointer-x: 32.2222%; --pointer-y: 84.6154%;"><img src="/posts/ai-website-publish/screenshots/20261223-09-profile-preview.png" width="900" height="650" alt="青い背景と白いカードに名前・自己紹介・趣味を表示した完成例" loading="lazy" decoding="async" /></div><figcaption>この自己紹介ページを作成し、自分のURLで公開するところまで進めます。</figcaption></figure>
+<a class="web-guide-demo-link" href="https://31916.github.io/my-profile-site/" target="_blank" rel="noopener"><span>今回作る自己紹介サイトを開く</span></a><figure class="guide-figure" style="width: 900px;"><div class="web-guide-pointed" style="--pointer-x: 32.2222%; --pointer-y: 84.6154%;"><img src="/posts/ai-website-publish/screenshots/20261223-09-profile-preview.png" width="900" height="650" alt="青い背景と白いカードに名前・自己紹介・趣味を表示した完成例" loading="lazy" decoding="async" /></div><figcaption>この自己紹介ページを作成し、自分のURLで公開するところまで進めます。</figcaption></figure>
 <h3>準備するもの</h3><ul><li>WindowsまたはMacなどのパソコンと、インターネット接続</li><li>GitHubの登録に使うメールアドレス</li><li>ChromeやSafariなどのブラウザー</li><li>文章で相談できるAIのチャット画面。この記事では<a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>の入力画面を例にします。ログインを求められた場合は、画面の案内に沿って準備してください。</li></ul>
 <p>進め方は、<strong>テンプレートを表示 → AIで編集 → GitHubへ保存 → GitHub Pagesで公開</strong>です。初回公開までの手順では、GitのインストールやVS Code内でのGitHubへのサインインは必要ありません。Git連携は、公開できたあとの発展編で説明します。</p><p class="web-guide-check"><strong>完了の目印：</strong>完成例が開けて、これから作るページのイメージが確認できれば、次へ進めます。</p></section>
 <section id="github-account" class="guide-section" aria-labelledby="github-account-title"><h2 id="github-account-title">2. GitHubに登録する</h2><p>GitHubは、ウェブサイトのファイルをインターネット上に保存する場所として使います。</p><ol><li><a href="https://github.com/signup" target="_blank" rel="noopener">GitHubの登録画面</a>を開きます。</li><li>メールアドレス、パスワード、ユーザー名などを、画面の案内に沿って入力します。</li><li>届いたメールでメールアドレスを確認し、登録を完了します。すでにアカウントがある場合はログインしてください。</li></ol>
@@ -363,8 +363,8 @@ git config user.email "YOUR_EMAIL"</code></pre>
 <p>この記事を書くにあたり、プログラミング未経験のお二人に、この方法をお伝えしました。一人は72歳のエンジニアになる方、もう一人は私の文系の後輩です。</p>
 <p>お二人のサイトがこちらです。まず自分のページを公開して、そこから少しずつ自分らしく整えていくときの参考になれば嬉しいです。</p>
 <div class="web-guide-example-links">
-  <a href="https://michikolaste-hue.github.io/portfolio/" target="_blank" rel="noopener"><span>72歳のエンジニアになる方：ポートフォリオ</span><svg class="link-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg></a>
-  <a href="https://kondo1207.github.io/about-me/" target="_blank" rel="noopener"><span>文系の後輩：ABOUT ME</span><svg class="link-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg></a>
+  <a href="https://michikolaste-hue.github.io/portfolio/" target="_blank" rel="noopener"><span>72歳のエンジニアになる方：ポートフォリオ</span></a>
+  <a href="https://kondo1207.github.io/about-me/" target="_blank" rel="noopener"><span>文系の後輩：ABOUT ME</span></a>
 </div>
 </section>
             <p id="code-copy-status" class="sr-only" role="status" aria-live="polite"></p>

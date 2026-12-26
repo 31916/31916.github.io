@@ -77,9 +77,14 @@ class PostTopicsTest(unittest.TestCase):
             self.assertEqual(link_depth, 0)
             self.assertEqual(button["data-share-title"], post["title"])
             self.assertEqual(button["data-share-url"], "https://31916.ch" + post["href"])
-            self.assertIn(".png?v=", button["data-share-image"])
+            self.assertNotIn("data-share-image", button)
             self.assertEqual(button["type"], "button")
         self.assertEqual(Cards(BUILDER["render_project_catalog"](settings)).shares, [])
+
+    def test_posts_have_no_diagonal_link_arrows_while_work_cards_keep_theirs(self):
+        settings = BUILDER["load_projects"]()
+        self.assertNotIn("link-arrow.svg", BUILDER["render_post_list"](settings))
+        self.assertIn("link-arrow.svg", BUILDER["render_project_catalog"](settings))
 
     def test_japanese_only_posts_include_a_notice_without_changing_their_links(self):
         settings = BUILDER["load_projects"]()
