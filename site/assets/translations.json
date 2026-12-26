@@ -177,7 +177,9 @@
     "Googleによるパートナーサイトの情報利用": "How Google uses information from partner sites",
     "もご覧ください。": "provides further information.",
     "お問い合わせ情報": "Enquiry information",
-    "メールなどで提供された情報は、お問い合わせへの対応に使用します。": "Information you provide by email or other means is used to respond to your enquiry."
+    "メールなどで提供された情報は、お問い合わせへの対応に使用します。": "Information you provide by email or other means is used to respond to your enquiry.",
+    "更新日：2026年12月26日": "Last updated: 26 December 2026",
+    "Google アナリティクス 4も使用し、閲覧ページ、アクセス元、端末やブラウザーの種類、閲覧日時などをGoogleへ送信して集計します。アクセス解析用Cookieを使用しますが、広告向けの機能は使用しません。同意が必要な地域では、許可を得るまでGoogleの計測を開始しません。「Cookie設定」から許可・拒否を変更できます。ブラウザーの追跡拒否設定を尊重し、管理者本人と確認できた閲覧は送信しません。": "We also use Google Analytics 4 to send Google data such as pages viewed, referral sources, device and browser types, and visit times for analytics. Analytics cookies are used, but advertising features are disabled. Where consent is required, Google measurement starts only after permission is given. You can change your choice through “Cookie settings”. Browser privacy preferences are respected, and visits identified as the site owner are not sent to Google."
   },
   "de": {
     "天王星の占い室": "Uranus-Tarot",
@@ -354,6 +356,8 @@
     "Googleによるパートナーサイトの情報利用": "Wie Google Informationen von Partner-Websites verwendet",
     "もご覧ください。": "enthält weitere Informationen.",
     "お問い合わせ情報": "Informationen aus Anfragen",
-    "メールなどで提供された情報は、お問い合わせへの対応に使用します。": "Informationen, die Sie per E-Mail oder auf anderem Wege übermitteln, verwenden wir zur Bearbeitung Ihrer Anfrage."
+    "メールなどで提供された情報は、お問い合わせへの対応に使用します。": "Informationen, die Sie per E-Mail oder auf anderem Wege übermitteln, verwenden wir zur Bearbeitung Ihrer Anfrage.",
+    "更新日：2026年12月26日": "Stand: 26. Dezember 2026",
+    "Google アナリティクス 4も使用し、閲覧ページ、アクセス元、端末やブラウザーの種類、閲覧日時などをGoogleへ送信して集計します。アクセス解析用Cookieを使用しますが、広告向けの機能は使用しません。同意が必要な地域では、許可を得るまでGoogleの計測を開始しません。「Cookie設定」から許可・拒否を変更できます。ブラウザーの追跡拒否設定を尊重し、管理者本人と確認できた閲覧は送信しません。": "Wir verwenden außerdem Google Analytics 4. Dabei werden unter anderem aufgerufene Seiten, Verweisquellen, Geräte- und Browsertypen sowie Zugriffszeiten zur Analyse an Google übermittelt. Es werden Analyse-Cookies verwendet; Werbefunktionen sind deaktiviert. Wo eine Einwilligung erforderlich ist, beginnt die Google-Messung erst nach Ihrer Zustimmung. Unter „Cookie-Einstellungen“ können Sie Ihre Auswahl ändern. Datenschutzeinstellungen des Browsers werden berücksichtigt. Als Websitebetreiber erkannte Besuche werden nicht an Google übermittelt."
   }
 }
