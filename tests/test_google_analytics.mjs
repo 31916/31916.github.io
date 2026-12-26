@@ -35,6 +35,10 @@ test('Google waits for server-side owner verification, loads once, and never rec
   assert.equal(config[2].page_location, 'https://31916.ch/projects/');
   assert.equal(config[2].page_referrer, 'https://example.com/');
   assert.equal(config[2].allow_google_signals, false); assert.equal(config[2].allow_ad_personalization_signals, false);
+  const commands = page.commands(), defaults = commands.findIndex(command => command[0] === 'set' && command[1]?.page_location);
+  assert.ok(defaults < commands.findIndex(command => command[0] === 'js'));
+  assert.equal(commands[defaults][1].page_location, 'https://31916.ch/projects/');
+  assert.equal(commands[defaults][1].send_page_view, false);
   assert.equal(page.commands().filter(command => command[1] === 'page_view').length, 1);
   page.emit('visibilitychange'); await page.flush(); assert.equal(page.tags().length, 1);
   assert.ok(!JSON.stringify(page.commands()).includes('private@example.com'));
