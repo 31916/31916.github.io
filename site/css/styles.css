@@ -108,6 +108,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .project-type > span { display: inline-block; margin-left: .75rem; font-size: .8125rem; }
 .project-caption h2 { margin-top: .5rem; font-size: 1.25rem; font-weight: 500; line-height: 1.65; overflow-wrap: anywhere; }
 .project-description { margin-top: .625rem; color: var(--muted); font-size: 1rem; line-height: 1.9; white-space: pre-line; }
+.post-updated { margin-top: .625rem; color: var(--muted); font-size: .8125rem; line-height: 1.8; }
 .link-arrow { inline-size: .9em; block-size: .9em; flex: none; vertical-align: -.1em; }
 .project-arrow { font-size: 1.375rem; margin-top: 1.9rem; transition: transform .2s; }
 .project-link:hover .project-arrow { transform: translate(.125rem, -.125rem); }

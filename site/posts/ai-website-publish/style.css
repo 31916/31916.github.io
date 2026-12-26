@@ -7,9 +7,7 @@
 .web-guide-pointed::after { content: ""; position: absolute; left: var(--pointer-x); top: var(--pointer-y); width: clamp(24px, 6%, 52px); aspect-ratio: 1; background: url("/assets/cursors/hand-64.png?v=20261209-outlined") center / contain no-repeat; transform: translate(-50%, -9.375%); pointer-events: none; }
 .web-guide-source { margin-top: 1rem; font-size: .875rem; }
 .web-guide-file-list { padding: 1rem 1.25rem; border: 1px solid var(--line); font-family: Consolas, "Liberation Mono", monospace; white-space: pre; overflow: auto; line-height: 1.8; }
-.web-guide-example-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-.web-guide-example-links a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem; border-block: 1px solid var(--line); font-weight: 600; text-decoration: none; }
-.web-guide-example-links a:hover { color: var(--accent); }
+.web-guide-example-link { font-size: 1.25rem; }
 .web-guide-one-file { margin-top: 1.5rem; }
 .web-guide-demo-link { display: inline-flex; align-items: center; gap: .625rem; margin-top: 1rem; font-weight: 600; text-underline-offset: .2em; }
 .web-guide-intro-note { margin-top: 1rem; }
@@ -31,7 +29,6 @@
   .guide-article .guide-table tr { display: table-row; padding: 0; border: 0; }
   .guide-article .guide-table :is(th, td) { display: table-cell; padding: .75rem .5rem; border-bottom: 1px solid var(--line); }
   .guide-article .guide-table th:first-child { width: 1%; min-width: 5rem; white-space: nowrap; }
-  .web-guide-example-links { grid-template-columns: minmax(0, 1fr); }
   .article-title-row { font-size: clamp(1.125rem, 5.8vw, 1.5rem); }
   .guide-drawer .guide-toc a { font-size: .875rem; gap: .5rem; }
 }

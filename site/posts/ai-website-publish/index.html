@@ -28,15 +28,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400..600&amp;family=Noto+Sans+JP:wght@400..600&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/styles.css?v=20261212-search-perf" />
+    <link rel="stylesheet" href="/css/styles.css?v=20261226-post-meta" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
     <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261208-table-labels" />
-    <link rel="stylesheet" href="/css/article-share.css?v=20261226-link-only" />
-    <link rel="stylesheet" href="/posts/ai-website-publish/style.css?v=20261226-post-links" />
+    <link rel="stylesheet" href="/css/article-share.css?v=20261226-original-share" />
+    <link rel="stylesheet" href="/posts/ai-website-publish/style.css?v=20261226-example-links" />
     <link rel="stylesheet" href="/css/footer.css?v=20261223-privacy" />
     <link rel="stylesheet" href="/css/mobile-typography.css?v=20261126-nav-equal" />
     <link rel="stylesheet" href="/css/layout.css?v=20261207-composition" />
-    <script type="module" src="/js/article-share.mjs?v=20261226-link-only"></script>
+    <script type="module" src="/js/article-share.mjs?v=20261226-original-share"></script>
     <script src="/js/scripts.js?v=20261212-search-perf" defer></script>
     <script src="/js/article-navigation.js?v=20261205-reading-navigation-v2" defer></script>
     <script src="/posts/ai-website-publish/article.js?v=20261223-guide" defer></script>
@@ -58,6 +58,9 @@
           <a class="guide-back-link" href="/posts/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>投稿一覧へ</span></a>
           <div class="article-title-row"><h1 id="article-title">未経験者でもAIを使って<span class="web-guide-title-word">ウェブサイト</span>を<span class="web-guide-title-word">公開する方法</span></h1><button class="article-share-button" type="button" data-article-share aria-label="この記事を共有" title="この記事を共有"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/art/share.svg#share"></use></svg></button></div>
           <p class="guide-eyebrow">IT・技術 / AI・GitHub Pages</p>
+          <!-- post-updated:start -->
+          <p class="post-updated">最終編集日：<time datetime="2026-12-26">2026年12月26日</time></p>
+          <!-- post-updated:end -->
           <p class="guide-summary">こんにちは。今回は、プログラミング未経験の方が、AIに相談しながら自己紹介サイトを作り、自分のURLで公開するまでを説明します。完成例を確認し、テンプレートの表示、AIでの編集、公開の順に進めましょう。</p>
           <p class="web-guide-intro-note">会社などの公式サイトとして使う場合は、公開前に<a href="#limits-and-domain">10章の「この方法の欠点と独自ドメイン」</a>も確認してください。</p>
         </header>
@@ -362,10 +365,8 @@ git config user.email "YOUR_EMAIL"</code></pre>
 
 <p>この記事を書くにあたり、プログラミング未経験のお二人に、この方法をお伝えしました。一人は72歳のエンジニアになる方、もう一人は私の文系の後輩です。</p>
 <p>お二人のサイトがこちらです。まず自分のページを公開して、そこから少しずつ自分らしく整えていくときの参考になれば嬉しいです。</p>
-<div class="web-guide-example-links">
-  <a href="https://michikolaste-hue.github.io/portfolio/" target="_blank" rel="noopener"><span>72歳のエンジニアになる方：ポートフォリオ</span></a>
-  <a href="https://kondo1207.github.io/about-me/" target="_blank" rel="noopener"><span>文系の後輩：ABOUT ME</span></a>
-</div>
+<p class="web-guide-example-link"><a href="https://michikolaste-hue.github.io/portfolio/" target="_blank" rel="noopener">72歳のエンジニアになる方：ポートフォリオ</a></p>
+<p class="web-guide-example-link"><a href="https://kondo1207.github.io/about-me/" target="_blank" rel="noopener">文系の後輩：ABOUT ME</a></p>
 </section>
             <p id="code-copy-status" class="sr-only" role="status" aria-live="polite"></p>
           </div>

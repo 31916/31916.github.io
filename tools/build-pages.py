@@ -7,7 +7,7 @@ but are not served as website content.
 
 import base64
 import gzip
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import io
 import json
 import re
@@ -371,6 +371,11 @@ def load_projects(settings=None):
             raise ValueError(f"Post {identifier} has an unknown topic")
         if "language" in project and (not post_topics(project) or project["language"] not in ("ja", "en", "de")):
             raise ValueError(f"Post {identifier} language must be ja, en, or de")
+        if "lastEdited" in project:
+            value = project["lastEdited"]
+            if not post_topics(project) or not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+                raise ValueError(f"Post {identifier} needs a lastEdited date in YYYY-MM-DD format")
+            date.fromisoformat(value)
         href = project["href"]
         if not (href.startswith("https://") or (href.startswith("/") and not href.startswith("//"))):
             raise ValueError(f"Project {identifier} href must be HTTPS or a site-relative path")
@@ -410,6 +415,15 @@ def project_image(project, *, language_attributes=''):
     )
 
 
+def render_post_updated(project):
+    value = project.get("lastEdited")
+    if not value:
+        return ""
+    edited = date.fromisoformat(value)
+    label = f"{edited.year}年{edited.month}月{edited.day}日"
+    return f'<p class="post-updated">最終編集日：<time datetime="{value}">{label}</time></p>'
+
+
 def render_project_filters(settings):
     categories = [project["category"] for project in settings["projects"] if not post_topics(project)]
     buttons = ['<button data-filter="all" type="button" aria-pressed="true">すべて</button>']
@@ -435,6 +449,8 @@ def render_project_card(project, category, label):
     language_attribute = ''
     content_attributes = ''
     language_note = ''
+    updated = render_post_updated(project) if is_post else ''
+    updated_markup = f'        {updated}\n' if updated else ''
     arrow = '' if is_post else '      <svg class="link-arrow project-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg>\n'
     if is_post:
         card_class += ' post-card'
@@ -444,9 +460,18 @@ def render_project_card(project, category, label):
             content_attributes = ' data-no-translate lang="ja"'
             language_note = '<p class="post-language-note">日本語のみの記事です</p>'
         opening, closing = '<div class="project-link">', '</div>'
+        image = project['image']
+        image_source = image['src']
+        raster = Path(image_source).with_suffix('.png').as_posix()
+        if image_source.endswith('.svg') and (ROOT / raster.lstrip('/')).is_file():
+            image_source = raster
+        if image.get('version'):
+            image_source += '?v=' + image['version']
         sharing = {
             'data-share-title': project['title'],
             'data-share-url': urljoin('https://31916.ch/', project['href']),
+            'data-share-image': urljoin('https://31916.ch/', image_source),
+            'data-share-image-alt': image['alt'],
         }
         attributes = ' '.join(f'{key}="{escape(value, quote=True)}"' for key, value in sharing.items())
         title = (
@@ -465,6 +490,7 @@ def render_project_card(project, category, label):
         '      <div>\n'
         f'        <p class="project-type">{escape(label)} <span>{escape(project["tech"])}</span></p>\n'
         f'        {title}\n'
+        f'{updated_markup}'
         '      </div>\n'
         f'{arrow}'
         '    </div>\n'
@@ -560,6 +586,8 @@ def search_metadata(source, projects):
             "author": {"@type": "Person", "name": "Harry / 31916", "url": "https://31916.ch/"},
             "image": metadata.meta.get("og:image", urljoin(url, article["image"]["src"])),
         })
+        if article.get("lastEdited"):
+            data["dateModified"] = article["lastEdited"]
     elif re.sub(r"^/(en|de)(?=/)", "", urlsplit(url).path) in ("/projects/", "/posts/"):
         posts_only = url.endswith("/posts/")
         selected = [item for item in entries if bool(post_topics(item)) == posts_only]
@@ -848,6 +876,15 @@ def render_public_html(content, settings=None, projects=None, language="ja"):
         source = replace_project_slot(source, "project-catalog", render_project_catalog(projects))
         source = replace_project_slot(source, "post-list", render_post_list(projects))
         source = replace_project_slot(source, "post-filters", render_post_filters(projects))
+    if "<!-- post-updated:start -->" in source:
+        projects = load_projects(projects)
+        metadata = PageMetadata()
+        metadata.feed(source)
+        article = next((item for item in projects["projects"]
+                        if post_topics(item) and urljoin("https://31916.ch/", item["href"]) == metadata.canonical), None)
+        if article is None:
+            raise ValueError("An article edit date needs a matching post catalog entry")
+        source = replace_project_slot(source, "post-updated", render_post_updated(article))
     if '<!-- site-footer -->' in source or '<footer class="site-footer shell" id="contact">' in source:
         footer = (ROOT / "assets/footer.html").read_text(encoding="utf-8").strip()
         if '<html lang="en">' in source:

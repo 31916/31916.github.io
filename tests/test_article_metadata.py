@@ -6,6 +6,7 @@ import runpy
 import json
 import subprocess
 import unittest
+from copy import deepcopy
 from urllib.parse import urlsplit
 
 
@@ -54,7 +55,24 @@ class Metadata(HTMLParser):
 
 
 class ArticleMetadataTest(unittest.TestCase):
-    def test_listing_and_article_use_the_same_share_title_and_url(self):
+    def test_listing_and_article_share_one_last_edited_date(self):
+        catalog = deepcopy(BUILDER["load_projects"]())
+        posts = [post for post in catalog["projects"] if BUILDER["post_topics"](post)]
+        posts[0]["lastEdited"] = "2027-01-02"
+        listing = BUILDER["render_post_list"](catalog)
+        for post in posts:
+            with self.subTest(article=post["href"]):
+                updated = BUILDER["render_post_updated"](post)
+                self.assertIn(updated, listing)
+                self.assertIn(f'datetime="{post["lastEdited"]}"', updated)
+                filename = next(name for name, canonical in ARTICLES.items() if canonical == "https://31916.ch" + post["href"])
+                source = (SITE / filename).read_bytes()
+                rendered = BUILDER["render_public_html"](source, projects=catalog).decode()
+                self.assertIn(updated, rendered)
+                self.assertEqual(rendered.count('class="post-updated"'), 1)
+                self.assertIn(f'"dateModified":"{post["lastEdited"]}"', rendered)
+
+    def test_listing_and_article_use_the_same_share_title_url_and_thumbnail(self):
         cards = Metadata(BUILDER["render_post_list"](BUILDER["load_projects"]()))
         sources = {canonical: filename for filename, canonical in ARTICLES.items()}
         self.assertTrue(cards.share_buttons)
@@ -66,6 +84,8 @@ class ArticleMetadataTest(unittest.TestCase):
                 for attribute, meta in (
                     ("data-share-title", "og:title"),
                     ("data-share-url", "og:url"),
+                    ("data-share-image", "og:image"),
+                    ("data-share-image-alt", "og:image:alt"),
                 ):
                     self.assertEqual(button[attribute], page.tags[meta])
 
