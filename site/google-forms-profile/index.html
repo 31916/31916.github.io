@@ -30,7 +30,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400..600&family=Noto+Sans+JP:wght@400..600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/css/styles.css?v=20261226-post-meta" />
     <link rel="stylesheet" href="/css/cursors.css?v=5" />
-    <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261208-table-labels" />
+    <link rel="stylesheet" href="/google-forms-profile/style.css?v=20261226-numbered-chapters" />
     <link rel="stylesheet" href="/css/article-share.css?v=20261226-original-share" />
     <script type="module" src="/js/article-share.mjs?v=20261226-original-share"></script>
     <script src="/js/scripts.js?v=20261212-search-perf" defer></script>
@@ -75,8 +75,7 @@
               <li><a href="#background">開発の背景</a></li>
               <li><a href="#how-it-works">仕組み</a></li>
               <li><a href="#templates">無料テンプレート</a></li>
-              <li><a href="#setup">導入手順</a></li>
-              <li><a href="#sample-code">サンプルコード</a></li>
+              <li><a href="#setup">導入手順</a><ul class="guide-toc-subitems"><li><a href="#sample-code">サンプルコード</a></li></ul></li>
               <li><a href="#verification">動作確認</a></li>
               <li><a href="#email">Gmailでコピーを送る</a></li>
               <li><a href="#operation">調整と運用</a></li>
@@ -87,13 +86,13 @@
           </aside>
           <div class="guide-article">
             <section id="background" class="guide-section" aria-labelledby="background-title">
-              <h2 id="background-title">応募情報を、確認しやすい形に。</h2>
+              <h2 id="background-title">1. 応募情報を、確認しやすい形に。</h2>
               <p>Google Formは、採用やオーディションの応募受付にも使えます。回答をスプレッドシートに集められる一方で、長文が横に並ぶと、一人ひとりの情報を読むためにスクロールや転記が必要になります。</p>
               <p>そこで、応募が届くたびに、回答を履歴書風のGoogleドキュメントへ<strong>自動で整理する仕組み</strong>を開発しました。担当者が確認したい順番に情報をまとめ、資料を作る作業を減らすことが目的です。</p>
               <p>この記事では、自分のGoogleアカウントで試せるテンプレートを無料で配布します。フォームの回答から履歴書とPDFを作り、<strong>回答者へGmailでコピーを送るところまで</strong>設定できます。コードの書き方を学ばなくても、コピーと初期設定で試せる構成です。</p>
             </section>
             <section id="how-it-works" class="guide-section" aria-labelledby="mechanism-title">
-              <h2 id="mechanism-title">回答を受け取り、履歴書のコピーをメールで返す。</h2>
+              <h2 id="mechanism-title">2. 回答を受け取り、履歴書のコピーをメールで返す。</h2>
               <p>Google Form、スプレッドシート、Googleドキュメント、GmailをGASでつなぎます。初期設定を済ませると、以降はフォームへの回答をきっかけに処理が動きます。</p>
               <ol class="guide-flow" aria-label="処理の流れ">
                 <li>Google Formに応募情報を入力</li>
@@ -111,7 +110,7 @@
               </figure>
             </section>
             <section id="templates" class="guide-section" aria-labelledby="templates-title">
-              <h2 id="templates-title">最初に、配布テンプレートを開く。</h2>
+              <h2 id="templates-title">3. 最初に、配布テンプレートを開く。</h2>
               <p>Googleアカウントでログインし、設定用スプレッドシートをコピーします。この設定用シートと、記事内のサンプルコードを組み合わせて使います。</p>
               <div class="guide-downloads">
                 <a href="https://docs.google.com/spreadsheets/d/1ScwfJs-5uB75VL1dhs6qbyTiysjtZSldqZU6d_aCD7E/copy" target="_blank" rel="noopener"><strong>設定用スプレッドシートをコピー</strong><span>ここから始めます。フォーム・保存先・自動実行を初期設定します。</span></a>
@@ -120,7 +119,7 @@
               <p class="preview-note">コピーしたシートの名前は自由に変更できます。下部に「設定」タブがあることを確認してください。フォーム、回答先シート、履歴書テンプレートのコピー、保存先は、初期設定の実行で自動作成されます。</p>
             </section>
             <section id="setup" class="guide-section" aria-labelledby="setup-title">
-              <h2 id="setup-title">コピーしたシートから、初期設定をする。</h2>
+              <h2 id="setup-title">4. コピーしたシートから、初期設定をする。</h2>
               <h3>1. 保存先フォルダとメール送信を設定する</h3>
               <p>コピーしたスプレッドシートの下部にある「設定」タブを開きます。最初は履歴書とPDFの作成を確認するため、B8のメール送信を「無効」にしてください。以降の操作は、同じGoogleアカウントで行います。</p>
               <div class="table-scroll" tabindex="0" role="region" aria-label="設定シートの入力項目">
@@ -332,7 +331,7 @@ function escapePattern_(value) {
               <p>フォームのタイトルや説明文は、受付する内容に合わせて変更できます。まずは質問名を変えずにテストしてください。質問名と履歴書の差し込み欄が対応しているため、質問の追加や名称変更には連携側の調整も必要です。</p>
             </section>
             <section id="verification" class="guide-section" aria-labelledby="verification-title">
-              <h2 id="verification-title">フォームから送信して、保存結果を確認する。</h2>
+              <h2 id="verification-title">5. フォームから送信して、保存結果を確認する。</h2>
               <p>設定シートB12の「回答フォームURL」を開き、架空の応募情報を入力します。メールアドレスには、<strong>作業しているGoogleアカウントのアドレス</strong>を入力します。B8が「無効」であることを確認し、フォーム下部の送信ボタンから送ってください。</p>
               <p>最初のテストでは、次の例を参考に必須項目を入力すれば確認できます。ほかの項目は空欄でも構いません。</p>
               <div class="table-scroll" tabindex="0" role="region" aria-label="最初のテスト回答の例">
@@ -367,7 +366,7 @@ function escapePattern_(value) {
               <p>スクリーンショットの履歴書は、実際に生成したドキュメントを撮影用に複製したものです。動作確認に使ったメールアドレスの欄だけを、<code>applicant@example.com</code>へ変更しています。</p>
             </section>
             <section id="email" class="guide-section" aria-labelledby="email-title">
-              <h2 id="email-title">Gmailで、回答者に履歴書のコピーを届ける。</h2>
+              <h2 id="email-title">6. Gmailで、回答者に履歴書のコピーを届ける。</h2>
               <p>ここからは、メールのコピーも送りたい場合の追加設定です。Gmailを利用できるGoogleアカウントで、設定シートB8を「有効」に変更し、フォームから新しいテスト回答を1件送信します。</p>
               <p>メール送信を「有効」にすると、フォームの「メールアドレス」欄に入力した宛先へ、履歴書のコピーが自動送信されます。送信元は、初期設定と認証を行ったGoogleアカウントです。</p>
               <p>メールには<strong>履歴書のPDFを添付</strong>し、本文には<strong>Googleドキュメントのリンク</strong>を記載します。PDFは受信したメールから保存でき、ドキュメントはGoogleアカウントで開いて自分のDriveへコピーできます。</p>
@@ -381,7 +380,7 @@ function escapePattern_(value) {
               <p>フォームから履歴書を作ってメールで返す活用例として、<a href="https://note.com/t_koshigoe/n/n3e6a58d56f98" target="_blank" rel="noopener">Toshiki Koshigoeさんの開発記録</a>も参考になります。この記事は、配布テンプレートを使った導入操作を中心にまとめています。</p>
             </section>
             <section id="operation" class="guide-section" aria-labelledby="operation-title">
-              <h2 id="operation-title">レイアウトを調整して、実際の運用へ。</h2>
+              <h2 id="operation-title">7. レイアウトを調整して、実際の運用へ。</h2>
               <p>履歴書の見た目を変える場合は、設定シートB14から自分用のテンプレートを開きます。表の枠、列の幅、文字サイズ、見出しをGoogleドキュメント上で調整できます。<code>{{氏名}}</code>などの差し込み欄は、文字を変更せずに残してください。変更は、次に作成する履歴書から反映されます。</p>
               <p>長文の回答ではページが増えることがあるため、受付前に想定する長さの文章でもテストします。メールを止めて確認したい場合は、設定シートB8を「無効」にしてから、新しいテスト回答を送ってください。</p>
               <p>自動実行は設定した人のアカウントで動きます。担当者の交代やアカウント変更がある場合は、ファイルの権限と自動実行設定を引き継ぎます。詳しくは<a href="https://developers.google.com/apps-script/guides/triggers/installable" target="_blank" rel="noopener">Google公式のトリガー説明</a>を参照してください。</p>
@@ -389,7 +388,7 @@ function escapePattern_(value) {
             </section>
             <section id="consultation" class="guide-section guide-consultation" aria-labelledby="consultation-title">
               <p class="guide-eyebrow">導入・カスタマイズ</p>
-              <h2 id="consultation-title">業務に合わせた仕組みに。</h2>
+              <h2 id="consultation-title">8. 業務に合わせた仕組みに。</h2>
               <p>既存のフォームや帳票に合わせた導入、質問項目の追加、通知の調整などは、メールでお問い合わせください。</p>
               <p>お問い合わせの際は、現在のフォーム項目、作りたい資料の見本、おおよその回答件数をお知らせください。</p>
             </section>

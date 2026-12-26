@@ -27,6 +27,10 @@
 .guide-toc a[aria-current="location"] { background: var(--accent); color: var(--paper); font-weight: 600; border-radius: .375rem; }
 .guide-toc a[aria-current="location"]::before { color: inherit; }
 .guide-toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.guide-toc .guide-toc-subitems { display: grid; gap: .125rem; margin: 0 0 .5rem 2rem; padding: 0; list-style: none; }
+.guide-toc .guide-toc-subitems li + li { border-top: 0; }
+.guide-toc .guide-toc-subitems a { min-height: 2.5rem; padding: .5rem .25rem; font-size: .8125rem; }
+.guide-toc .guide-toc-subitems a::before { content: none; counter-increment: none; }
 .guide-article { min-width: 0; width: 100%; max-width: none; margin-inline: 0; font-size: 1rem; overflow-wrap: anywhere; }
 .guide-section { padding-block: 2.5rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
 .guide-section:last-child { border-bottom: 0; padding-bottom: 0; }

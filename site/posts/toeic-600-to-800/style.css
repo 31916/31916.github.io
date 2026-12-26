@@ -1,10 +1,6 @@
 .toeic-phrase { display: inline; white-space: normal; }
 .toeic-mobile-break { display: none; }
 .guide-hero h1, .guide-summary, .guide-article :is(h2, h3, h4, p, li, summary) { line-break: strict; word-break: normal; overflow-wrap: break-word; text-wrap: wrap; }
-.guide-toc .toeic-toc-subitems { display: grid; gap: .125rem; margin: 0 0 .5rem 2rem; padding: 0; list-style: none; }
-.guide-toc .toeic-toc-subitems li + li { border-top: 0; }
-.guide-toc .toeic-toc-subitems a { min-height: 2.5rem; padding: .5rem .25rem; font-size: .8125rem; }
-.guide-toc .toeic-toc-subitems a::before { content: none; counter-increment: none; }
 .toeic-resource-section { min-width: 0; scroll-margin-top: 1rem; }
 .toeic-resource-section + .toeic-resource-section { margin-top: 2.5rem; }
 .guide-article .table-scroll { width: 100%; max-width: 40rem; margin-inline: auto; }

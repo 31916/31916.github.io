@@ -7,7 +7,7 @@
 .web-guide-pointed::after { content: ""; position: absolute; left: var(--pointer-x); top: var(--pointer-y); width: clamp(24px, 6%, 52px); aspect-ratio: 1; background: url("/assets/cursors/hand-64.png?v=20261209-outlined") center / contain no-repeat; transform: translate(-50%, -9.375%); pointer-events: none; }
 .web-guide-source { margin-top: 1rem; font-size: .875rem; }
 .web-guide-file-list { padding: 1rem 1.25rem; border: 1px solid var(--line); font-family: Consolas, "Liberation Mono", monospace; white-space: pre; overflow: auto; line-height: 1.8; }
-.web-guide-example-link { font-size: 1.25rem; }
+.web-guide-example-links { font-size: 1.25rem; }
 .web-guide-one-file { margin-top: 1.5rem; }
 .web-guide-demo-link { display: inline-flex; align-items: center; gap: .625rem; margin-top: 1rem; font-weight: 600; text-underline-offset: .2em; }
 .web-guide-intro-note { margin-top: 1rem; }

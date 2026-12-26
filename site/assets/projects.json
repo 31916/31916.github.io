@@ -15,8 +15,7 @@
         "alt": "未経験からAIでウェブサイトを作成。テンプレートを使い、編集からGitHub Pagesでの公開まで",
         "version": "20261223-site-creation"
       },
-      "topic": "technology",
-      "lastEdited": "2026-12-26"
+      "topic": "technology"
     },
     {
       "id": "toeic-600-to-800",
@@ -36,8 +35,7 @@
       "topics": [
         "languages",
         "qualifications"
-      ],
-      "lastEdited": "2026-12-26"
+      ]
     },
     {
       "id": "discord-role-bot",
@@ -55,8 +53,7 @@
         "alt": "ニーズに合わせた自作Discord BOT。購入者照合からロール付与までを自動化",
         "version": "20261209-it-blue"
       },
-      "topic": "technology",
-      "lastEdited": "2026-12-26"
+      "topic": "technology"
     },
     {
       "id": "uranus-tarot",
@@ -167,8 +164,7 @@
         "alt": "履歴書作成の自動化。Google Form・スプレッドシートからDrive・ドキュメントを経由し、Gmailで送信する流れ",
         "version": "20261209-it-blue"
       },
-      "topic": "technology",
-      "lastEdited": "2026-12-26"
+      "topic": "technology"
     }
   ]
 }

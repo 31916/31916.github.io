@@ -7,10 +7,12 @@ but are not served as website content.
 
 import base64
 import gzip
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 import io
 import json
 import re
+import subprocess
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -338,8 +340,53 @@ def post_topics(project):
     return project.get("topics", [project["topic"]] if "topic" in project else [])
 
 
+@lru_cache(maxsize=256)
+def article_commit_time(repository, revision, directory):
+    """Reuse history results while rendering several views of the same revision."""
+    result = subprocess.run(
+        ["git", "-C", str(repository), "log", "--no-show-signature", "-1", "--format=%ct", revision, "--", directory],
+        capture_output=True, text=True, check=True,
+    )
+    value = result.stdout.strip()
+    return int(value) if value else None
+
+
+def add_automatic_post_dates(settings):
+    """Only changes inside an article's directory affect its edit date."""
+    root = ROOT.resolve()
+    articles = []
+    for project in settings["projects"]:
+        if not post_topics(project) or not project["href"].startswith("/"):
+            continue
+        route = urlsplit(project["href"]).path.strip("/")
+        route = route if route.endswith(".html") else f"{route}/index.html"
+        source = (root / PAGE_ALIASES.get(route, route)).resolve()
+        if source.is_relative_to(root) and source.is_file():
+            articles.append((project, source.parent))
+    if not articles:
+        return settings
+    try:
+        state = subprocess.run(
+            ["git", "-C", str(root.parent), "rev-parse", "--show-toplevel", "--is-shallow-repository", "HEAD"],
+            capture_output=True, text=True, check=True,
+        ).stdout.strip().splitlines()
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise RuntimeError("Automatic article edit dates require a Git checkout with complete history") from error
+    repository, shallow, revision = state
+    if shallow == "true":
+        raise RuntimeError("Automatic article edit dates require complete Git history; fetch with fetch-depth: 0")
+    japanese_time = timezone(timedelta(hours=9))
+    for project, directory in articles:
+        relative = directory.relative_to(Path(repository).resolve()).as_posix()
+        timestamp = article_commit_time(repository, revision, relative)
+        if timestamp is not None:
+            project["lastEdited"] = datetime.fromtimestamp(timestamp, japanese_time).date().isoformat()
+    return settings
+
+
 def load_projects(settings=None):
     """Validate the project catalog."""
+    automatic_dates = settings is None
     if settings is None:
         settings = json.loads((ROOT / "assets/projects.json").read_text(encoding="utf-8"))
     if not isinstance(settings, dict) or not isinstance(settings.get("projects"), list):
@@ -402,7 +449,7 @@ def load_projects(settings=None):
             raise ValueError(f"Invalid project image: {source}")
         if not (ROOT / path).resolve().is_relative_to(ROOT.resolve()):
             raise ValueError(f"Project image is outside the website: {source}")
-    return settings
+    return add_automatic_post_dates(settings) if automatic_dates else settings
 
 
 def project_image(project, *, language_attributes=''):
@@ -1011,7 +1058,12 @@ def build(destination):
         for name in dict.fromkeys(PUBLIC + identity_assets(settings) + project_images + catalog_pages(projects)):
             if not (ROOT / name).is_file() or (ROOT / name).is_symlink():
                 raise ValueError(f"Expected a regular public file: {name}")
-            if name.endswith(".html") or name == "sitemap.xml":
+            if name == "assets/projects.json":
+                content = (json.dumps(projects, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+                info = archive.gettarinfo(ROOT / name, arcname=name)
+                info.size = len(content)
+                archive.addfile(info, io.BytesIO(content))
+            elif name.endswith(".html") or name == "sitemap.xml":
                 content = sitemap(projects) if name == "sitemap.xml" else render_public_html((ROOT / name).read_bytes(), settings, projects)
                 info = archive.gettarinfo(ROOT / name, arcname=name)
                 info.size = len(content)
