@@ -483,7 +483,6 @@ def render_project_filters(settings):
 
 
 def render_project_card(project, category, label):
-    """One card layout, with link arrows reserved for works."""
     is_post = bool(post_topics(project))
     target = '' if is_post else ' target="_blank" rel="noopener"'
     image_class = "project-image"
@@ -498,7 +497,6 @@ def render_project_card(project, category, label):
     language_note = ''
     updated = render_post_updated(project) if is_post else ''
     updated_markup = f'        {updated}\n' if updated else ''
-    arrow = '' if is_post else '      <svg class="link-arrow project-arrow" aria-hidden="true"><use href="/assets/art/link-arrow.svg#arrow"></use></svg>\n'
     if is_post:
         card_class += ' post-card'
         if project.get('language'):
@@ -539,7 +537,6 @@ def render_project_card(project, category, label):
         f'        {title}\n'
         f'{updated_markup}'
         '      </div>\n'
-        f'{arrow}'
         '    </div>\n'
         f'    <p class="project-description"{content_attributes}>{escape(project["description"])}</p>\n'
         f'  {closing}\n'

@@ -81,10 +81,10 @@ class PostTopicsTest(unittest.TestCase):
             self.assertEqual(button["type"], "button")
         self.assertEqual(Cards(BUILDER["render_project_catalog"](settings)).shares, [])
 
-    def test_posts_have_no_diagonal_link_arrows_while_work_cards_keep_theirs(self):
+    def test_posts_and_work_cards_have_no_diagonal_link_arrows(self):
         settings = BUILDER["load_projects"]()
         self.assertNotIn("link-arrow.svg", BUILDER["render_post_list"](settings))
-        self.assertIn("link-arrow.svg", BUILDER["render_project_catalog"](settings))
+        self.assertNotIn("link-arrow.svg", BUILDER["render_project_catalog"](settings))
 
     def test_last_edited_dates_must_be_valid_iso_dates_for_posts(self):
         for value in ("2026-02-30", "2026-2-3", "26/12/2026", None, 20261226):
