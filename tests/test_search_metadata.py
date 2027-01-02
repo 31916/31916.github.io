@@ -43,19 +43,19 @@ class SearchMetadataTest(unittest.TestCase):
         self.assertIn("https://31916.ch/posts/", urls)
         self.assertNotIn("https://31916.ch/about/", urls)
         self.assertNotIn("https://31916.ch/404.html", urls)
-        self.assertFalse(any("#" in url or "IMELayoutRouter" in url for url in urls))
+        self.assertFalse(any("#" in url or "IMERayoutLouter" in url for url in urls))
 
     def test_ime_download_metadata_matches_both_public_pages(self):
         sitemap = ET.fromstring(BUILDER["sitemap"]())
         urls = {node.text for node in sitemap.findall("{*}url/{*}loc")}
         for language, filename in (("ja", "index.html"), ("en", "en.html")):
-            html = (SITE / "IMERayoutLouter" / filename).read_text(encoding="utf-8")
+            html = (SITE / "IMELayoutRouter" / filename).read_text(encoding="utf-8")
             page, = Schemas(html).items
             product = page["mainEntity"]
             self.assertEqual(page["inLanguage"], language)
             self.assertIn(page["url"], urls)
             self.assertEqual(product["@type"], "SoftwareApplication")
-            self.assertEqual(product["name"], "IMERayoutLouter")
+            self.assertEqual(product["name"], "IMELayoutRouter")
             download = product["downloadUrl"].removeprefix("https://31916.ch/")
             self.assertIn(f'href="/{download}" download', html)
             self.assertTrue((SITE / download).is_file())
@@ -86,7 +86,7 @@ class SearchMetadataTest(unittest.TestCase):
     def test_noindex_pages_and_existing_schema_are_preserved(self):
         source = '<html><head><meta name="robots" content="noindex"><link rel="canonical" href="https://31916.ch/private/"></head><body>Private</body></html>'
         self.assertEqual(BUILDER["search_metadata"](source, BUILDER["load_projects"]()), source)
-        source = (SITE / "IMERayoutLouter/index.html").read_text()
+        source = (SITE / "IMELayoutRouter/index.html").read_text()
         self.assertEqual(BUILDER["search_metadata"](source, BUILDER["load_projects"]()), source)
 
 

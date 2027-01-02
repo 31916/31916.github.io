@@ -75,14 +75,14 @@
       "category": "software",
       "type": "アプリ・ツール",
       "tech": "Windows / C#",
-      "title": "IMERayoutLouter",
+      "title": "IMELayoutRouter",
       "description": "Windowsで日本語・中国語・韓国語IMEの変換中にUS・ISO-CH配列を使い、直接入力時には指定した配列へ切り替えます。",
-      "href": "/IMERayoutLouter/",
+      "href": "/IMELayoutRouter/",
       "image": {
-        "src": "/IMERayoutLouter/social-ja.png",
+        "src": "/IMELayoutRouter/social-ja.png",
         "width": 1200,
         "height": 630,
-        "alt": "IMERayoutLouter — IMEの直接入力を、指定した配列で。Windows用・公式ダウンロード"
+        "alt": "IMELayoutRouter — IMEの直接入力を、指定した配列で。Windows用・公式ダウンロード"
       }
     },
     {

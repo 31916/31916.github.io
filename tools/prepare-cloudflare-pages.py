@@ -58,9 +58,10 @@ def prepare(source, destination, revision, repository=REPOSITORY):
     rules.write_text(existing.rstrip() + ('\n' if existing else '') + '\n'.join(redirects) + '\n')
     # Deleted static files can remain in the custom domain's edge cache.
     # Invoke the empty 404 responder only for retired URLs; all other routes stay static.
-    retired = [path for base in ("/ime", "/IMELayoutRouter", "/IMELayOutRouter")
+    retired = [path for base in ("/ime", "/IMERayoutLouter", "/IMELayOutRouter")
                for path in (base, base + "/*")]
-    retired.append("/IMERayoutLouter/downloads/ImeLayoutRouter-*")
+    retired.extend("/IMELayoutRouter/downloads/ImeLayoutRouter-" + version
+                   for version in ("V*", "2.0.*", "1.1.*"))
     (destination / "_routes.json").write_text(json.dumps({
         "version": 1, "include": retired, "exclude": []
     }) + "\n", encoding="utf-8")

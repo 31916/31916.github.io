@@ -69,7 +69,7 @@
   const languagePath = (path, next) => next === "ja" ? basePath(path) : `/${next}${basePath(path)}`;
   const socialImages = [
     ...document.querySelectorAll(
-      'img[src="/IMERayoutLouter/social-ja.png"], img[src="/IMERayoutLouter/social-en.png"]',
+      'img[src="/IMELayoutRouter/social-ja.png"], img[src="/IMELayoutRouter/social-en.png"]',
     ),
   ];
   let translations;
@@ -116,15 +116,15 @@
         } else if (language === "ja") url.searchParams.delete("lang");
         else url.searchParams.set("lang", language);
         node.setAttribute("href", url.pathname + url.search + url.hash);
-      } else if (source === "/IMERayoutLouter/") {
+      } else if (source === "/IMELayoutRouter/") {
         node.setAttribute(
           "href",
-          language === "ja" ? "/IMERayoutLouter/" : "/IMERayoutLouter/en/",
+          language === "ja" ? "/IMELayoutRouter/" : "/IMELayoutRouter/en/",
         );
       }
     });
     socialImages.forEach((image) => {
-      image.src = `/IMERayoutLouter/social-${language === "ja" ? "ja" : "en"}.png`;
+      image.src = `/IMELayoutRouter/social-${language === "ja" ? "ja" : "en"}.png`;
     });
     selector.value = language;
     selector.closest(".language-picker").hidden = false;

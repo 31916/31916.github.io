@@ -93,7 +93,7 @@ class LocalizedPagesTest(unittest.TestCase):
         urls = {element.text for element in sitemap.findall("{*}url/{*}loc")}
         for name in BUILDER["LOCALIZED_PAGES"]:
             self.assertIn("https://31916.ch/" + name.removesuffix("index.html"), urls)
-        for files in (("IMERayoutLouter/index.html", "IMERayoutLouter/en.html"),
+        for files in (("IMELayoutRouter/index.html", "IMELayoutRouter/en.html"),
                       ("IdeaDesigns/index.html", "IdeaDesigns/ja.html")):
             first, second = [Page(render(filename)).alternates for filename in files]
             self.assertEqual(first, second)

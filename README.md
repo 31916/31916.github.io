@@ -12,12 +12,12 @@ Personal portfolio at **https://31916.ch/**. Plain HTML, CSS, JavaScript and ori
 | `site/resume/`・`site/projects/`・`site/hobbies/` | 履歴書・制作物・趣味 |
 | `site/posts/`・`site/google-forms-profile/` | 投稿・記事 |
 | `site/space/`・`site/syukei/` | 天王星版・手形認識 |
-| `site/IMERayoutLouter/`・`site/IdeaDesigns/`・`site/NumberCursors/` | 製品の配布ページ・配布ファイル |
+| `site/IMELayoutRouter/`・`site/IdeaDesigns/`・`site/NumberCursors/` | 製品の配布ページ・配布ファイル |
 | `site/assets/`・`site/css/`・`site/js/` | サイト共通の画像・データ・スタイル・処理 |
 | `tools/`・`tests/` | ビルド・検査用コード |
 | `local/` | Git管理・公開の対象外の作業用出力とメモ |
 
-`site/IMERayoutLouter/` は配布サイトです。アプリ本体のソースは、別の `31916/ImeLayoutRouter` リポジトリで管理します。
+`site/IMELayoutRouter/` は配布サイトです。アプリ本体のソースは、別の `31916/ImeLayoutRouter` リポジトリで管理します。
 
 ## Pages
 
@@ -29,7 +29,7 @@ Personal portfolio at **https://31916.ch/**. Plain HTML, CSS, JavaScript and ori
 - `site/about/index.html`: compatibility redirect to Resume.
 - `site/hobbies/index.html`: sports with experience, clubs and results, games, anime and manga. Styles are in `site/css/hobbies.css`.
 - `site/syukei/`: live, per-hand Japanese fingerspelling recognition for 41 static kana. The browser model learns from MIT-licensed landmark data and rejects uncertain poses. See [training and evaluation](site/syukei/MODEL.md).
-- `site/IMERayoutLouter/`: product website sources, published at `/IMERayoutLouter/` and `/IMERayoutLouter/en/`, and installer distribution.
+- `site/IMELayoutRouter/`: product website sources, published at `/IMELayoutRouter/` and `/IMELayoutRouter/en/`, and installer distribution.
 - `site/IdeaDesigns/` publishes Idea Designs in English at `/IdeaDesigns/` (`index.html`) and Japanese at `/IdeaDesigns/ja/` (`ja.html`). Keep both versions in sync. Add each release as its own article with a unique, stable ID. Its Share button uses that ID as the link fragment. The former `/design/` and `/Design/` namespaces are no longer published.
 - `site/NumberCursors/`: cursor release assets and redirects from the original download pages.
 - `site/404.html`: missing-page recovery.
@@ -50,7 +50,7 @@ The checked-in HTML includes the current cards for direct preview. After editing
 
 Set `language` to `ja` for posts available only in Japanese. Their titles, tags, descriptions and image alt text stay in Japanese when the site language changes. Their text areas show diagonal shading, while thumbnails have only a light dimming and a translated language notice, when English or German is selected; Japanese visitors see the normal card. The article and share links stay usable. This translation exclusion applies only to Japanese-only posts, so future posts in other languages can use the normal translation system.
 
-The IMERayoutLouter project card uses the existing, uncropped `site/IMERayoutLouter/social-ja.png` social image and links to `/IMERayoutLouter/`. Product files and downloads remain maintained separately.
+The IMELayoutRouter project card uses the existing, uncropped `site/IMELayoutRouter/social-ja.png` social image and links to `/IMELayoutRouter/`. Product files and downloads remain maintained separately.
 
 ## Changing identity images
 
@@ -101,17 +101,17 @@ The Uranus view at `/space/` uses its existing 1200×630 browser screenshot, `si
 
 ## Languages
 
-The portfolio supports Japanese, English and German through the header language selector. `site/assets/translations.json` stores entries that differ from the normalized Japanese source text. The build generates the English and German HTML for the five main portfolio pages from these same entries, including self-canonical URLs, reciprocal `hreflang` links and localized structured data. IMERayoutLouter and Idea Designs link their existing Japanese/English pages as language alternatives. Generated pages are listed in the root sitemap; no separate translated source copies need maintenance. Japanese-only articles retain their original content and URLs.
+The portfolio supports Japanese, English and German through the header language selector. `site/assets/translations.json` stores entries that differ from the normalized Japanese source text. The build generates the English and German HTML for the five main portfolio pages from these same entries, including self-canonical URLs, reciprocal `hreflang` links and localized structured data. IMELayoutRouter and Idea Designs link their existing Japanese/English pages as language alternatives. Generated pages are listed in the root sitemap; no separate translated source copies need maintenance. Japanese-only articles retain their original content and URLs.
 
 `site/js/i18n.js` applies translations to text, metadata and accessible labels without replacing page markup. Generated pages retain their Japanese text references for switching languages in place. When editing source copy, update its translations too.
 
 A valid `?lang=ja`, `?lang=en` or `?lang=de` takes priority, followed by the URL language and then the saved browser preference. The default is Japanese. Navigation retains the selected language, and explicit selections persist locally when storage is available. Each generated page remains readable in its published language if scripts or translation loading are unavailable.
 
-The separate IMERayoutLouter product site keeps its existing Japanese/English pages; English and German portfolio visitors are linked to its English page and see the existing English social image.
+The separate IMELayoutRouter product site keeps its existing Japanese/English pages; English and German portfolio visitors are linked to its English page and see the existing English social image.
 
 ## Publishing
 
-Pushes to `main` deploy through `.github/workflows/pages.yml`. `tools/build-pages.py` builds the public archive, including the current `IMERayoutLouter` download pages. Add any new public page/directory inside `site/` to `PUBLIC` in that script. Existing installer checksum checks run during deployment.
+Pushes to `main` deploy through `.github/workflows/pages.yml`. `tools/build-pages.py` builds the public archive, including the current `IMELayoutRouter` download pages. Add any new public page/directory inside `site/` to `PUBLIC` in that script. Existing installer checksum checks run during deployment.
 
 The same verified artifact is also published to the Free Cloudflare Pages project `portfolio-31916`, which serves `31916.ch`. `tools/prepare-cloudflare-pages.py` copies the artifact without changing page content and retains the original ten-minute browser cache policy. Files larger than the Pages 25MiB limit use their existing download paths with redirects to identical, commit-pinned files in this public GitHub repository. Both current and case-sensitive legacy installer paths are retained. Automatic deployment uses the Pages-only `CLOUDFLARE_PAGES_TOKEN` secret in the existing `github-pages` environment, restricted to `main`; credentials never belong in the repository.
 

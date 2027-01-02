@@ -22,7 +22,7 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1] / "site"
-CURRENT = "IMERayoutLouter"
+CURRENT = "IMELayoutRouter"
 IDEA_DESIGNS = "IdeaDesigns"
 IMAGE_EXTENSIONS = {".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"}
 SCENE_PACK_COUNT = 6
@@ -141,7 +141,7 @@ PUBLIC = (
     f"{CURRENT}/app.ico", f"{CURRENT}/sitemap.xml",
     f"{CURRENT}/google97bf67731c686ec9.html",  # Keep Search Console ownership verified.
     f"{CURRENT}/social-ja.png", f"{CURRENT}/social-en.png",
-    f"{CURRENT}/downloads/IMERayoutLouter-1.0.0-Setup.exe",
+    f"{CURRENT}/downloads/IMELayoutRouter-1.0.0-Setup.exe",
     f"{CURRENT}/downloads/SHA256SUMS.txt",
     f"{IDEA_DESIGNS}/index.html", f"{IDEA_DESIGNS}/ja.html", f"{IDEA_DESIGNS}/style.css", f"{IDEA_DESIGNS}/favicon.svg",
     f"{IDEA_DESIGNS}/social-d.png",
@@ -694,8 +694,8 @@ class LocalizedHTML(HTMLParser):
             set_attribute("content", localized_href(attrs["content"], self.language))
         if tag == "meta" and attrs.get("property") == "og:image" and attrs.get("content") == "https://31916.ch/" + PORTFOLIO_SHARE_IMAGES["ja"]:
             set_attribute("content", "https://31916.ch/" + PORTFOLIO_SHARE_IMAGES[self.language])
-        if tag == "img" and attrs.get("src") == "/IMERayoutLouter/social-ja.png":
-            set_attribute("src", "/IMERayoutLouter/social-en.png")
+        if tag == "img" and attrs.get("src") == "/IMELayoutRouter/social-ja.png":
+            set_attribute("src", "/IMELayoutRouter/social-en.png")
         if markup != original:
             self.edits.append((self.source_offset(), self.source_offset() + len(original), markup))
         if tag not in self.void_tags:
@@ -975,15 +975,15 @@ def check_ime_release():
     for record in records:
         match = re.fullmatch(r"[0-9a-fA-F]{64}  ([^/\\]+\.exe)", record)
         if match is None:
-            raise ValueError("Invalid IMERayoutLouter SHA-256 record")
+            raise ValueError("Invalid IMELayoutRouter SHA-256 record")
         names.append(match[1])
     if len(names) != len(expected) or set(names) != expected:
-        raise ValueError("IMERayoutLouter installers and SHA-256 records must match")
+        raise ValueError("IMELayoutRouter installers and SHA-256 records must match")
     if {path.name for path in directory.glob("*.exe")} != expected:
-        raise ValueError("The IMERayoutLouter download directory must contain only the listed installers")
+        raise ValueError("The IMELayoutRouter download directory must contain only the listed installers")
     for page in ("index.html", "en.html"):
         if "__IME_RELEASE_DATE_" in (ROOT / CURRENT / page).read_text(encoding="utf-8"):
-            raise ValueError("Set the IMERayoutLouter publication date before deploying")
+            raise ValueError("Set the IMELayoutRouter publication date before deploying")
 
 
 def build(destination):
