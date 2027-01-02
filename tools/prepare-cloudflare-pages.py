@@ -1,5 +1,6 @@
 import argparse
 import hashlib
+import json
 from pathlib import Path
 import re
 import shutil
@@ -55,6 +56,22 @@ def prepare(source, destination, revision, repository=REPOSITORY):
     rules = destination / '_redirects'
     existing = rules.read_text() if rules.exists() else ''
     rules.write_text(existing.rstrip() + ('\n' if existing else '') + '\n'.join(redirects) + '\n')
+    # Deleted static files can remain in the custom domain's edge cache.
+    # Invoke the 410 responder only for retired URLs; all other routes stay static.
+    retired = [path for base in ("/ime", "/IMELayoutRouter", "/IMELayOutRouter")
+               for path in (base, base + "/*")]
+    retired.append("/IMERayoutLouter/downloads/ImeLayoutRouter-*")
+    (destination / "_routes.json").write_text(json.dumps({
+        "version": 1, "include": retired, "exclude": []
+    }) + "\n", encoding="utf-8")
+    (destination / "_worker.js").write_text(
+        'export default {\n'
+        '  fetch() {\n'
+        '    return new Response(null, { status: 410, headers: {\n'
+        '      "Cache-Control": "no-store", "X-Robots-Tag": "noindex"\n'
+        '    } });\n'
+        '  }\n'
+        '};\n', encoding="utf-8")
     return len(redirects)
 
 
