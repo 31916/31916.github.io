@@ -22,27 +22,14 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1] / "site"
-CURRENT = "IMELayoutRouter"
-LEGACY = "IMELayOutRouter"
+CURRENT = "IMERayoutLouter"
 IDEA_DESIGNS = "IdeaDesigns"
 IMAGE_EXTENSIONS = {".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"}
 SCENE_PACK_COUNT = 6
 PAGE_ALIASES = {
-    "ime/index.html": f"{CURRENT}/index.html",
-    "ime/en/index.html": f"{CURRENT}/en.html",
+    f"{CURRENT}/en/index.html": f"{CURRENT}/en.html",
     f"{IDEA_DESIGNS}/ja/index.html": f"{IDEA_DESIGNS}/ja.html",
     "automation/index.html": "google-forms-profile/index.html",
-}
-IME_REDIRECTS = {
-    f"{folder}/{page}": page
-    for folder in (CURRENT, LEGACY)
-    for page in ("index.html", "en.html")
-}
-IME_SHARE_ALIASES = {
-    f"{folder}/social-{language}-{version}.png": f"{CURRENT}/social-{language}.png"
-    for folder in (CURRENT, LEGACY)
-    for language in ("ja", "en")
-    for version in ("v1", "v2", "v1-full")
 }
 PROJECT_CATEGORIES = {
     "software": "アプリ・ツール",
@@ -150,15 +137,11 @@ PUBLIC = (
     "assets/tech/git.svg", "assets/tech/github.svg", "assets/tech/linux.svg",
     "assets/tech/google-apps-script.png",
     "assets/tech/LICENSE-DEVICON.txt",
-    f"{CURRENT}/style.css",
+    f"{CURRENT}/index.html", f"{CURRENT}/style.css",
     f"{CURRENT}/app.ico", f"{CURRENT}/sitemap.xml",
     f"{CURRENT}/google97bf67731c686ec9.html",  # Keep Search Console ownership verified.
     f"{CURRENT}/social-ja.png", f"{CURRENT}/social-en.png",
-    f"{CURRENT}/downloads/ImeLayoutRouter-V2-2.0.0-Setup.exe",
-    f"{CURRENT}/downloads/ImeLayoutRouter-2.0.1-Setup.exe",
-    f"{CURRENT}/downloads/ImeLayoutRouter-2.0.2-Setup.exe",
-    f"{CURRENT}/downloads/ImeLayoutRouter-2.0.3-Setup.exe",
-    f"{CURRENT}/downloads/ImeLayoutRouter-V1-Full-1.1.0-Setup.exe",
+    f"{CURRENT}/downloads/IMERayoutLouter-1.0.0-Setup.exe",
     f"{CURRENT}/downloads/SHA256SUMS.txt",
     f"{IDEA_DESIGNS}/index.html", f"{IDEA_DESIGNS}/ja.html", f"{IDEA_DESIGNS}/style.css", f"{IDEA_DESIGNS}/favicon.svg",
     f"{IDEA_DESIGNS}/social-d.png",
@@ -289,27 +272,6 @@ def portfolio_share_metadata(source):
     tags = "\n".join(f'<meta {"property" if key.startswith("og:") else "name"}="{key}" content="{escape(value, quote=True)}" />'
                      for key, value in values.items() if key not in metadata.meta)
     return source.replace("</head>", tags + "\n  </head>", 1) if tags else source
-
-
-def redirect(page):
-    target = "/ime/" + ("en/" if page == "en.html" else "")
-    language = "en" if page == "en.html" else "ja"
-    sharing = share_metadata(f"{CURRENT}/{page}")
-    return inline_cursor_styles(f'''<!doctype html>
-<html lang="{language}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IMELayoutRouter</title>
-  <link rel="canonical" href="https://31916.ch{target}">
-  <link rel="stylesheet" href="/css/cursors.css?v=5">
-  {sharing}
-  <script>location.replace("{target}" + location.search + location.hash);</script>
-  <meta http-equiv="refresh" content="0; url={target}">
-</head>
-<body><p><a href="{target}">IME Layout Router — 新しいページ / New page</a></p></body>
-</html>
-''').encode("utf-8")
 
 
 def identity_assets(settings=None):
@@ -732,8 +694,8 @@ class LocalizedHTML(HTMLParser):
             set_attribute("content", localized_href(attrs["content"], self.language))
         if tag == "meta" and attrs.get("property") == "og:image" and attrs.get("content") == "https://31916.ch/" + PORTFOLIO_SHARE_IMAGES["ja"]:
             set_attribute("content", "https://31916.ch/" + PORTFOLIO_SHARE_IMAGES[self.language])
-        if tag == "img" and attrs.get("src") == "/IMELayoutRouter/social-ja.png":
-            set_attribute("src", "/IMELayoutRouter/social-en.png")
+        if tag == "img" and attrs.get("src") == "/IMERayoutLouter/social-ja.png":
+            set_attribute("src", "/IMERayoutLouter/social-en.png")
         if markup != original:
             self.edits.append((self.source_offset(), self.source_offset() + len(original), markup))
         if tag not in self.void_tags:
@@ -1013,15 +975,15 @@ def check_ime_release():
     for record in records:
         match = re.fullmatch(r"[0-9a-fA-F]{64}  ([^/\\]+\.exe)", record)
         if match is None:
-            raise ValueError("Invalid IMELayoutRouter SHA-256 record")
+            raise ValueError("Invalid IMERayoutLouter SHA-256 record")
         names.append(match[1])
     if len(names) != len(expected) or set(names) != expected:
-        raise ValueError("IMELayoutRouter installers and SHA-256 records must match")
+        raise ValueError("IMERayoutLouter installers and SHA-256 records must match")
     if {path.name for path in directory.glob("*.exe")} != expected:
-        raise ValueError("The IMELayoutRouter download directory must contain only the listed installers")
+        raise ValueError("The IMERayoutLouter download directory must contain only the listed installers")
     for page in ("index.html", "en.html"):
         if "__IME_RELEASE_DATE_" in (ROOT / CURRENT / page).read_text(encoding="utf-8"):
-            raise ValueError("Set the IMELayoutRouter publication date before deploying")
+            raise ValueError("Set the IMERayoutLouter publication date before deploying")
 
 
 def build(destination):
@@ -1068,21 +1030,6 @@ def build(destination):
             else:
                 archive.add(ROOT / name, arcname=name)
 
-        for name, page in IME_REDIRECTS.items():
-            content = redirect(page)
-            info = tarfile.TarInfo(name)
-            info.size = len(content)
-            info.mode = 0o644
-            archive.addfile(info, io.BytesIO(content))
-        for name, source in IME_SHARE_ALIASES.items():
-            archive.add(ROOT / source, arcname=name)
-
-        # Old direct installer links keep serving the exact same bytes.
-        for name in PUBLIC:
-            if not name.startswith(f"{CURRENT}/"):
-                continue
-            relative = name.removeprefix(f"{CURRENT}/")
-            archive.add(ROOT / name, arcname=f"{LEGACY}/{relative}")
 
 
 if __name__ == "__main__":

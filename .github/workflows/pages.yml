@@ -68,10 +68,11 @@ jobs:
                   expected = builder["render_public_html"]((builder["ROOT"] / name).read_bytes())
                   assert (site / name).read_bytes() == expected, name
           PY
-          cd "$RUNNER_TEMP/site/IMELayoutRouter/downloads"
+          cd "$RUNNER_TEMP/site/IMERayoutLouter/downloads"
           sha256sum -c SHA256SUMS.txt
-          cd "$RUNNER_TEMP/site/IMELayOutRouter/downloads"
-          sha256sum -c SHA256SUMS.txt
+          test ! -e "$RUNNER_TEMP/site/ime"
+          test ! -e "$RUNNER_TEMP/site/IMELayoutRouter"
+          test ! -e "$RUNNER_TEMP/site/IMELayOutRouter"
           cd "$RUNNER_TEMP/site/NumberCursors/downloads"
           sha256sum -c SHA256SUMS.txt
       - name: Minify published scripts and styles

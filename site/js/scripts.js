@@ -3,10 +3,6 @@
 if (window.self !== window.top) document.body.removeAttribute("data-fluid-layout");
 
 const pageAliases = {
-  "/IMELayoutRouter/": "/ime/",
-  "/IMELayoutRouter/en.html": "/ime/en/",
-  "/IMELayOutRouter/": "/ime/",
-  "/IMELayOutRouter/en.html": "/ime/en/",
   "/IdeaDesigns/ja.html": "/IdeaDesigns/ja/",
   "/google-forms-profile/": "/automation/",
 };

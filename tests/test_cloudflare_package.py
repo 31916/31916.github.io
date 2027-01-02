@@ -19,7 +19,7 @@ class CloudflarePackageTests(unittest.TestCase):
         self.repository = self.root / 'repository'
         self.repository.mkdir()
         subprocess.run(['git', 'init', '--quiet', '--object-format=sha1'], cwd=self.repository, check=True)
-        self.download = self.repository / 'site/IMELayoutRouter/downloads/setup.exe'
+        self.download = self.repository / 'site/IMERayoutLouter/downloads/setup.exe'
         self.download.parent.mkdir(parents=True)
         self.payload = bytes(range(256)) * 2
         self.download.write_bytes(self.payload)
@@ -27,7 +27,7 @@ class CloudflarePackageTests(unittest.TestCase):
         subprocess.run(['git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'fixture'], cwd=self.repository, check=True)
         self.revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=self.repository).decode().strip()
         self.built = self.root / 'built'
-        for folder in ('IMELayoutRouter', 'IMELayOutRouter'):
+        for folder in ('IMERayoutLouter', 'mirror'):
             target = self.built / folder / 'downloads/setup.exe'
             target.parent.mkdir(parents=True)
             target.write_bytes(self.payload)
@@ -35,7 +35,7 @@ class CloudflarePackageTests(unittest.TestCase):
         (self.built / '_redirects').write_text('/previous /current 302\n')
         self.output = self.root / 'output'
 
-    def test_current_and_legacy_downloads_use_identical_committed_bytes(self):
+    def test_duplicate_downloads_use_identical_committed_bytes(self):
         with patch.object(package, 'MAX_ASSET_SIZE', 256):
             count = package.prepare(self.built, self.output, self.revision, self.repository)
         self.assertEqual(count, 2)
@@ -43,14 +43,14 @@ class CloudflarePackageTests(unittest.TestCase):
         self.assertIn('Cache-Control: public, max-age=600', (self.output / '_headers').read_text())
         rules = (self.output / '_redirects').read_text().splitlines()
         self.assertEqual(rules[0], '/previous /current 302')
-        for folder in ('IMELayoutRouter', 'IMELayOutRouter'):
+        for folder in ('IMERayoutLouter', 'mirror'):
             path = folder + '/downloads/setup.exe'
             self.assertFalse((self.output / path).exists())
             self.assertEqual((self.built / path).read_bytes(), self.payload)
-            self.assertIn('/' + path + ' https://raw.githubusercontent.com/31916/31916.github.io/' + self.revision + '/site/IMELayoutRouter/downloads/setup.exe 302', rules)
+            self.assertIn('/' + path + ' https://raw.githubusercontent.com/31916/31916.github.io/' + self.revision + '/site/IMERayoutLouter/downloads/setup.exe 302', rules)
 
     def test_modified_download_is_rejected_before_creating_output(self):
-        (self.built / 'IMELayoutRouter/downloads/setup.exe').write_bytes(b'different' * 64)
+        (self.built / 'IMERayoutLouter/downloads/setup.exe').write_bytes(b'different' * 64)
         with patch.object(package, 'MAX_ASSET_SIZE', 256):
             with self.assertRaisesRegex(ValueError, 'No identical committed download'):
                 package.prepare(self.built, self.output, self.revision, self.repository)
