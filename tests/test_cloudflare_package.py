@@ -50,7 +50,7 @@ class CloudflarePackageTests(unittest.TestCase):
             self.assertEqual((self.built / path).read_bytes(), self.payload)
             self.assertIn('/' + path + ' https://raw.githubusercontent.com/31916/31916.github.io/' + self.revision + '/site/IMERayoutLouter/downloads/setup.exe 302', rules)
 
-    def test_gone_response_is_limited_to_retired_product_routes(self):
+    def test_empty_not_found_response_is_limited_to_retired_product_routes(self):
         package.prepare(self.built, self.output, self.revision, self.repository)
         routes = json.loads((self.output / "_routes.json").read_text())
         self.assertEqual(set(routes["include"]), {
@@ -58,7 +58,7 @@ class CloudflarePackageTests(unittest.TestCase):
             "/IMELayOutRouter", "/IMELayOutRouter/*",
             "/IMERayoutLouter/downloads/ImeLayoutRouter-*"
         })
-        self.assertIn("status: 410", (self.output / "_worker.js").read_text())
+        self.assertIn("status: 404", (self.output / "_worker.js").read_text())
 
     def test_modified_download_is_rejected_before_creating_output(self):
         (self.built / 'IMERayoutLouter/downloads/setup.exe').write_bytes(b'different' * 64)

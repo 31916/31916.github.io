@@ -57,7 +57,7 @@ def prepare(source, destination, revision, repository=REPOSITORY):
     existing = rules.read_text() if rules.exists() else ''
     rules.write_text(existing.rstrip() + ('\n' if existing else '') + '\n'.join(redirects) + '\n')
     # Deleted static files can remain in the custom domain's edge cache.
-    # Invoke the 410 responder only for retired URLs; all other routes stay static.
+    # Invoke the empty 404 responder only for retired URLs; all other routes stay static.
     retired = [path for base in ("/ime", "/IMELayoutRouter", "/IMELayOutRouter")
                for path in (base, base + "/*")]
     retired.append("/IMERayoutLouter/downloads/ImeLayoutRouter-*")
@@ -67,7 +67,7 @@ def prepare(source, destination, revision, repository=REPOSITORY):
     (destination / "_worker.js").write_text(
         'export default {\n'
         '  fetch() {\n'
-        '    return new Response(null, { status: 410, headers: {\n'
+        '    return new Response(null, { status: 404, headers: {\n'
         '      "Cache-Control": "no-store", "X-Robots-Tag": "noindex"\n'
         '    } });\n'
         '  }\n'
